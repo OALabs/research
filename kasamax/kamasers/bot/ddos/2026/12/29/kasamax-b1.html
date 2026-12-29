@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="twitter:card" content="summary_large_image" /><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>KASAMAX B1 | OALABS Research</title>
+<meta name="generator" content="Jekyll v4.1.1" />
+<meta property="og:title" content="KASAMAX B1" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A second DDoS bot from the developer of Kamasers" />
+<meta name="twitter:description" property="og:description" content="A second DDoS bot from the developer of Kamasers" />
+<link rel="canonical" href="https://research.openanalysis.net/kasamax/kamasers/bot/ddos/2026/12/29/kasamax-b1.html" />
+<meta property="og:url" content="https://research.openanalysis.net/kasamax/kamasers/bot/ddos/2026/12/29/kasamax-b1.html" />
+<meta property="og:site_name" content="OALABS Research" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-29T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-29T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="KASAMAX B1" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-29T00:00:00+00:00","datePublished":"2026-12-29T00:00:00+00:00","description":"A second DDoS bot from the developer of Kamasers","headline":"KASAMAX B1","mainEntityOfPage":{"@type":"WebPage","@id":"https://research.openanalysis.net/kasamax/kamasers/bot/ddos/2026/12/29/kasamax-b1.html"},"url":"https://research.openanalysis.net/kasamax/kamasers/bot/ddos/2026/12/29/kasamax-b1.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/style.css"><link type="application/atom+xml" rel="alternate" href="https://research.openanalysis.net/feed.xml" title="OALABS Research" /><link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Primer/15.2.0/primer.css" integrity="sha512-xTz2ys4coGAOz8vuV1NcQBkgVmKhsSEtjbqyMJbBHRplFuvKIUo6xhLHpAyPt9mfR6twHJgn9OgVLuqOvjeBhg==" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha512-1PKOgIY59xJ8Co8+NE6FZ+LOAZKjy+KY8iq0G4B3CyeY6wYHN3yt9PW0XpSriVlkMXe40PTKnXrLnZ9+fkDaog==" crossorigin="anonymous" />
+
+<script>
+function wrap_img(fn) {
+    if (document.attachEvent ? document.readyState === "complete" : document.readyState !== "loading") {
+        var elements = document.querySelectorAll(".post img");
+        Array.prototype.forEach.call(elements, function(el, i) {
+            if (el.getAttribute("title") && (el.className != "emoji")) {
+                const caption = document.createElement('figcaption');
+                var node = document.createTextNode(el.getAttribute("title"));
+                caption.appendChild(node);
+                const wrapper = document.createElement('figure');
+                wrapper.className = 'image';
+                el.parentNode.insertBefore(wrapper, el);
+                el.parentNode.removeChild(el);
+                wrapper.appendChild(el);
+                wrapper.appendChild(caption);
+            }
+        });
+    } else { document.addEventListener('DOMContentLoaded', fn); }
+}
+window.onload = wrap_img;
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+    // add link icon to anchor tags
+    var elem = document.querySelectorAll(".anchor-link")
+    elem.forEach(e => (e.innerHTML = '<i class="fas fa-link fa-xs"></i>'));
+    });
+</script>
+</head>
+<body><header class="site-header">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">OALABS Research</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/categories/">Tags</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">KASAMAX B1</h1><p class="page-description">A second DDoS bot from the developer of Kamasers</p><p class="post-meta post-meta-title"><time class="dt-published" datetime="2026-12-29T00:00:00+00:00" itemprop="datePublished">
+        Dec 29, 2026
+      </time>
+       • <span class="read-time" title="Estimated read time">
+    
+    
+      3 min read
+    
+</span></p>
+
+    
+      <p class="category-tags"><i class="fas fa-tags category-tags-icon"></i></i> 
+      
+        <a class="category-tags-link" href="/categories/#kasamax">kasamax</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#kamasers">kamasers</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#bot">bot</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#ddos">ddos</a>
+        
+      
+      </p>
+    
+
+    
+      
+        <div class="pb-5 d-flex flex-justify-left">
+            <div class="px-2">
+                <a href="https://www.youtube.com/c/OALabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-YouTube-FF0000" alt="Join us on YouTube">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.twitch.tv/oalabslive" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/twitch/status/oalabslive?style=social" alt="Join us on Twitch">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://discord.gg/cw4U3WHvpn" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-Join Our Discord-blueviolet" alt="Join Discord">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.patreon.com/oalabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-OALABS Patreon-FF424D" alt="Support us on Patreon">
+                </a>
+            </div>
+          <div class="px-2">
+
+    <a href="https://github.com/OALabs/research/tree/master/_notebooks/2026-12-29-kasamax-b1.ipynb" role="button" target="_blank">
+<img class="notebook-badge-image" src="/assets/badges/github.svg" alt="View On GitHub">
+    </a>
+</div>
+
+          
+          
+          
+        </div>
+      </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#Overview">Overview </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Name">Name </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#Samples">Samples </a></li>
+<li class="toc-entry toc-h2"><a href="#Analysis">Analysis </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Link-to-Kamasers">Link to Kamasers </a></li>
+<li class="toc-entry toc-h3"><a href="#Finding-the-C2">Finding the C2 </a></li>
+<li class="toc-entry toc-h3"><a href="#Report">Report </a></li>
+<li class="toc-entry toc-h3"><a href="#Commands">Commands </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#IOCs">IOCs </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Network">Network </a></li>
+<li class="toc-entry toc-h3"><a href="#Other">Other </a></li>
+</ul>
+</li>
+</ul><!--
+#################################################
+### THIS FILE WAS AUTOGENERATED! DO NOT EDIT! ###
+#################################################
+# file to edit: _notebooks/2026-12-29-kasamax-b1.ipynb
+-->
+
+<div class="container" id="notebook-container">
+        
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Overview">
+<a class="anchor" href="#Overview" aria-hidden="true"><span class="octicon octicon-link"></span></a>Overview<a class="anchor-link" href="#Overview"> </a>
+</h2>
+<p>KASAMAX B1 is a DDoS bot for Windows, written in C++. It comes from the developer of <a href="https://any.run/cybersecurity-blog/kamasers-technical-analysis/">Kamasers</a>, but it is a different program with its own commands and report format. The newer of the two builds we have can also download and run files and turn the machine into a SOCKS5 proxy. We found no public reporting on it as of 2026-12-29.</p>
+<p>This post is based on static analysis. We did not contact the C2.</p>
+<h3 id="Name">
+<a class="anchor" href="#Name" aria-hidden="true"><span class="octicon octicon-link"></span></a>Name<a class="anchor-link" href="#Name"> </a>
+</h3>
+<p>The name is the developer's. The debug path in the June 2026 build puts the bot in folder <code>B1</code> of a project called KASAMAX:</p>
+
+<pre><code>C:\Users\lik\Desktop\KASAMAX26-04-2026B1B2TGCLOUDY\KASAMAX\KAMASAX\B1\svchostxar\svchost\Release\svchost.pdb</code></pre>
+<p>A Kamasers build from July 2026 was compiled from folder <code>B3</code> of the same project:</p>
+
+<pre><code>C:\Users\lik\Desktop\KASAMAX26-04-2026B1B2TGCLOUDY\KASAMAX\KAMASAX\B3\pitbull\svchost_FUSCATED\Release\svchost.pdb</code></pre>
+<p>The older B1 build comes from a project named <code>NOTOCAR</code>, Spanish for "do not touch".</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Samples">
+<a class="anchor" href="#Samples" aria-hidden="true"><span class="octicon octicon-link"></span></a>Samples<a class="anchor-link" href="#Samples"> </a>
+</h2>
+<table>
+<thead>
+<tr>
+<th>SHA256</th>
+<th>Compiled</th>
+<th>Build tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>527acb7f743cecba69993e888e5c63304a262942380fa85bdd980bed80d14733</code></td>
+<td>2025-09-04</td>
+<td><code>666</code></td>
+</tr>
+<tr>
+<td><code>72983ad86e1420c18b05301787a22245b631331e3c82678ae00d2120082677f4</code></td>
+<td>2026-06-17</td>
+<td><code>JUNXIL</code></td>
+</tr>
+</tbody>
+</table>
+<p>We do not know how either build is delivered.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Analysis">
+<a class="anchor" href="#Analysis" aria-hidden="true"><span class="octicon octicon-link"></span></a>Analysis<a class="anchor-link" href="#Analysis"> </a>
+</h2>
+<h3 id="Link-to-Kamasers">
+<a class="anchor" href="#Link-to-Kamasers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Link to Kamasers<a class="anchor-link" href="#Link-to-Kamasers"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>KASAMAX B1</th>
+<th>Kamasers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project folder</td>
+<td><code>KASAMAX\...\B1</code></td>
+<td><code>KASAMAX\...\B3</code></td>
+</tr>
+<tr>
+<td>Cloudflare account</td>
+<td><code>laserkusym</code></td>
+<td>
+<code>laserkusym</code> in four builds from 2026</td>
+</tr>
+<tr>
+<td>Report fields</td>
+<td>
+<code>bot_id</code>, <code>task_id</code>, <code>build_version</code>
+</td>
+<td>
+<code>uid</code>, <code>tid</code>, <code>bv</code>
+</td>
+</tr>
+<tr>
+<td>Commands only this bot has</td>
+<td>
+<code>!SSL-EXHAUST</code>, <code>!DNS-QUERY-FLOOD</code>, <code>!advancedsyn</code>, <code>!NTP-AMP</code>
+</td>
+<td>
+<code>!graphql</code>, <code>!httphulk</code>, <code>!fastflood</code>, <code>!udppro</code>
+</td>
+</tr>
+</tbody>
+</table>
+<p>ANY.RUN saw a Kamasers infection receive the Spanish command <code>!descargar</code> (download). None of the Kamasers builds we have contain that command, but the older B1 build does.</p>
+<h3 id="Finding-the-C2">
+<a class="anchor" href="#Finding-the-C2" aria-hidden="true"><span class="octicon octicon-link"></span></a>Finding the C2<a class="anchor-link" href="#Finding-the-C2"> </a>
+</h3>
+<p>The bot does not contain the address of its C2. It reads the address from several places:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>2025 build</th>
+<th>2026 build</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GitHub Gist</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Dropbox file</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Description of a Telegram chat</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Bitbucket file</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Cloudflare Workers</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>DNS TXT record of <code>confvx.&lt;domain&gt;</code>
+</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Transactions of an Ethereum address, through Etherscan</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>The 2025 build encrypts these settings with AES-256-CBC. The key is <code>MySuperSecretKeyForAES256IsGood!</code>, and the first 16 bytes of each value are the IV. The 2026 build stores them in plain text.</p>
+<h3 id="Report">
+<a class="anchor" href="#Report" aria-hidden="true"><span class="octicon octicon-link"></span></a>Report<a class="anchor-link" href="#Report"> </a>
+</h3>
+<p>The bot reports to the C2 in JSON:</p>
+
+<pre><code>{"bot_id":"","task_id":"","status":"","message":"","build_version":"","admin_rights":"","c2_source":"","system_info":{"os":"","ram":"","username":"","pc_arch":""}}</code></pre>
+<p><code>c2_source</code> tells the operator which source the C2 address came from. The 2025 build also measures the connection speed with a 10 MB test file and sends the disk serial number.</p>
+<h3 id="Commands">
+<a class="anchor" href="#Commands" aria-hidden="true"><span class="octicon octicon-link"></span></a>Commands<a class="anchor-link" href="#Commands"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Commands</th>
+<th>Action</th>
+<th>Builds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<code>!httpflood</code>, <code>!httpbypass</code>, <code>!httppost</code>, <code>!slowloris</code>, <code>!RUDY</code>
+</td>
+<td>HTTP attacks</td>
+<td>Both</td>
+</tr>
+<tr>
+<td>
+<code>!httpget</code>, <code>!http2</code>, <code>!tlsflood</code>
+</td>
+<td>HTTP and TLS attacks</td>
+<td>2026</td>
+</tr>
+<tr>
+<td><code>!SSL-EXHAUST</code></td>
+<td>TLS attack</td>
+<td>Both</td>
+</tr>
+<tr>
+<td>
+<code>!tcp</code>, <code>!udp</code>, <code>!DNS-QUERY-FLOOD</code>
+</td>
+<td>TCP, UDP and DNS floods</td>
+<td>Both</td>
+</tr>
+<tr>
+<td>
+<code>!syn</code>, <code>!ack</code>, <code>!advancedsyn</code>, <code>!udpraw</code>, <code>!icmp</code>
+</td>
+<td>Raw socket floods</td>
+<td>Both</td>
+</tr>
+<tr>
+<td>
+<code>!DNS-AMP</code>, <code>!NTP-AMP</code>
+</td>
+<td>Amplification attacks</td>
+<td>Both</td>
+</tr>
+<tr>
+<td><code>!visit</code></td>
+<td>Open a URL</td>
+<td>Both</td>
+</tr>
+<tr>
+<td><code>!descargar</code></td>
+<td>Download and run a file. The bot only replies that this is disabled in this build</td>
+<td>2025</td>
+</tr>
+<tr>
+<td><code>!download</code></td>
+<td>Download and run a file</td>
+<td>2026</td>
+</tr>
+<tr>
+<td><code>!prozip</code></td>
+<td>Download a ZIP file and unpack it with PowerShell</td>
+<td>2026</td>
+</tr>
+<tr>
+<td><code>!proxy</code></td>
+<td>Start or stop a SOCKS5 proxy. Needs administrator rights to add a firewall rule</td>
+<td>2026</td>
+</tr>
+<tr>
+<td><code>!stop</code></td>
+<td>Stop the current task</td>
+<td>Both</td>
+</tr>
+</tbody>
+</table>
+<p>The raw socket and amplification attacks need administrator rights. Without them the 2026 build returns an error, and the 2025 build sends normal TCP or UDP traffic instead.</p>
+<p>If the bot cannot confirm the firewall rule, it does not start the proxy, "to avoid alert".</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="IOCs">
+<a class="anchor" href="#IOCs" aria-hidden="true"><span class="octicon octicon-link"></span></a>IOCs<a class="anchor-link" href="#IOCs"> </a>
+</h2>
+<h3 id="Network">
+<a class="anchor" href="#Network" aria-hidden="true"><span class="octicon octicon-link"></span></a>Network<a class="anchor-link" href="#Network"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Build</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>huzuy[.]com</code></td>
+<td>2026</td>
+</tr>
+<tr>
+<td><code>maruskes[.]org</code></td>
+<td>2026</td>
+</tr>
+<tr>
+<td><code>gallonex[.]com</code></td>
+<td>2026</td>
+</tr>
+<tr>
+<td><code>windowmv[.]com</code></td>
+<td>2026</td>
+</tr>
+<tr>
+<td><code>maka.laserkusym.workers[.]dev</code></td>
+<td>2026</td>
+</tr>
+<tr>
+<td><code>bua.laserkusym.workers[.]dev</code></td>
+<td>2026</td>
+</tr>
+<tr>
+<td><code>camy.laserkusym.workers[.]dev</code></td>
+<td>2026</td>
+</tr>
+<tr>
+<td><code>r6.laserkusym.workers[.]dev</code></td>
+<td>2026</td>
+</tr>
+<tr>
+<td><code>hxxps://gist.github[.]com/MANRSJA/e2501c901fd303b2309d05f646298659.js</code></td>
+<td>2026</td>
+</tr>
+<tr>
+<td><code>hxxps://gist.github[.]com/MANRSJA/8acbddca19be46e25b09d5b51d296321.js</code></td>
+<td>2026</td>
+</tr>
+<tr>
+<td><code>hxxps://gist.github[.]com/vallektresx-create/788c730ac1132a306f9e5e3ed083ed41.js</code></td>
+<td>2026</td>
+</tr>
+<tr>
+<td><code>hxxps://gist.github[.]com/vallektresx-create/dba6aea5d537560451b8b015f3778c3e.js</code></td>
+<td>2026</td>
+</tr>
+<tr>
+<td><code>hxxps://bitbucket[.]org/sertysx/repoy/raw/main/baka.txt</code></td>
+<td>2026</td>
+</tr>
+<tr>
+<td><code>hxxps://dl.dropboxusercontent[.]com/scl/fi/orl5dw5tg0jlzyf4ssu59/wv.txt</code></td>
+<td>2026</td>
+</tr>
+<tr>
+<td><code>hxxps://gist.github[.]com/paronyky/2b78e399901737f7205c5b2310e0a6c8.js</code></td>
+<td>2025</td>
+</tr>
+<tr>
+<td><code>hxxps://dl.dropboxusercontent[.]com/scl/fi/19jsbm374mlorrtp6bpoy/efo.txt</code></td>
+<td>2025</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Other">
+<a class="anchor" href="#Other" aria-hidden="true"><span class="octicon octicon-link"></span></a>Other<a class="anchor-link" href="#Other"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Artefact</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ethereum address</td>
+<td><code>0x40f4e0a2326aa99d9591364d1c9f398002f2882e</code></td>
+</tr>
+<tr>
+<td>Telegram chat, 2026 build</td>
+<td><code>-1003789740503</code></td>
+</tr>
+<tr>
+<td>Telegram chat, 2025 build</td>
+<td><code>-1003099454562</code></td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</div>
+
+
+
+  </div><a class="u-url" href="/kasamax/kamasers/bot/ddos/2026/12/29/kasamax-b1.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col">
+        <p class="feed-subscribe">
+          <a href="/feed.xml">
+            <svg class="svg-icon orange">
+              <use xlink:href="/assets/minima-social-icons.svg#rss"></use>
+            </svg><span>Subscribe</span>
+          </a>
+        </p>
+      </div>
+      <div class="footer-col">
+        <p></p>
+      </div>
+    </div>
+
+    <div class="social-links"><ul class="social-media-list"></ul>
+</div>
+
+  </div>
+
+</footer>
+</body>
+
+</html>

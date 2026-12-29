@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="twitter:card" content="summary_large_image" /><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>VOID (XWorm) | OALABS Research</title>
+<meta name="generator" content="Jekyll v4.1.1" />
+<meta property="og:title" content="VOID (XWorm)" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A cross-platform .NET RAT modelled on XWorm that spreads over SSH" />
+<meta name="twitter:description" property="og:description" content="A cross-platform .NET RAT modelled on XWorm that spreads over SSH" />
+<link rel="canonical" href="https://research.openanalysis.net/void/xworm/rat/worm/linux/dotnet/2026/12/29/void-xworm.html" />
+<meta property="og:url" content="https://research.openanalysis.net/void/xworm/rat/worm/linux/dotnet/2026/12/29/void-xworm.html" />
+<meta property="og:site_name" content="OALABS Research" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-29T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-29T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="VOID (XWorm)" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-29T00:00:00+00:00","datePublished":"2026-12-29T00:00:00+00:00","description":"A cross-platform .NET RAT modelled on XWorm that spreads over SSH","headline":"VOID (XWorm)","mainEntityOfPage":{"@type":"WebPage","@id":"https://research.openanalysis.net/void/xworm/rat/worm/linux/dotnet/2026/12/29/void-xworm.html"},"url":"https://research.openanalysis.net/void/xworm/rat/worm/linux/dotnet/2026/12/29/void-xworm.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/style.css"><link type="application/atom+xml" rel="alternate" href="https://research.openanalysis.net/feed.xml" title="OALABS Research" /><link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Primer/15.2.0/primer.css" integrity="sha512-xTz2ys4coGAOz8vuV1NcQBkgVmKhsSEtjbqyMJbBHRplFuvKIUo6xhLHpAyPt9mfR6twHJgn9OgVLuqOvjeBhg==" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha512-1PKOgIY59xJ8Co8+NE6FZ+LOAZKjy+KY8iq0G4B3CyeY6wYHN3yt9PW0XpSriVlkMXe40PTKnXrLnZ9+fkDaog==" crossorigin="anonymous" />
+
+<script>
+function wrap_img(fn) {
+    if (document.attachEvent ? document.readyState === "complete" : document.readyState !== "loading") {
+        var elements = document.querySelectorAll(".post img");
+        Array.prototype.forEach.call(elements, function(el, i) {
+            if (el.getAttribute("title") && (el.className != "emoji")) {
+                const caption = document.createElement('figcaption');
+                var node = document.createTextNode(el.getAttribute("title"));
+                caption.appendChild(node);
+                const wrapper = document.createElement('figure');
+                wrapper.className = 'image';
+                el.parentNode.insertBefore(wrapper, el);
+                el.parentNode.removeChild(el);
+                wrapper.appendChild(el);
+                wrapper.appendChild(caption);
+            }
+        });
+    } else { document.addEventListener('DOMContentLoaded', fn); }
+}
+window.onload = wrap_img;
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+    // add link icon to anchor tags
+    var elem = document.querySelectorAll(".anchor-link")
+    elem.forEach(e => (e.innerHTML = '<i class="fas fa-link fa-xs"></i>'));
+    });
+</script>
+</head>
+<body><header class="site-header">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">OALABS Research</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/categories/">Tags</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">VOID (XWorm)</h1><p class="page-description">A cross-platform .NET RAT modelled on XWorm that spreads over SSH</p><p class="post-meta post-meta-title"><time class="dt-published" datetime="2026-12-29T00:00:00+00:00" itemprop="datePublished">
+        Dec 29, 2026
+      </time>
+       • <span class="read-time" title="Estimated read time">
+    
+    
+      4 min read
+    
+</span></p>
+
+    
+      <p class="category-tags"><i class="fas fa-tags category-tags-icon"></i></i> 
+      
+        <a class="category-tags-link" href="/categories/#void">void</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#xworm">xworm</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#rat">rat</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#worm">worm</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#linux">linux</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#dotnet">dotnet</a>
+        
+      
+      </p>
+    
+
+    
+      
+        <div class="pb-5 d-flex flex-justify-left">
+            <div class="px-2">
+                <a href="https://www.youtube.com/c/OALabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-YouTube-FF0000" alt="Join us on YouTube">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.twitch.tv/oalabslive" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/twitch/status/oalabslive?style=social" alt="Join us on Twitch">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://discord.gg/cw4U3WHvpn" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-Join Our Discord-blueviolet" alt="Join Discord">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.patreon.com/oalabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-OALABS Patreon-FF424D" alt="Support us on Patreon">
+                </a>
+            </div>
+          <div class="px-2">
+
+    <a href="https://github.com/OALabs/research/tree/master/_notebooks/2026-12-29-void-xworm.ipynb" role="button" target="_blank">
+<img class="notebook-badge-image" src="/assets/badges/github.svg" alt="View On GitHub">
+    </a>
+</div>
+
+          
+          
+          
+        </div>
+      </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#Overview">Overview </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Name">Name </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#Samples">Samples </a></li>
+<li class="toc-entry toc-h2"><a href="#Analysis">Analysis </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Link-to-XWorm">Link to XWorm </a></li>
+<li class="toc-entry toc-h3"><a href="#Configuration">Configuration </a></li>
+<li class="toc-entry toc-h3"><a href="#C2">C2 </a></li>
+<li class="toc-entry toc-h3"><a href="#Spreading">Spreading </a></li>
+<li class="toc-entry toc-h3"><a href="#Data-theft">Data theft </a></li>
+<li class="toc-entry toc-h3"><a href="#Other-commands">Other commands </a></li>
+<li class="toc-entry toc-h3"><a href="#Persistence">Persistence </a></li>
+<li class="toc-entry toc-h3"><a href="#Evasion">Evasion </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#IOCs">IOCs </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Network">Network </a></li>
+<li class="toc-entry toc-h3"><a href="#Host">Host </a></li>
+</ul>
+</li>
+</ul><!--
+#################################################
+### THIS FILE WAS AUTOGENERATED! DO NOT EDIT! ###
+#################################################
+# file to edit: _notebooks/2026-12-29-void-xworm.ipynb
+-->
+
+<div class="container" id="notebook-container">
+        
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Overview">
+<a class="anchor" href="#Overview" aria-hidden="true"><span class="octicon octicon-link"></span></a>Overview<a class="anchor-link" href="#Overview"> </a>
+</h2>
+<p>VOID is a remote access trojan (RAT) written in .NET 10 for Linux and Windows. Its commands and check-in message are modelled on XWorm, but the code is its own. On Linux it collects SSH credentials and copies itself to other machines. It also steals browser data, crypto wallets, cloud keys and AI service logins. We found no public reporting on it as of 2026-12-29.</p>
+<p>This post is based on static analysis of one build. We did not contact the C2.</p>
+<h3 id="Name">
+<a class="anchor" href="#Name" aria-hidden="true"><span class="octicon octicon-link"></span></a>Name<a class="anchor-link" href="#Name"> </a>
+</h3>
+<p>VOID is the developer's name for the project. The code contains the path <code>/home/mnsjtxy/VOID/_run/bootdiag</code> and reads an environment variable named <code>VOID_PORT</code>. We call it VOID (XWorm) to keep it apart from <a href="https://securityscorecard.com/research/a-technical-analysis-of-the-quasar-forked-rat-called-void-rat">VoidRAT</a>, which is a fork of Quasar, and from the Linux malware VoidLink. The program itself is named <code>colord</code>, after the Linux color management service.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Samples">
+<a class="anchor" href="#Samples" aria-hidden="true"><span class="octicon octicon-link"></span></a>Samples<a class="anchor-link" href="#Samples"> </a>
+</h2>
+<table>
+<thead>
+<tr>
+<th>SHA256</th>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1c5ceda3080cb60d2d08e30a56c0615525b334a9577f296d7f201f23d1470ca6</code></td>
+<td><code>colord.exe</code></td>
+<td>.NET single-file bundle for 64-bit Windows</td>
+</tr>
+<tr>
+<td><code>aae89872bfba488523efa105b468aa7fba6739a4111541047b4af6dd1024c41c</code></td>
+<td><code>colord.dll</code></td>
+<td>Main program, inside the bundle</td>
+</tr>
+<tr>
+<td><code>5a8cddcfbea6ac5ceea0d7660d92af1e01b791869fbf1562924439dc6b678374</code></td>
+<td><code>libcolord.dll</code></td>
+<td>Networking, evasion and persistence library, inside the bundle</td>
+</tr>
+</tbody>
+</table>
+<p>This build is packaged for Windows, but most of the code is for Linux. We have not seen a Linux build.</p>
+<p>Our <a href="https://support.unpac.me/sourceintel/">SourceIntel</a> web crawler identified the bundle on 2026-10-29 at <code>http://23.155.44[.]149/colord.exe</code>. The same server is the C2. We do not know how victims are led to that address.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Analysis">
+<a class="anchor" href="#Analysis" aria-hidden="true"><span class="octicon octicon-link"></span></a>Analysis<a class="anchor-link" href="#Analysis"> </a>
+</h2>
+<h3 id="Link-to-XWorm">
+<a class="anchor" href="#Link-to-XWorm" aria-hidden="true"><span class="octicon octicon-link"></span></a>Link to XWorm<a class="anchor-link" href="#Link-to-XWorm"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>XWorm</th>
+<th>VOID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Check-in</td>
+<td>
+<code>INFO</code>, ID, user, OS, group, date, USB, admin, camera, CPU, GPU, RAM, antivirus</td>
+<td>The same fields in the same order. USB, admin and camera are fixed values</td>
+</tr>
+<tr>
+<td>Date format</td>
+<td><code>dd/MM/yyy</code></td>
+<td><code>dd/MM/yyy</code></td>
+</tr>
+<tr>
+<td>Commands</td>
+<td>
+<code>StartDDos</code>, <code>Urlhide</code>, <code>Xchat</code>, <code>OfflineGet</code>, <code>Shosts</code>
+</td>
+<td>The same names, plus its own</td>
+</tr>
+<tr>
+<td>Encryption</td>
+<td>AES-ECB</td>
+<td>AES-GCM, with AES-ECB as a fallback when it decrypts</td>
+</tr>
+</tbody>
+</table>
+<p>The class names, the key exchange and the spreading code are not from XWorm. We think the developer rewrote the client from scratch using XWorm as a template.</p>
+<h3 id="Configuration">
+<a class="anchor" href="#Configuration" aria-hidden="true"><span class="octicon octicon-link"></span></a>Configuration<a class="anchor-link" href="#Configuration"> </a>
+</h3>
+<p>The defaults are in plain text in the main function. Each one can be changed with a command line option.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server</td>
+<td><code>23.155.44[.]149</code></td>
+</tr>
+<tr>
+<td>Port</td>
+<td><code>7665</code></td>
+</tr>
+<tr>
+<td>Key</td>
+<td><code>f8b6fae5c9cbef71bef9c11a7fb8531e</code></td>
+</tr>
+<tr>
+<td>Separator</td>
+<td><code>&lt;|&gt;</code></td>
+</tr>
+<tr>
+<td>Group</td>
+<td><code>Default</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="C2">
+<a class="anchor" href="#C2" aria-hidden="true"><span class="octicon octicon-link"></span></a>C2<a class="anchor-link" href="#C2"> </a>
+</h3>
+<p>The bot starts with a <code>KEY_EXCHANGE</code> message and then sends its check-in. It can wrap its traffic in HTTP POST requests that use a random path such as <code>/api/telemetry</code> and a <code>Host</code> header picked from a list of well-known sites, such as <code>api.github.com</code>. The traffic still goes to the C2.</p>
+<h3 id="Spreading">
+<a class="anchor" href="#Spreading" aria-hidden="true"><span class="octicon octicon-link"></span></a>Spreading<a class="anchor-link" href="#Spreading"> </a>
+</h3>
+<p>The bot looks for SSH credentials in:</p>
+<ul>
+<li>the command lines of running <code>ssh</code> and <code>sshpass</code> processes</li>
+<li>the <code>SSHPASS</code> environment variable of running processes</li>
+<li>private keys in <code>~/.ssh</code>
+</li>
+<li>
+<code>.env</code> files and <code>wp-config.php</code>
+</li>
+</ul>
+<p>It gets its targets from <code>known_hosts</code>, the SSH config, running SSH processes and a scan of the local network. For each target it logs in with <code>/usr/bin/ssh</code>, copies itself to a hidden file and starts the copy with <code>setsid</code>. The copy gets the C2 address, a hop count and a limit on how many more machines it may infect. The infected machine reports back with <code>spread_report</code>.</p>
+<p>This code needs <code>/usr/bin/ssh</code>, so it does not work on Windows.</p>
+<h3 id="Data-theft">
+<a class="anchor" href="#Data-theft" aria-hidden="true"><span class="octicon octicon-link"></span></a>Data theft<a class="anchor-link" href="#Data-theft"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browsers</td>
+<td>Cookies, saved logins and local storage from Chrome, Chromium, Edge, Brave, Vivaldi and Firefox</td>
+</tr>
+<tr>
+<td>Wallets</td>
+<td>Exodus, Electrum, Phantom, Solana and Ethereum key files, seed phrases</td>
+</tr>
+<tr>
+<td>AI services</td>
+<td>ChatGPT and Claude sessions, OpenAI and Google API keys</td>
+</tr>
+<tr>
+<td>Developer and cloud</td>
+<td>AWS, Google Cloud, Docker, Kubernetes, GitHub, GitLab, npm and PyPI credentials</td>
+</tr>
+<tr>
+<td>Payment</td>
+<td>Stripe and Braintree keys, card numbers</td>
+</tr>
+<tr>
+<td>Other</td>
+<td>Shell history, database connection strings, Telegram bot tokens, Discord webhooks</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Other-commands">
+<a class="anchor" href="#Other-commands" aria-hidden="true"><span class="octicon octicon-link"></span></a>Other commands<a class="anchor-link" href="#Other-commands"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Commands</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<code>RunShell</code>, <code>shell_start</code>, <code>CmdShellStart</code>
+</td>
+<td>Run a command or open a shell</td>
+</tr>
+<tr>
+<td>
+<code>DW</code>, <code>LN</code>, <code>FM</code>
+</td>
+<td>Download and run a file, or load a .NET program</td>
+</tr>
+<tr>
+<td>
+<code>stage</code>, <code>stage_url</code>
+</td>
+<td>Run shellcode</td>
+</tr>
+<tr>
+<td>
+<code>StartDDos</code>, <code>StopDDos</code>
+</td>
+<td>DDoS</td>
+</tr>
+<tr>
+<td>
+<code>StartClipper</code>, <code>ClipperSetAddr</code>
+</td>
+<td>Replace wallet addresses in the clipboard</td>
+</tr>
+<tr>
+<td>
+<code>capture_start</code>, <code>capture_dump</code>
+</td>
+<td>Keylogger</td>
+</tr>
+<tr>
+<td>
+<code>screenshot</code>, <code>rdp</code>
+</td>
+<td>Screenshot and screen streaming</td>
+</tr>
+<tr>
+<td>
+<code>sethosts</code>, <code>blockdomain</code>
+</td>
+<td>Edit the hosts file</td>
+</tr>
+</tbody>
+</table>
+<p>The default clipper addresses are placeholders. The Bitcoin one is the address from the first Bitcoin block, so the operator has to set their own.</p>
+<h3 id="Persistence">
+<a class="anchor" href="#Persistence" aria-hidden="true"><span class="octicon octicon-link"></span></a>Persistence<a class="anchor-link" href="#Persistence"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux</td>
+<td>systemd user service or crontab</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td>Copy at <code>Microsoft\Windows\Themes\dllhost.exe</code>, a Run key named <code>Themes</code> and a scheduled task named <code>ThemeSync</code>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Evasion">
+<a class="anchor" href="#Evasion" aria-hidden="true"><span class="octicon octicon-link"></span></a>Evasion<a class="anchor-link" href="#Evasion"> </a>
+</h3>
+<p>On Linux the bot renames its process after a common service such as <code>dbus-daemon</code> or <code>pipewire</code>, and can delete its own file while it runs. It scores the machine for signs of a virtual machine, sandbox, container or debugger. The checks include the uptime, the number of CPUs, and whether any user has a shell history.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="IOCs">
+<a class="anchor" href="#IOCs" aria-hidden="true"><span class="octicon octicon-link"></span></a>IOCs<a class="anchor-link" href="#IOCs"> </a>
+</h2>
+<h3 id="Network">
+<a class="anchor" href="#Network" aria-hidden="true"><span class="octicon octicon-link"></span></a>Network<a class="anchor-link" href="#Network"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>23.155.44[.]149:7665</code></td>
+<td>C2</td>
+</tr>
+<tr>
+<td><code>http://23.155.44[.]149/colord.exe</code></td>
+<td>Download address of the bundle, seen 2026-10-29</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Host">
+<a class="anchor" href="#Host" aria-hidden="true"><span class="octicon octicon-link"></span></a>Host<a class="anchor-link" href="#Host"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Artefact</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows Run key</td>
+<td>
+<code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code>, value <code>Themes</code>
+</td>
+</tr>
+<tr>
+<td>Windows scheduled task</td>
+<td><code>Microsoft\Windows\Themes\ThemeSync</code></td>
+</tr>
+<tr>
+<td>Windows file</td>
+<td><code>Microsoft\Windows\Themes\dllhost.exe</code></td>
+</tr>
+<tr>
+<td>Linux hidden folders</td>
+<td>
+<code>~/.local/bin</code>, <code>~/.local/lib</code>, <code>~/.local/share</code>, <code>~/.cache</code>, <code>/dev/shm</code>
+</td>
+</tr>
+<tr>
+<td>Linux temporary files</td>
+<td>
+<code>/tmp/.self</code>, <code>/tmp/.&lt;random&gt;</code>
+</td>
+</tr>
+<tr>
+<td>Command line options</td>
+<td>
+<code>--spread-credit</code>, <code>--spread-callback</code>, <code>--key-file</code>, <code>--self-erase</code>
+</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</div>
+
+
+
+  </div><a class="u-url" href="/void/xworm/rat/worm/linux/dotnet/2026/12/29/void-xworm.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col">
+        <p class="feed-subscribe">
+          <a href="/feed.xml">
+            <svg class="svg-icon orange">
+              <use xlink:href="/assets/minima-social-icons.svg#rss"></use>
+            </svg><span>Subscribe</span>
+          </a>
+        </p>
+      </div>
+      <div class="footer-col">
+        <p></p>
+      </div>
+    </div>
+
+    <div class="social-links"><ul class="social-media-list"></ul>
+</div>
+
+  </div>
+
+</footer>
+</body>
+
+</html>
