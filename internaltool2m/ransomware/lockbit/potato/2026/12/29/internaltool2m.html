@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="twitter:card" content="summary_large_image" /><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>InternalTool2M (LockBit 3.0 Imposter) | OALABS Research</title>
+<meta name="generator" content="Jekyll v4.1.1" />
+<meta property="og:title" content="InternalTool2M (LockBit 3.0 Imposter)" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="New ransomware that uses the LockBit 3.0 name and arrives inside potato exploits" />
+<meta name="twitter:description" property="og:description" content="New ransomware that uses the LockBit 3.0 name and arrives inside potato exploits" />
+<link rel="canonical" href="https://research.openanalysis.net/internaltool2m/ransomware/lockbit/potato/2026/12/29/internaltool2m.html" />
+<meta property="og:url" content="https://research.openanalysis.net/internaltool2m/ransomware/lockbit/potato/2026/12/29/internaltool2m.html" />
+<meta property="og:site_name" content="OALABS Research" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-29T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-29T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="InternalTool2M (LockBit 3.0 Imposter)" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-29T00:00:00+00:00","datePublished":"2026-12-29T00:00:00+00:00","description":"New ransomware that uses the LockBit 3.0 name and arrives inside potato exploits","headline":"InternalTool2M (LockBit 3.0 Imposter)","mainEntityOfPage":{"@type":"WebPage","@id":"https://research.openanalysis.net/internaltool2m/ransomware/lockbit/potato/2026/12/29/internaltool2m.html"},"url":"https://research.openanalysis.net/internaltool2m/ransomware/lockbit/potato/2026/12/29/internaltool2m.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/style.css"><link type="application/atom+xml" rel="alternate" href="https://research.openanalysis.net/feed.xml" title="OALABS Research" /><link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Primer/15.2.0/primer.css" integrity="sha512-xTz2ys4coGAOz8vuV1NcQBkgVmKhsSEtjbqyMJbBHRplFuvKIUo6xhLHpAyPt9mfR6twHJgn9OgVLuqOvjeBhg==" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha512-1PKOgIY59xJ8Co8+NE6FZ+LOAZKjy+KY8iq0G4B3CyeY6wYHN3yt9PW0XpSriVlkMXe40PTKnXrLnZ9+fkDaog==" crossorigin="anonymous" />
+
+<script>
+function wrap_img(fn) {
+    if (document.attachEvent ? document.readyState === "complete" : document.readyState !== "loading") {
+        var elements = document.querySelectorAll(".post img");
+        Array.prototype.forEach.call(elements, function(el, i) {
+            if (el.getAttribute("title") && (el.className != "emoji")) {
+                const caption = document.createElement('figcaption');
+                var node = document.createTextNode(el.getAttribute("title"));
+                caption.appendChild(node);
+                const wrapper = document.createElement('figure');
+                wrapper.className = 'image';
+                el.parentNode.insertBefore(wrapper, el);
+                el.parentNode.removeChild(el);
+                wrapper.appendChild(el);
+                wrapper.appendChild(caption);
+            }
+        });
+    } else { document.addEventListener('DOMContentLoaded', fn); }
+}
+window.onload = wrap_img;
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+    // add link icon to anchor tags
+    var elem = document.querySelectorAll(".anchor-link")
+    elem.forEach(e => (e.innerHTML = '<i class="fas fa-link fa-xs"></i>'));
+    });
+</script>
+</head>
+<body><header class="site-header">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">OALABS Research</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/categories/">Tags</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">InternalTool2M (LockBit 3.0 Imposter)</h1><p class="page-description">New ransomware that uses the LockBit 3.0 name and arrives inside potato exploits</p><p class="post-meta post-meta-title"><time class="dt-published" datetime="2026-12-29T00:00:00+00:00" itemprop="datePublished">
+        Dec 29, 2026
+      </time>
+       • <span class="read-time" title="Estimated read time">
+    
+    
+      9 min read
+    
+</span></p>
+
+    
+      <p class="category-tags"><i class="fas fa-tags category-tags-icon"></i></i> 
+      
+        <a class="category-tags-link" href="/categories/#internaltool2m">internaltool2m</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#ransomware">ransomware</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#lockbit">lockbit</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#potato">potato</a>
+        
+      
+      </p>
+    
+
+    
+      
+        <div class="pb-5 d-flex flex-justify-left">
+            <div class="px-2">
+                <a href="https://www.youtube.com/c/OALabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-YouTube-FF0000" alt="Join us on YouTube">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.twitch.tv/oalabslive" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/twitch/status/oalabslive?style=social" alt="Join us on Twitch">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://discord.gg/cw4U3WHvpn" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-Join Our Discord-blueviolet" alt="Join Discord">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.patreon.com/oalabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-OALABS Patreon-FF424D" alt="Support us on Patreon">
+                </a>
+            </div>
+          <div class="px-2">
+
+    <a href="https://github.com/OALabs/research/tree/master/_notebooks/2026-12-29-internaltool2m.ipynb" role="button" target="_blank">
+<img class="notebook-badge-image" src="/assets/badges/github.svg" alt="View On GitHub">
+    </a>
+</div>
+
+          
+          
+          
+        </div>
+      </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#Overview">Overview </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Name">Name </a></li>
+<li class="toc-entry toc-h3"><a href="#Is-it-LockBit-3.0?">Is it LockBit 3.0? </a></li>
+<li class="toc-entry toc-h3"><a href="#Possible-link-to-the-BESCOM-attack">Possible link to the BESCOM attack </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#Infection-chain">Infection chain </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Loader">Loader </a></li>
+<li class="toc-entry toc-h3"><a href="#Modified-potatoes">Modified potatoes </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#Ransomware">Ransomware </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Ransom-note">Ransom note </a></li>
+<li class="toc-entry toc-h3"><a href="#Payment-site-and-decryptor">Payment site and decryptor </a></li>
+<li class="toc-entry toc-h3"><a href="#Recovery-without-paying">Recovery without paying </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#IOCs">IOCs </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Network">Network </a></li>
+<li class="toc-entry toc-h3"><a href="#Files-on-disk">Files on disk </a></li>
+<li class="toc-entry toc-h3"><a href="#Ransomware-(unpacked)">Ransomware (unpacked) </a></li>
+<li class="toc-entry toc-h3"><a href="#Modified-potatoes">Modified potatoes </a></li>
+<li class="toc-entry toc-h3"><a href="#Loaders">Loaders </a></li>
+</ul>
+</li>
+</ul><!--
+#################################################
+### THIS FILE WAS AUTOGENERATED! DO NOT EDIT! ###
+#################################################
+# file to edit: _notebooks/2026-12-29-internaltool2m.ipynb
+-->
+
+<div class="container" id="notebook-container">
+        
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Overview">
+<a class="anchor" href="#Overview" aria-hidden="true"><span class="octicon octicon-link"></span></a>Overview<a class="anchor-link" href="#Overview"> </a>
+</h2>
+<p>InternalTool2M is Windows ransomware written in C++. Its ransom note says "LOCKBIT 3.0", but we found none of the characteristic code or strings of LockBit 3.0 or LockBit 5.0 in it. The first files appeared on 2026-12-26. We found no public analysis of it as of 2026-12-29, but it may be the malware in a <a href="#Possible-link-to-the-BESCOM-attack">recent attack reported as LockBit 3.0</a>.</p>
+<p>The ransomware is hidden as shellcode inside modified versions of three public privilege escalation tools: <a href="https://github.com/zcgonvh/EfsPotato">EfsPotato</a>, <a href="https://github.com/BeichenDream/PrintNotifyPotato">PrintNotifyPotato</a> and <a href="https://github.com/BeichenDream/GodPotato">GodPotato</a>. These tools turn a service account with <code>SeImpersonatePrivilege</code>, such as an IIS or SQL Server account, into SYSTEM.</p>
+<p>This post is based on static analysis.</p>
+<h3 id="Name">
+<a class="anchor" href="#Name" aria-hidden="true"><span class="octicon octicon-link"></span></a>Name<a class="anchor-link" href="#Name"> </a>
+</h3>
+<p>The name is the developer's. The export table of the 64-bit build gives its file name as <code>InternalTool2M.exe</code>, and the 32-bit build as <code>InternalTool2M_x86.exe</code>. We add "LockBit 3.0 Imposter" because victims will see the name LockBit 3.0 in the ransom note.</p>
+<h3 id="Is-it-LockBit-3.0?">
+<a class="anchor" href="#Is-it-LockBit-3.0?" aria-hidden="true"><span class="octicon octicon-link"></span></a>Is it LockBit 3.0?<a class="anchor-link" href="#Is-it-LockBit-3.0?"> </a>
+</h3>
+<p>The ransom note and the Tor site both use the name LockBit 3.0, but the malware is different from the LockBit 3.0 (LockBit Black) described in public reports:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>LockBit 3.0</th>
+<th>InternalTool2M</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File encryption</td>
+<td><a href="https://www.picussecurity.com/resource/blog/the-lockbit-comeback-how-the-group-evolved-after-a-global-takedown">Modified Salsa20</a></td>
+<td>AES-256-GCM</td>
+</tr>
+<tr>
+<td>Key protection</td>
+<td>RSA-1024</td>
+<td>RSA-2048</td>
+</tr>
+<tr>
+<td>File extension</td>
+<td>Random, for example <code>.IzYqBW5pa</code>
+</td>
+<td><code>.lockbit</code></td>
+</tr>
+<tr>
+<td>Ransom note</td>
+<td><code>&lt;id&gt;.README.txt</code></td>
+<td><code>LOCKBIT-README.md</code></td>
+</tr>
+<tr>
+<td>Contact</td>
+<td><a href="https://github.com/threatlabz/ransomware_notes/blob/main/lockbit/%5Bid%5D.README.txt">Chat with the group</a></td>
+<td>None, the site is automated</td>
+</tr>
+</tbody>
+</table>
+<p>The LockBit 3.0 builder leaked in 2022 and other groups use it, but these differences show that InternalTool2M was not made with it. We found nothing that links it to the LockBit group. The code cannot rule out that someone connected to the group is using it.</p>
+<h3 id="Possible-link-to-the-BESCOM-attack">
+<a class="anchor" href="#Possible-link-to-the-BESCOM-attack" aria-hidden="true"><span class="octicon octicon-link"></span></a>Possible link to the BESCOM attack<a class="anchor-link" href="#Possible-link-to-the-BESCOM-attack"> </a>
+</h3>
+<p>On 2026-12-24, ransomware encrypted the rooftop solar application server of BESCOM, the electricity company of Bengaluru, India. The attack was <a href="https://www.thehindu.com/news/cities/bangalore/lockbit-30-ransomware-attack-cripples-bescoms-solar-rooftop-application-and-website/article71858826.ece">reported as LockBit 3.0</a>. The public details fit InternalTool2M better than the original LockBit 3.0:</p>
+<table>
+<thead>
+<tr>
+<th>BESCOM attack</th>
+<th>InternalTool2M</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://www.socialnews.xyz/2026/12/26/bescom-reports-ransomware-attack-on-solar-portal-lockbit-3-0-malware-suspected/">Attack on 2026-12-24, 15:00 to 15:30</a> local time (09:30 to 10:00 UTC)</td>
+<td>Builds compiled on 2026-12-22 and 2026-12-24 05:27 UTC</td>
+</tr>
+<tr>
+<td>File extensions changed to "LockBit"</td>
+<td>Adds <code>.lockbit</code>, where LockBit 3.0 adds a random extension</td>
+</tr>
+<tr>
+<td>Named as LockBit 3.0 in the police complaint</td>
+<td>Ransom note title is "LOCKBIT 3.0"</td>
+</tr>
+<tr>
+<td>MySQL 8.0 database encrypted</td>
+<td>Stops MySQL and other databases before it encrypts files</td>
+</tr>
+<tr>
+<td>Ransom note on the desktop</td>
+<td>Ransom note in each folder</td>
+</tr>
+</tbody>
+</table>
+<p>This is not proof. No sample, hash, Tor address or ransom note text from the attack <a href="https://otecosystem.com/bescom-cyberattack-solar-portal-ransomware/">has been published</a>, and compile times can be faked. The ransom note file name or the <code>LBG1</code> marker at the start of an encrypted file would confirm the link.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Infection-chain">
+<a class="anchor" href="#Infection-chain" aria-hidden="true"><span class="octicon octicon-link"></span></a>Infection chain<a class="anchor-link" href="#Infection-chain"> </a>
+</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. .NET loader</td>
+<td>Patches AMSI, decrypts a resource named <code>encdat</code> and runs it in memory</td>
+</tr>
+<tr>
+<td>2. Modified potato</td>
+<td>Gets a SYSTEM token and injects shellcode into another process</td>
+</tr>
+<tr>
+<td>3. Shellcode</td>
+<td>Decodes itself (SGN encoding) and loads the ransomware</td>
+</tr>
+<tr>
+<td>4. InternalTool2M</td>
+<td>Encrypts files</td>
+</tr>
+</tbody>
+</table>
+<p>Our <a href="https://support.unpac.me/sourceintel/">SourceIntel</a> web crawler identified two of the modified potatoes on 2026-12-28, at <code>http://95.214.181[.]8/pn86_w86.exe</code> and <code>http://95.214.181[.]8/ef86_w86.exe</code>.</p>
+<h3 id="Loader">
+<a class="anchor" href="#Loader" aria-hidden="true"><span class="octicon octicon-link"></span></a>Loader<a class="anchor-link" href="#Loader"> </a>
+</h3>
+<p>We found 20 loaders. Their assembly names follow one pattern: the potato, the architecture and a number, for example <code>st_ef64_d18</code>, <code>st_pn64_d02</code> and <code>st_gd64_d17</code>.</p>
+<h3 id="Modified-potatoes">
+<a class="anchor" href="#Modified-potatoes" aria-hidden="true"><span class="octicon octicon-link"></span></a>Modified potatoes<a class="anchor-link" href="#Modified-potatoes"> </a>
+</h3>
+<p>The potato builds do not run a command like the originals. They carry the shellcode as a Base64 string. The PrintNotifyPotato build tries <code>winlogon</code>, <code>LogonUI</code> and <code>explorer</code> as injection targets, and if all of them fail it runs the shellcode in its own SYSTEM thread. Each step is logged:</p>
+
+<pre><code>[PRIVESC][OK] SYSTEM token captured: user=
+[INJECT][OK] shellcode injection completed</code></pre>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Ransomware">
+<a class="anchor" href="#Ransomware" aria-hidden="true"><span class="octicon octicon-link"></span></a>Ransomware<a class="anchor-link" href="#Ransomware"> </a>
+</h2>
+<p>The encryption is real, not a simulation. We did not run it, but we traced the 64-bit build in code, from start to finish:</p>
+<ol>
+<li>It stops if <code>C:\LOCKBIT-README.md</code> already exists. We found no other check that limits where it runs, such as a list of allowed hosts or domains.</li>
+<li>If the 360 security products are running, it attacks their processes and services. It adds Microsoft Defender exclusions.</li>
+<li>It creates a random 32-byte master key and encrypts it with an RSA-2048 public key (OAEP, SHA-256). The result is the "key" in the ransom note. Only the holder of the private key can recover the master key.</li>
+<li>It stops processes, and stops and deletes database and backup services, so that their files are no longer in use.</li>
+<li>It searches fixed, removable and network drives, and network shares, and writes the ransom note in each folder.</li>
+<li>It encrypts files in place with AES-256-GCM, in 4 MB blocks, and renames them to <code>.lockbit</code>. Each file gets its own key, derived from the master key and 16 random bytes.</li>
+<li>It wipes the master key from memory and clears the event logs.</li>
+<li>It deletes shadow copies and backups, turns off Windows recovery, and deletes the contents of <code>System Volume Information</code> and <code>Recovery</code> on fixed drives.</li>
+</ol>
+<p>It only encrypts files larger than 2 MB, which favours databases, archives and disk images. It skips folders named <code>windows</code>, <code>programdata</code> and <code>appdata</code>, and files ending in <code>.exe</code>, <code>.dll</code>, <code>.sys</code>, <code>.msi</code>, <code>.jar</code>, <code>.log</code> and <code>.txt</code>.</p>
+<p>An encrypted file starts with a 32-byte header: the marker <code>LBG1</code>, the 16 random bytes, the original file size and the block size.</p>
+<p>Both builds have the same RSA key and the same ransom note. A <code>--selftest</code> option tests the encryption code and writes <code>PASS</code> or <code>FAIL</code> to a file.</p>
+<h3 id="Ransom-note">
+<a class="anchor" href="#Ransom-note" aria-hidden="true"><span class="octicon octicon-link"></span></a>Ransom note<a class="anchor-link" href="#Ransom-note"> </a>
+</h3>
+<p>The same note is written to each folder as <code>LOCKBIT-README.md</code>. The malware fills in a random 6-character id and the encrypted master key:</p>
+
+<pre><code>================================================================
+ LOCKBIT 3.0  ::  INCIDENT NOTICE
+================================================================
+
+WHAT HAPPENED
+  Every file worth keeping on this machine now ends in .lockbit.
+  Contents were replaced in place with AES-256-GCM, one key per file.
+  The originals are gone: no shadow copy, no recycle bin, no rollback.
+
+WHAT YOU STILL HAVE
+  A recovery key is printed at the bottom of this file, next to a short
+  label for this machine. The panel only ever asks for the key. Keep
+  this file intact: do not edit it, rename it, or move it.
+
+RECOVERY - EIGHT STEPS
+  01  install Tor Browser        https://www.torproject.org
+  02  open this address          hxxp://p57tis6pievlyxrc7vrbxeac3pviddeg643veub6ye47dca4jfispgad[.]onion/
+  03  paste the recovery key, press verify
+  04  upload one sealed file (max 10 MB) - it comes back readable, free,
+      so you can see the key is real before any money moves
+  05  the page prints a BTC address and the exact amount for this key
+  06  send that exact amount, wait for two confirmations
+  07  paste the key again - the decryptor appears, live for 48 hours
+  08  run it on this machine: .lockbit back to the original name
+
+WHAT BREAKS RECOVERY
+  - renaming, moving or editing a .lockbit file
+  - running third-party "recovery" utilities
+  - deleting this note
+  - underpaying, or paying from an exchange that batches outputs
+
+NOBODY WILL CONTACT YOU
+  No support channel, no ticket, no email, nobody to negotiate with.
+  The address is bound to the key and never changes for this machine.
+
+----------------------------------------------------------------
+ id   &lt;6 characters&gt;
+ key  &lt;encrypted master key, in hex&gt;
+----------------------------------------------------------------</code></pre>
+<h3 id="Payment-site-and-decryptor">
+<a class="anchor" href="#Payment-site-and-decryptor" aria-hidden="true"><span class="octicon octicon-link"></span></a>Payment site and decryptor<a class="anchor-link" href="#Payment-site-and-decryptor"> </a>
+</h3>
+<p>The ransomware does not contact the site. The victim opens it in Tor Browser. The site was online on 2026-12-29. Its home page names the same file marker and encryption as the malware: <code>LBG1</code>, AES-256-GCM and RSA-2048.</p>
+<p><img src="https://i.imgur.com/9pYZlUj.png" alt=""></p>
+<p>The site describes these steps:</p>
+<ol>
+<li>The victim pastes the 512-character key from the note. The server decrypts it with the RSA private key and rejects it if that fails.</li>
+<li>The site shows a Bitcoin address and an exact amount for that key. Neither is in the malware or on the public pages.</li>
+<li>The victim can upload one encrypted file, up to 10 MB, and get it back decrypted for free.</li>
+<li>The site watches the Bitcoin address and waits for two confirmations.</li>
+<li>The victim pastes the key again and downloads a decryptor that already contains the master key. The link and the file are deleted after 48 hours.</li>
+<li>The victim runs the decryptor on the infected machine.</li>
+</ol>
+<p><img src="https://i.imgur.com/1H6mV3p.png" alt=""></p>
+<p>We did not submit a key, so we do not know the price or if victims who pay get a working decryptor.</p>
+<p>The site says it also supports Linux, and that it chooses a Windows or Linux decryptor from an "OS tag inside the KEY". This matches the malware, which encrypts the tag <code>LBG1W64</code> and the Windows version together with the master key. We have not found a Linux build.</p>
+<p>The site also has a "Data Leak Blog" for victims who do not pay. It listed no victims on 2026-12-29. We found no code in the ransomware that steals files.</p>
+<p><img src="https://i.imgur.com/uaa2fWa.png" alt=""></p>
+<p>The builds we analyzed contain no decryption code. The key in the note cannot decrypt files by itself, because it is the master key encrypted with the attacker's RSA public key. The attacker needs the matching private key to recover it. With the master key and the header of each file, the file can be decrypted and its original size restored.</p>
+<h3 id="Recovery-without-paying">
+<a class="anchor" href="#Recovery-without-paying" aria-hidden="true"><span class="octicon octicon-link"></span></a>Recovery without paying<a class="anchor-link" href="#Recovery-without-paying"> </a>
+</h3>
+<p>We found no flaw in the encryption that allows free recovery. These points can help responders:</p>
+<ul>
+<li>Files of 2 MB or less are not encrypted.</li>
+<li>The master key is in memory while files are being encrypted. A memory capture taken before the malware wipes it could save the key.</li>
+<li>Keep the ransom notes and <code>C:\Users\Public\&lt;6 characters&gt;.txt</code>. They hold the encrypted master key.</li>
+<li>An existing note is never replaced. If two machines encrypt the same network share, the note in a folder may hold the key of only the first machine.</li>
+</ul>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="IOCs">
+<a class="anchor" href="#IOCs" aria-hidden="true"><span class="octicon octicon-link"></span></a>IOCs<a class="anchor-link" href="#IOCs"> </a>
+</h2>
+<h3 id="Network">
+<a class="anchor" href="#Network" aria-hidden="true"><span class="octicon octicon-link"></span></a>Network<a class="anchor-link" href="#Network"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hxxp://95.214.181[.]8/pn86_w86.exe</code></td>
+<td>Modified PrintNotifyPotato, 32-bit</td>
+</tr>
+<tr>
+<td><code>hxxp://95.214.181[.]8/ef86_w86.exe</code></td>
+<td>Modified EfsPotato, 32-bit</td>
+</tr>
+<tr>
+<td><code>p57tis6pievlyxrc7vrbxeac3pviddeg643veub6ye47dca4jfispgad[.]onion</code></td>
+<td>Tor site for payment, decryptor and leak blog</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Files-on-disk">
+<a class="anchor" href="#Files-on-disk" aria-hidden="true"><span class="octicon octicon-link"></span></a>Files on disk<a class="anchor-link" href="#Files-on-disk"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LOCKBIT-README.md</code></td>
+<td>Ransom note, in each folder</td>
+</tr>
+<tr>
+<td><code>C:\LOCKBIT-README.md</code></td>
+<td>Ransom note, also stops a second run</td>
+</tr>
+<tr>
+<td><code>*.lockbit</code></td>
+<td>Encrypted files, starting with <code>LBG1</code>
+</td>
+</tr>
+<tr>
+<td><code>C:\Users\Public\two</code></td>
+<td>Path of the file being encrypted</td>
+</tr>
+<tr>
+<td><code>C:\Users\Public\&lt;6 characters&gt;.txt</code></td>
+<td>Copy of the encrypted key</td>
+</tr>
+<tr>
+<td><code>C:\Users\Public\elst.txt</code></td>
+<td>List of event logs to clear</td>
+</tr>
+<tr>
+<td><code>C:\Users\Public\lbg1_selftest.txt</code></td>
+<td>Encryption self-test</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Ransomware-(unpacked)">
+<a class="anchor" href="#Ransomware-(unpacked)" aria-hidden="true"><span class="octicon octicon-link"></span></a>Ransomware (unpacked)<a class="anchor-link" href="#Ransomware-(unpacked)"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>SHA256</th>
+<th>Build</th>
+<th>Compiled</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>7dd0b2bce1ed80b1ca1e44859c5f8a8ae37be98f0ae8ae62cda8ff0c0380082d</code></td>
+<td>x64</td>
+<td>2026-12-22</td>
+</tr>
+<tr>
+<td><code>0e05f03b5fdfb7ffd99ebf3a8d251811442777fcfe538f4dda6a80b806955ce2</code></td>
+<td>x86</td>
+<td>2026-12-24</td>
+</tr>
+</tbody>
+</table>
+<p>We rebuilt these two files from the shellcode, so their hashes will not match a memory dump.</p>
+<h3 id="Modified-potatoes">
+<a class="anchor" href="#Modified-potatoes" aria-hidden="true"><span class="octicon octicon-link"></span></a>Modified potatoes<a class="anchor-link" href="#Modified-potatoes"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>SHA256</th>
+<th>Tool</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>6a4bc517db1e9e12438f5909ef4546a52db2a676d6bb0fe80f8fdc03ab4e01a3</code></td>
+<td>EfsPotato</td>
+</tr>
+<tr>
+<td><code>3cf5a14ee8cce058f11968ada059765de4ac63d65969ef11349ba2672b156da0</code></td>
+<td>EfsPotato</td>
+</tr>
+<tr>
+<td><code>459e853b823557ca0e5034d6407c3481d387d8184dcdec94778c068c20a62cde</code></td>
+<td>EfsPotato</td>
+</tr>
+<tr>
+<td><code>3e65e1e1890f9de6641c22bece5c662b2d6b93410fdbb375eedefeb80df53576</code></td>
+<td>EfsPotato, 32-bit</td>
+</tr>
+<tr>
+<td><code>193e4d4c14d36ea208a78b6c22b9c7e6e01451df7d60bf0211c35d0c503ba9a8</code></td>
+<td>GodPotato</td>
+</tr>
+<tr>
+<td><code>2d8d72b57751110dea7b8f53573a11a54b7e5076287252e19c16935843d157be</code></td>
+<td>PrintNotifyPotato</td>
+</tr>
+<tr>
+<td><code>3019ac4845927007851193d340c107c13daa9d228aec2e1eb1de07e034bad8bc</code></td>
+<td>PrintNotifyPotato</td>
+</tr>
+<tr>
+<td><code>fa5f4c5d6184909d22dcd31fa5cec8e76f3dbc1411c6766844a49f88aee665bb</code></td>
+<td>PrintNotifyPotato, 32-bit</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Loaders">
+<a class="anchor" href="#Loaders" aria-hidden="true"><span class="octicon octicon-link"></span></a>Loaders<a class="anchor-link" href="#Loaders"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>SHA256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>091692f821d84c52fc19692078ed934c8d9c923e2dba0b00734d5d8ff841124b</code></td>
+</tr>
+<tr>
+<td><code>1017a82949959244c05870ef5ea112cf88d1d49e25a2b6cd27ceea36761ec16b</code></td>
+</tr>
+<tr>
+<td><code>144e495e9b236b626d9a6958a09855a6a5edbbe69fa7ff6de2dcea64134811eb</code></td>
+</tr>
+<tr>
+<td><code>30780f28492e963003f0b8392e1a457b6d6ae89493f4baf991ae56f9712deb02</code></td>
+</tr>
+<tr>
+<td><code>366b90cd1d99372b916495cc07f1b8aac8d24b1149ac63c37d9c0f5a6e9a2324</code></td>
+</tr>
+<tr>
+<td><code>447a231cc7485a64d8f2be4bc3f7d0398e3b4b6237a4d9ff3ac4292ba86e7ea6</code></td>
+</tr>
+<tr>
+<td><code>4f0f0c44d0aecbd668ae2762e49b511f96b8a78a37a6a46b8566b5cdf1a838de</code></td>
+</tr>
+<tr>
+<td><code>58acaced4f154d2f8d725ac4656ba5abc273ef4e94e6baf43ac6df54b1c576c4</code></td>
+</tr>
+<tr>
+<td><code>618942849a7ba10b3904325352e494b02e23bb882acbf42a82b3464b640b8214</code></td>
+</tr>
+<tr>
+<td><code>638aeb36e36f230679a2a0699f6ab979226518b34d7e34c3f2a9bbc07aaadbf3</code></td>
+</tr>
+<tr>
+<td><code>644d97355ddff2d3204e06bf7ea9cc029e51983554854f8cd3688a8756443c3c</code></td>
+</tr>
+<tr>
+<td><code>7dd3e786b49f63aeef8933bf4a83db22025ded617ebbf73cb11cbce9a7463a4f</code></td>
+</tr>
+<tr>
+<td><code>7f164c6cb71a188e88a957c0f2034f23e94e5dbf28f8c1acdb2b8c160581d240</code></td>
+</tr>
+<tr>
+<td><code>84d764076268a7f206affa5e27c71a5070bde058b11ae90a3602a7cc978a5e5d</code></td>
+</tr>
+<tr>
+<td><code>94a00d13e267da642498ea78a0fc8b8f319e734c015526ced9774a50d94e046b</code></td>
+</tr>
+<tr>
+<td><code>b71f02a7a03ac67646372123abdd6832936995a5c487cdfd6a912514b1ca5eae</code></td>
+</tr>
+<tr>
+<td><code>bc0841107dbedfa2538ef04c98702a03037f08206256ca244e87148ed2ffab85</code></td>
+</tr>
+<tr>
+<td><code>d7be8e3c32ae0821ef8730941a62594ffcd2223455f5a26e73d48da9e7478823</code></td>
+</tr>
+<tr>
+<td><code>dabb4da793c2a63b728c9091d3d77b9179336e13fdf083bf1166873e3725fa37</code></td>
+</tr>
+<tr>
+<td><code>e30ec22939487fd159c609938afc00ad745016fb5ef2219b1f868a915be62051</code></td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</div>
+
+
+
+  </div><a class="u-url" href="/internaltool2m/ransomware/lockbit/potato/2026/12/29/internaltool2m.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col">
+        <p class="feed-subscribe">
+          <a href="/feed.xml">
+            <svg class="svg-icon orange">
+              <use xlink:href="/assets/minima-social-icons.svg#rss"></use>
+            </svg><span>Subscribe</span>
+          </a>
+        </p>
+      </div>
+      <div class="footer-col">
+        <p></p>
+      </div>
+    </div>
+
+    <div class="social-links"><ul class="social-media-list"></ul>
+</div>
+
+  </div>
+
+</footer>
+</body>
+
+</html>
