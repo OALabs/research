@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="twitter:card" content="summary_large_image" /><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>EmbedHealth | OALABS Research</title>
+<meta name="generator" content="Jekyll v4.1.1" />
+<meta property="og:title" content="EmbedHealth" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A Kick.com viewbot that grew a remote shell" />
+<meta name="twitter:description" property="og:description" content="A Kick.com viewbot that grew a remote shell" />
+<link rel="canonical" href="https://research.openanalysis.net/embedhealth/viewbot/bot/dotnet/amadey/2026/12/28/embedhealth.html" />
+<meta property="og:url" content="https://research.openanalysis.net/embedhealth/viewbot/bot/dotnet/amadey/2026/12/28/embedhealth.html" />
+<meta property="og:site_name" content="OALABS Research" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-28T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-28T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="EmbedHealth" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-28T00:00:00+00:00","datePublished":"2026-12-28T00:00:00+00:00","description":"A Kick.com viewbot that grew a remote shell","headline":"EmbedHealth","mainEntityOfPage":{"@type":"WebPage","@id":"https://research.openanalysis.net/embedhealth/viewbot/bot/dotnet/amadey/2026/12/28/embedhealth.html"},"url":"https://research.openanalysis.net/embedhealth/viewbot/bot/dotnet/amadey/2026/12/28/embedhealth.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/style.css"><link type="application/atom+xml" rel="alternate" href="https://research.openanalysis.net/feed.xml" title="OALABS Research" /><link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Primer/15.2.0/primer.css" integrity="sha512-xTz2ys4coGAOz8vuV1NcQBkgVmKhsSEtjbqyMJbBHRplFuvKIUo6xhLHpAyPt9mfR6twHJgn9OgVLuqOvjeBhg==" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha512-1PKOgIY59xJ8Co8+NE6FZ+LOAZKjy+KY8iq0G4B3CyeY6wYHN3yt9PW0XpSriVlkMXe40PTKnXrLnZ9+fkDaog==" crossorigin="anonymous" />
+
+<script>
+function wrap_img(fn) {
+    if (document.attachEvent ? document.readyState === "complete" : document.readyState !== "loading") {
+        var elements = document.querySelectorAll(".post img");
+        Array.prototype.forEach.call(elements, function(el, i) {
+            if (el.getAttribute("title") && (el.className != "emoji")) {
+                const caption = document.createElement('figcaption');
+                var node = document.createTextNode(el.getAttribute("title"));
+                caption.appendChild(node);
+                const wrapper = document.createElement('figure');
+                wrapper.className = 'image';
+                el.parentNode.insertBefore(wrapper, el);
+                el.parentNode.removeChild(el);
+                wrapper.appendChild(el);
+                wrapper.appendChild(caption);
+            }
+        });
+    } else { document.addEventListener('DOMContentLoaded', fn); }
+}
+window.onload = wrap_img;
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+    // add link icon to anchor tags
+    var elem = document.querySelectorAll(".anchor-link")
+    elem.forEach(e => (e.innerHTML = '<i class="fas fa-link fa-xs"></i>'));
+    });
+</script>
+</head>
+<body><header class="site-header">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">OALABS Research</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/categories/">Tags</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">EmbedHealth</h1><p class="page-description">A Kick.com viewbot that grew a remote shell</p><p class="post-meta post-meta-title"><time class="dt-published" datetime="2026-12-28T00:00:00+00:00" itemprop="datePublished">
+        Dec 28, 2026
+      </time>
+       • <span class="read-time" title="Estimated read time">
+    
+    
+      5 min read
+    
+</span></p>
+
+    
+      <p class="category-tags"><i class="fas fa-tags category-tags-icon"></i></i> 
+      
+        <a class="category-tags-link" href="/categories/#embedhealth">embedhealth</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#viewbot">viewbot</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#bot">bot</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#dotnet">dotnet</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#amadey">amadey</a>
+        
+      
+      </p>
+    
+
+    
+      
+        <div class="pb-5 d-flex flex-justify-left">
+            <div class="px-2">
+                <a href="https://www.youtube.com/c/OALabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-YouTube-FF0000" alt="Join us on YouTube">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.twitch.tv/oalabslive" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/twitch/status/oalabslive?style=social" alt="Join us on Twitch">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://discord.gg/cw4U3WHvpn" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-Join Our Discord-blueviolet" alt="Join Discord">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.patreon.com/oalabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-OALABS Patreon-FF424D" alt="Support us on Patreon">
+                </a>
+            </div>
+          <div class="px-2">
+
+    <a href="https://github.com/OALabs/research/tree/master/_notebooks/2026-12-28-embedhealth.ipynb" role="button" target="_blank">
+<img class="notebook-badge-image" src="/assets/badges/github.svg" alt="View On GitHub">
+    </a>
+</div>
+
+          
+          
+          
+        </div>
+      </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#Overview">Overview </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Name">Name </a></li>
+<li class="toc-entry toc-h3"><a href="#Components">Components </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#Samples">Samples </a></li>
+<li class="toc-entry toc-h2"><a href="#Analysis">Analysis </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Delivery">Delivery </a></li>
+<li class="toc-entry toc-h3"><a href="#Agent">Agent </a></li>
+<li class="toc-entry toc-h3"><a href="#Rescue">Rescue </a></li>
+<li class="toc-entry toc-h3"><a href="#Bootstrap">Bootstrap </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#IOCs">IOCs </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Network">Network </a></li>
+<li class="toc-entry toc-h3"><a href="#Host">Host </a></li>
+<li class="toc-entry toc-h3"><a href="#Certificate">Certificate </a></li>
+</ul>
+</li>
+</ul><!--
+#################################################
+### THIS FILE WAS AUTOGENERATED! DO NOT EDIT! ###
+#################################################
+# file to edit: _notebooks/2026-12-28-embedhealth.ipynb
+-->
+
+<div class="container" id="notebook-container">
+        
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Overview">
+<a class="anchor" href="#Overview" aria-hidden="true"><span class="octicon octicon-link"></span></a>Overview<a class="anchor-link" href="#Overview"> </a>
+</h2>
+<p>EmbedHealth is a Windows bot that opens Kick.com streams in hidden player windows on infected machines. Builds first seen in August 2026 add a watchdog, a SYSTEM service that repairs the bot, and an installer that gives the operator a remote shell. We found no public reporting on it as of 2026-12-28.</p>
+<p>The malware is written in .NET 8 and its log messages are partly in Turkish. All ten builds use the same C2 address and the same self-signed certificate.</p>
+<p>The player is absent from all ten builds, so our description of it comes from the Agent code that controls it.</p>
+<h3 id="Name">
+<a class="anchor" href="#Name" aria-hidden="true"><span class="octicon octicon-link"></span></a>Name<a class="anchor-link" href="#Name"> </a>
+</h3>
+<p>EmbedHealth is the developer's own name for the project. Six of the ten builds still contain the PDB path from the machine they were compiled on, and all six paths sit under an <code>EmbedHealth</code> project folder:</p>
+<table>
+<thead>
+<tr>
+<th>Builds</th>
+<th>PDB path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent 2.7.2.4 (both)</td>
+<td><code>C:\Users\denem\Desktop\EmbedHealth-SigningLab\source\update-bridge\bin\Release\net8.0\win-x64\native\EmbedHealth.Agent.pdb</code></td>
+</tr>
+<tr>
+<td>Seed 2.9.7</td>
+<td><code>C:\Users\denem\Desktop\EmbedHealth-SigningLab\builds\EmbedHealth-2.9.7-FINAL-20260805T013513Z\work-release\seed-installer\bin\Release\net8.0-windows10.0.19041.0\win-x64\native\EmbedHealth.Seed.pdb</code></td>
+</tr>
+<tr>
+<td>Bootstrap (all three)</td>
+<td><code>C:\Users\denem\Desktop\EmbedHealth\newpc-bootstrap\obj\Release\net8.0\win-x64\EmbedHealth.Bootstrap.pdb</code></td>
+</tr>
+</tbody>
+</table>
+<p>The other four builds use the same name in their namespaces, file names and signing certificate. The paths also show:</p>
+<ul>
+<li>
+<strong>One Windows account.</strong> All six builds were compiled under the username <code>denem</code>. This looks like a shortened form of <code>deneme</code>, Turkish for "test", which fits the Turkish log messages.</li>
+<li>
+<strong>Internal component names.</strong> Agent 2.7.2.4 is <code>update-bridge</code>, Seed is <code>seed-installer</code> and Bootstrap is <code>newpc-bootstrap</code>. By default, the cohort ID that Bootstrap sends to the C2 also starts with <code>newpc-</code>.</li>
+<li>
+<strong>Build date.</strong> The Seed folder is stamped 2026-08-05 01:35 UTC. Amadey was delivering that build the same day.</li>
+</ul>
+<h3 id="Components">
+<a class="anchor" href="#Components" aria-hidden="true"><span class="octicon octicon-link"></span></a>Components<a class="anchor-link" href="#Components"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent</td>
+<td>Installs the bot, takes tasks from the C2 and controls the hidden players</td>
+</tr>
+<tr>
+<td>Supervisor</td>
+<td>Restarts the Agent and reports crashes and security events</td>
+</tr>
+<tr>
+<td>Rescue</td>
+<td>LocalSystem service that restores missing components</td>
+</tr>
+<tr>
+<td>Seed</td>
+<td>Installer that carries Rescue</td>
+</tr>
+<tr>
+<td>Bootstrap</td>
+<td>Downloads and repairs the Agent, and runs operator commands</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Samples">
+<a class="anchor" href="#Samples" aria-hidden="true"><span class="octicon octicon-link"></span></a>Samples<a class="anchor-link" href="#Samples"> </a>
+</h2>
+<table>
+<thead>
+<tr>
+<th>SHA256</th>
+<th>Component</th>
+<th>Version</th>
+<th>First seen by LIA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>4988bce8f555c18bed84659c87dcd00461c62537c3fd752ecc9ff3947eb9b562</code></td>
+<td>Agent</td>
+<td>2.3.1</td>
+<td><a href="https://loaderinsight.agency/?p=payload_view&amp;hash=4988bce8f555c18bed84659c87dcd00461c62537c3fd752ecc9ff3947eb9b562">2026-08-01</a></td>
+</tr>
+<tr>
+<td><code>192725e0c2fb97926aa6a926a0f2057b74dcb3e4cfd0a1f58fe0a0f199fb0403</code></td>
+<td>Agent (NativeAOT, UPX)</td>
+<td>2.7.2.4</td>
+<td><a href="https://loaderinsight.agency/?p=payload_view&amp;hash=192725e0c2fb97926aa6a926a0f2057b74dcb3e4cfd0a1f58fe0a0f199fb0403">2026-08-03</a></td>
+</tr>
+<tr>
+<td><code>bc7462c7ddd2602eaa268154aff8a4765bc76e89574a8107ccd2c9fe83820a87</code></td>
+<td>Agent (NativeAOT, UPX)</td>
+<td>2.7.2.4</td>
+<td><a href="https://loaderinsight.agency/?p=payload_view&amp;hash=bc7462c7ddd2602eaa268154aff8a4765bc76e89574a8107ccd2c9fe83820a87">2026-08-03</a></td>
+</tr>
+<tr>
+<td><code>c54b9bdc27d082cd95fe137c942841f2948c1d75f0827fa1aa52b1a35f73e015</code></td>
+<td>Agent</td>
+<td>2.7.7</td>
+<td><a href="https://loaderinsight.agency/?p=payload_view&amp;hash=c54b9bdc27d082cd95fe137c942841f2948c1d75f0827fa1aa52b1a35f73e015">2026-08-03</a></td>
+</tr>
+<tr>
+<td><code>2a48fb6c0b6c17c353539495618cb674cbd0ef99a6eee0995edd875b9319d220</code></td>
+<td>Agent</td>
+<td>2.7.10</td>
+<td><a href="https://loaderinsight.agency/?p=payload_view&amp;hash=2a48fb6c0b6c17c353539495618cb674cbd0ef99a6eee0995edd875b9319d220">2026-08-05</a></td>
+</tr>
+<tr>
+<td><code>b85e46c5d1ce3cbba160129822211da52384222f63d694ec6f37d6af18c668b5</code></td>
+<td>Agent</td>
+<td>2.7.12</td>
+<td><a href="https://loaderinsight.agency/?p=payload_view&amp;hash=b85e46c5d1ce3cbba160129822211da52384222f63d694ec6f37d6af18c668b5">2026-08-04</a></td>
+</tr>
+<tr>
+<td><code>fd584d2624f3732a330c46101bb967b9f3949d323001e44f7a01b4de363ddc85</code></td>
+<td>Seed, carries Rescue 1.0.7</td>
+<td>2.9.7</td>
+<td><a href="https://loaderinsight.agency/?p=payload_view&amp;hash=fd584d2624f3732a330c46101bb967b9f3949d323001e44f7a01b4de363ddc85">2026-08-05</a></td>
+</tr>
+<tr>
+<td><code>6380dd145845864eace231b5fe1eca21d10bae377f7093eab284f9f40bc090fc</code></td>
+<td>Bootstrap</td>
+<td>2.12.8</td>
+<td><a href="https://loaderinsight.agency/?p=payload_view&amp;hash=6380dd145845864eace231b5fe1eca21d10bae377f7093eab284f9f40bc090fc">2026-08-08</a></td>
+</tr>
+<tr>
+<td><code>64a6755891cc2e4f027b410c0804e1c4de4b24e4389541358cf84e56274b9610</code></td>
+<td>Bootstrap</td>
+<td>2.13.0</td>
+<td><a href="https://loaderinsight.agency/?p=payload_view&amp;hash=64a6755891cc2e4f027b410c0804e1c4de4b24e4389541358cf84e56274b9610">2026-08-08</a></td>
+</tr>
+<tr>
+<td><code>3ff2518b6d4f187f688bbfd07697ed951e51e184fff5ec829a42862e24d55540</code></td>
+<td>Bootstrap</td>
+<td>2.13.1</td>
+<td><a href="https://loaderinsight.agency/?p=payload_view&amp;hash=3ff2518b6d4f187f688bbfd07697ed951e51e184fff5ec829a42862e24d55540">2026-08-09</a></td>
+</tr>
+</tbody>
+</table>
+<p>The installers are 20 to 84 MB because most of them bundle the .NET runtime.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Analysis">
+<a class="anchor" href="#Analysis" aria-hidden="true"><span class="octicon octicon-link"></span></a>Analysis<a class="anchor-link" href="#Analysis"> </a>
+</h2>
+<h3 id="Delivery">
+<a class="anchor" href="#Delivery" aria-hidden="true"><span class="octicon octicon-link"></span></a>Delivery<a class="anchor-link" href="#Delivery"> </a>
+</h3>
+<p>Intelligence from our partners at the <a href="https://loaderinsight.agency/">Loader Insight Agency</a> (LIA) shows that all ten builds were delivered by <a href="https://loaderinsight.agency/?p=amadey">Amadey</a> in August 2026. The oldest build, Agent 2.3.1, was <a href="https://loaderinsight.agency/?p=payload_view&amp;hash=4988bce8f555c18bed84659c87dcd00461c62537c3fd752ecc9ff3947eb9b562">also delivered by GCleaner</a>. Each date in the Samples table links to the LIA record for that build.</p>
+<p>The Amadey payload URLs follow this pattern:</p>
+
+<pre><code>http://91.92.242[.]236/files-129312398/files/file_&lt;16 hex&gt;.exe</code></pre>
+<h3 id="Agent">
+<a class="anchor" href="#Agent" aria-hidden="true"><span class="octicon octicon-link"></span></a>Agent<a class="anchor-link" href="#Agent"> </a>
+</h3>
+<p>This section describes version 2.7.7. The Agent installs itself under <code>%LOCALAPPDATA%\EmbedHealth</code>, starts at logon through a scheduled task or a Run key, and adds its own signing certificate to the user's <code>TrustedPublisher</code> store.</p>
+<p>It polls the C2 for a list of channels and runs up to five Electron players, each with a hidden window and its own browser profile. Kick channel links are rewritten to load the embedded player muted:</p>
+
+<pre><code>https://player.kick.com/&lt;channel&gt;?autoplay=true&amp;muted=true</code></pre>
+<p>The C2 supplies a minimum and maximum for how long each player runs and for the delay before it restarts. The Agent picks random values in those ranges. It also queries Kick's channel API and reports the live viewer count back to the C2.</p>
+<p>Updates come from the C2 and are checked against an RSA public key in the config. The Agent also reads the Defender and AppLocker event logs and reports what it finds, which tells the operator when a build is being blocked.</p>
+<h3 id="Rescue">
+<a class="anchor" href="#Rescue" aria-hidden="true"><span class="octicon octicon-link"></span></a>Rescue<a class="anchor-link" href="#Rescue"> </a>
+</h3>
+<p>Rescue runs as the service <code>EmbedHealthRescue</code> under LocalSystem. It polls about once a minute for a signed manifest and restores the Agent and Supervisor if they are missing or their hashes do not match. Removing only the Agent leaves this service in place to restore it.</p>
+<h3 id="Bootstrap">
+<a class="anchor" href="#Bootstrap" aria-hidden="true"><span class="octicon octicon-link"></span></a>Bootstrap<a class="anchor-link" href="#Bootstrap"> </a>
+</h3>
+<p>Bootstrap polls the C2 every 30 seconds and accepts these commands:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run-shell</code></td>
+<td>Runs a PowerShell or <code>cmd</code> command and returns the output</td>
+</tr>
+<tr>
+<td><code>reinstall-agent</code></td>
+<td>Downloads and installs the Agent again</td>
+</tr>
+<tr>
+<td><code>collect-logs</code></td>
+<td>Uploads recent Agent logs</td>
+</tr>
+<tr>
+<td><code>reboot</code></td>
+<td>Schedules a reboot</td>
+</tr>
+<tr>
+<td><code>self-terminate</code></td>
+<td>Removes some of its persistence and exits</td>
+</tr>
+</tbody>
+</table>
+<p>With <code>run-shell</code>, the operator can run any code as the logged-in user.</p>
+<p>A class named <code>DefenderEvasion</code> deletes the Mark of the Web from the EXE. If the EXE was started from a folder such as Downloads, the Desktop or Temp, the class copies it to <code>%LOCALAPPDATA%\EmbedHealth\Bootstrap</code> and relaunches it from there. Bootstrap also sends the C2 the names and status of installed antivirus products.</p>
+<p>Bootstrap 2.13.1 persists through a Run key, a VBS file in the Startup folder, a scheduled task and the <code>Load</code> registry value. It re-checks all four every five minutes. It also keeps spare copies of itself under names that look like system tools (see Host below). <code>self-terminate</code> leaves the <code>Load</code> value and the spare copies behind.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="IOCs">
+<a class="anchor" href="#IOCs" aria-hidden="true"><span class="octicon octicon-link"></span></a>IOCs<a class="anchor-link" href="#IOCs"> </a>
+</h2>
+<h3 id="Network">
+<a class="anchor" href="#Network" aria-hidden="true"><span class="octicon octicon-link"></span></a>Network<a class="anchor-link" href="#Network"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>186.240.144[.]82</code></td>
+<td>C2 for all builds, <code>https://&lt;C2&gt;/api</code>
+</td>
+</tr>
+<tr>
+<td><code>91.92.242[.]236</code></td>
+<td>Download server for all ten builds</td>
+</tr>
+<tr>
+<td><code>/files-129312398/files/file_&lt;16 hex&gt;.exe</code></td>
+<td>Amadey payload path on that server</td>
+</tr>
+<tr>
+<td><code>/api/bootstrap/pending-actions?probeId=</code></td>
+<td>Bootstrap command poll</td>
+</tr>
+<tr>
+<td><code>/api/bootstrap/command-result</code></td>
+<td>Bootstrap command output</td>
+</tr>
+<tr>
+<td><code>/api/rescue/recovery-manifest</code></td>
+<td>Rescue manifest poll</td>
+</tr>
+<tr>
+<td><code>Fleet-Agent/&lt;version&gt;</code></td>
+<td>Agent User-Agent, 2.7.7 and 2.7.10 (<code>EmbedHealth-Agent/2.0</code> in 2.3.1)</td>
+</tr>
+<tr>
+<td>
+<code>EmbedHealth-Supervisor/1.0</code>, <code>EmbedHealth-Rescue/1.0</code>, <code>EmbedHealth-Bootstrap/&lt;version&gt;</code>, <code>EmbedHealth-Bootstrap-Daemon/&lt;version&gt;</code>
+</td>
+<td>Other User-Agents</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Host">
+<a class="anchor" href="#Host" aria-hidden="true"><span class="octicon octicon-link"></span></a>Host<a class="anchor-link" href="#Host"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Artefact</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Install folder</td>
+<td><code>%LOCALAPPDATA%\EmbedHealth</code></td>
+</tr>
+<tr>
+<td>Service</td>
+<td><code>EmbedHealthRescue</code></td>
+</tr>
+<tr>
+<td>Scheduled tasks</td>
+<td>
+<code>EmbedHealth Test Agent</code>, <code>EmbedHealth Bootstrap Daemon</code>, <code>EmbedHealth Recovery</code>
+</td>
+</tr>
+<tr>
+<td>Run values (HKCU)</td>
+<td>
+<code>EmbedHealth Test Agent</code>, <code>EmbedHealth-Bootstrap</code>
+</td>
+</tr>
+<tr>
+<td>
+<code>Load</code> value</td>
+<td>
+<code>HKCU\Software\Microsoft\Windows NT\CurrentVersion\Windows</code>, points to <code>eh-winlogon-load.cmd</code>
+</td>
+</tr>
+<tr>
+<td>Startup file</td>
+<td><code>EmbedHealth-Bootstrap.vbs</code></td>
+</tr>
+<tr>
+<td>Spare copy</td>
+<td><code>C:\Users\Public\EmbedHealth\bootstrap-cache.exe</code></td>
+</tr>
+<tr>
+<td>Spare copy</td>
+<td><code>%LOCALAPPDATA%\Microsoft\Diagnostics\HealthCheck\healthcheck.exe</code></td>
+</tr>
+<tr>
+<td>Spare copy</td>
+<td><code>%LOCALAPPDATA%\Packages\SystemHealth\svc-monitor.exe</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="Certificate">
+<a class="anchor" href="#Certificate" aria-hidden="true"><span class="octicon octicon-link"></span></a>Certificate<a class="anchor-link" href="#Certificate"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subject</td>
+<td>
+<code>CN=EmbedHealth Fleet Agent</code> (self-signed)</td>
+</tr>
+<tr>
+<td>SHA1</td>
+<td><code>e7757058fe8526b2bd73d5d361608036e37a456b</code></td>
+</tr>
+<tr>
+<td>Serial</td>
+<td><code>2887fd41bd5c87b945b02a4bf76038cf</code></td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</div>
+
+
+
+  </div><a class="u-url" href="/embedhealth/viewbot/bot/dotnet/amadey/2026/12/28/embedhealth.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col">
+        <p class="feed-subscribe">
+          <a href="/feed.xml">
+            <svg class="svg-icon orange">
+              <use xlink:href="/assets/minima-social-icons.svg#rss"></use>
+            </svg><span>Subscribe</span>
+          </a>
+        </p>
+      </div>
+      <div class="footer-col">
+        <p></p>
+      </div>
+    </div>
+
+    <div class="social-links"><ul class="social-media-list"></ul>
+</div>
+
+  </div>
+
+</footer>
+</body>
+
+</html>
