@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="twitter:card" content="summary_large_image" /><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Veyra | OALABS Research</title>
+<meta name="generator" content="Jekyll v4.1.1" />
+<meta property="og:title" content="Veyra" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A loader, a browser data stealer and a remote control agent that share one browser extension" />
+<meta name="twitter:description" property="og:description" content="A loader, a browser data stealer and a remote control agent that share one browser extension" />
+<link rel="canonical" href="https://research.openanalysis.net/veyra/rat/infostealer/2026/12/30/veyra.html" />
+<meta property="og:url" content="https://research.openanalysis.net/veyra/rat/infostealer/2026/12/30/veyra.html" />
+<meta property="og:site_name" content="OALABS Research" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-30T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-30T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Veyra" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-30T00:00:00+00:00","datePublished":"2026-12-30T00:00:00+00:00","description":"A loader, a browser data stealer and a remote control agent that share one browser extension","headline":"Veyra","mainEntityOfPage":{"@type":"WebPage","@id":"https://research.openanalysis.net/veyra/rat/infostealer/2026/12/30/veyra.html"},"url":"https://research.openanalysis.net/veyra/rat/infostealer/2026/12/30/veyra.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/style.css"><link type="application/atom+xml" rel="alternate" href="https://research.openanalysis.net/feed.xml" title="OALABS Research" /><link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Primer/15.2.0/primer.css" integrity="sha512-xTz2ys4coGAOz8vuV1NcQBkgVmKhsSEtjbqyMJbBHRplFuvKIUo6xhLHpAyPt9mfR6twHJgn9OgVLuqOvjeBhg==" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha512-1PKOgIY59xJ8Co8+NE6FZ+LOAZKjy+KY8iq0G4B3CyeY6wYHN3yt9PW0XpSriVlkMXe40PTKnXrLnZ9+fkDaog==" crossorigin="anonymous" />
+
+<script>
+function wrap_img(fn) {
+    if (document.attachEvent ? document.readyState === "complete" : document.readyState !== "loading") {
+        var elements = document.querySelectorAll(".post img");
+        Array.prototype.forEach.call(elements, function(el, i) {
+            if (el.getAttribute("title") && (el.className != "emoji")) {
+                const caption = document.createElement('figcaption');
+                var node = document.createTextNode(el.getAttribute("title"));
+                caption.appendChild(node);
+                const wrapper = document.createElement('figure');
+                wrapper.className = 'image';
+                el.parentNode.insertBefore(wrapper, el);
+                el.parentNode.removeChild(el);
+                wrapper.appendChild(el);
+                wrapper.appendChild(caption);
+            }
+        });
+    } else { document.addEventListener('DOMContentLoaded', fn); }
+}
+window.onload = wrap_img;
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+    // add link icon to anchor tags
+    var elem = document.querySelectorAll(".anchor-link")
+    elem.forEach(e => (e.innerHTML = '<i class="fas fa-link fa-xs"></i>'));
+    });
+</script>
+</head>
+<body><header class="site-header">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">OALABS Research</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/categories/">Tags</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Veyra</h1><p class="page-description">A loader, a browser data stealer and a remote control agent that share one browser extension</p><p class="post-meta post-meta-title"><time class="dt-published" datetime="2026-12-30T00:00:00+00:00" itemprop="datePublished">
+        Dec 30, 2026
+      </time>
+       • <span class="read-time" title="Estimated read time">
+    
+    
+      5 min read
+    
+</span></p>
+
+    
+      <p class="category-tags"><i class="fas fa-tags category-tags-icon"></i></i> 
+      
+        <a class="category-tags-link" href="/categories/#veyra">veyra</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#rat">rat</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#infostealer">infostealer</a>
+        
+      
+      </p>
+    
+
+    
+      
+        <div class="pb-5 d-flex flex-justify-left">
+            <div class="px-2">
+                <a href="https://www.youtube.com/c/OALabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-YouTube-FF0000" alt="Join us on YouTube">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.twitch.tv/oalabslive" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/twitch/status/oalabslive?style=social" alt="Join us on Twitch">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://discord.gg/cw4U3WHvpn" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-Join Our Discord-blueviolet" alt="Join Discord">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.patreon.com/oalabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-OALABS Patreon-FF424D" alt="Support us on Patreon">
+                </a>
+            </div>
+          <div class="px-2">
+
+    <a href="https://github.com/OALabs/research/tree/master/_notebooks/2026-12-30-veyra.ipynb" role="button" target="_blank">
+<img class="notebook-badge-image" src="/assets/badges/github.svg" alt="View On GitHub">
+    </a>
+</div>
+
+          
+          
+          
+        </div>
+      </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#Overview">Overview </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Name">Name </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#Samples">Samples </a></li>
+<li class="toc-entry toc-h2"><a href="#Loader">Loader </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Overlay">Overlay </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#Stealer">Stealer </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Browser-extension">Browser extension </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#Agent">Agent </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#C2">C2 </a></li>
+<li class="toc-entry toc-h3"><a href="#Commands">Commands </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#IOCs">IOCs </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Network">Network </a></li>
+<li class="toc-entry toc-h3"><a href="#Host">Host </a></li>
+</ul>
+</li>
+</ul><!--
+#################################################
+### THIS FILE WAS AUTOGENERATED! DO NOT EDIT! ###
+#################################################
+# file to edit: _notebooks/2026-12-30-veyra.ipynb
+-->
+
+<div class="container" id="notebook-container">
+        
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Overview">
+<a class="anchor" href="#Overview" aria-hidden="true"><span class="octicon octicon-link"></span></a>Overview<a class="anchor-link" href="#Overview"> </a>
+</h2>
+<p>Veyra is a set of Windows programs from one developer: a loader, a browser data stealer and a remote control agent. The stealer takes cookies, passwords and wallet data. It also installs the developer's own browser extension in Chrome and Edge. We found no public reporting on it as of 2026-12-30.</p>
+<h3 id="Name">
+<a class="anchor" href="#Name" aria-hidden="true"><span class="octicon octicon-link"></span></a>Name<a class="anchor-link" href="#Name"> </a>
+</h3>
+<p>The name is the developer's. It is in all three programs:</p>
+<table>
+<thead>
+<tr>
+<th>Program</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loader</td>
+<td>Markers <code>VEYROVL1</code> and <code>VEYRTAG1</code>, download URLs <code>/p/veyra...bin</code>
+</td>
+</tr>
+<tr>
+<td>Stealer</td>
+<td>Registry key <code>Software\Veyra</code>, environment variables such as <code>VEYRA_SERVER</code>, extension package <code>veyra.crx</code>
+</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>Hidden key that starts with <code>veyra-native-shared-key-change-me</code>
+</td>
+</tr>
+</tbody>
+</table>
+<p>One download is named <code>veyrafudtest.bin</code>. FUD is short for "fully undetected", so this looks like a test against security products.</p>
+<p>The log messages of the loader and the agent are in Romanian. The self-test of the agent uses the names <code>vasile</code> and <code>cristi</code>.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Samples">
+<a class="anchor" href="#Samples" aria-hidden="true"><span class="octicon octicon-link"></span></a>Samples<a class="anchor-link" href="#Samples"> </a>
+</h2>
+<table>
+<thead>
+<tr>
+<th>SHA256</th>
+<th>Component</th>
+<th>Compiled</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>324a98d4db7aaedd4efa44509c0790ac42241b32b8bd00b362e757c48eab16b7</code></td>
+<td>Loader with log messages</td>
+<td>2026-12-04</td>
+</tr>
+<tr>
+<td><code>ca24241940d4c3f146610c27f22d67e77bb4c9df1e37df12e375669525b66603</code></td>
+<td>Stealer, from the loader above</td>
+<td>2026-12-04</td>
+</tr>
+<tr>
+<td><code>369a7a000ea648488148ad91d82096ce38768e9869f004d6435b5057ebc767b3</code></td>
+<td>Loader</td>
+<td>2026-12-06</td>
+</tr>
+<tr>
+<td><code>6b72e4f25be545c79aae294b4e0c737c5e7901a361b5ec7ce3c8acaf5d9e4d5f</code></td>
+<td>Stealer, from the loader above</td>
+<td>2026-12-04</td>
+</tr>
+<tr>
+<td><code>511143afd4b5d4075d4082926d89f5fa9aa49250ca94ed0db515866a46419d02</code></td>
+<td>Loader without a stealer</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td><code>87413f77bd85c195b4445464d4cef1182cc14cfb809138a54e32e081ef042bb5</code></td>
+<td>Agent 2.1.38</td>
+<td>2026-12-05</td>
+</tr>
+</tbody>
+</table>
+<p>The programs pose as "Page Assistant" or "Northwind Update Assistant" from "Northwind Technologies". All files except the third loader have the same self-signed certificate, "Northwind Technologies Update".</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Loader">
+<a class="anchor" href="#Loader" aria-hidden="true"><span class="octicon octicon-link"></span></a>Loader<a class="anchor-link" href="#Loader"> </a>
+</h2>
+<p>The loader is a small C program. It waits, opens Notepad as a decoy and starts the stealer. If it has a download URL, it also downloads a second file and runs it in memory. It is not known what the downloaded files do.</p>
+<p>A debug build shows the steps in its log: "install: marcajul scris, adorm acum inainte de drop" means "install: marker written, going to sleep before the drop".</p>
+<h3 id="Overlay">
+<a class="anchor" href="#Overlay" aria-hidden="true"><span class="octicon octicon-link"></span></a>Overlay<a class="anchor-link" href="#Overlay"> </a>
+</h3>
+<p>The stealer and the download URL are at the end of the file, followed by the marker <code>VEYROVL1</code> and the two sizes. They are XORed with a 64-byte key and encrypted with RC4:</p>
+<div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">struct</span>
+<span class="kn">from</span> <span class="nn">Crypto.Cipher</span> <span class="kn">import</span> <span class="n">ARC4</span>
+
+<span class="k">def</span> <span class="nf">overlay</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">xor_key</span><span class="p">,</span> <span class="n">rc4_key</span><span class="p">):</span>
+    <span class="n">end</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">rfind</span><span class="p">(</span><span class="sa">b</span><span class="s2">"VEYROVL1"</span><span class="p">)</span>
+    <span class="n">size1</span><span class="p">,</span> <span class="n">size2</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">"&lt;QQ"</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">end</span> <span class="o">+</span> <span class="mi">8</span><span class="p">)</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">end</span> <span class="o">-</span> <span class="n">size1</span> <span class="o">-</span> <span class="n">size2</span>
+    <span class="k">for</span> <span class="n">blob</span> <span class="ow">in</span> <span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">start</span> <span class="o">+</span> <span class="n">size1</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="n">start</span> <span class="o">+</span> <span class="n">size1</span><span class="p">:</span><span class="n">end</span><span class="p">]):</span>
+        <span class="n">blob</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">c</span> <span class="o">^</span> <span class="n">xor_key</span><span class="p">[</span><span class="n">i</span> <span class="o">%</span> <span class="mi">64</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">blob</span><span class="p">))</span>
+        <span class="k">yield</span> <span class="n">ARC4</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">rc4_key</span><span class="p">)</span><span class="o">.</span><span class="n">decrypt</span><span class="p">(</span><span class="n">blob</span><span class="p">)</span>
+</pre></div>
+<p>Both keys are in the data of the loader and are different in each build. A decrypted part is an EXE file, or the marker <code>VEYRTAG1</code> with a 12-byte header and the URL.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Stealer">
+<a class="anchor" href="#Stealer" aria-hidden="true"><span class="octicon octicon-link"></span></a>Stealer<a class="anchor-link" href="#Stealer"> </a>
+</h2>
+<p>The stealer is a .NET program with one large class, <code>CookieGrab</code>. The loader starts it with the command <code>run</code> and the output file <code>ck_data.tmp</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome, Edge, Brave</td>
+<td>Cookies, passwords and autofill</td>
+</tr>
+<tr>
+<td>Firefox</td>
+<td>Cookies, and the sites in <code>logins.json</code>
+</td>
+</tr>
+<tr>
+<td>Wallets</td>
+<td>Folders of desktop wallets such as Exodus, Electrum and Atomic, browser wallet extensions</td>
+</tr>
+<tr>
+<td>Documents</td>
+<td>Recovery phrases, checked against the BIP39 word list, and private keys</td>
+</tr>
+<tr>
+<td>Installed programs</td>
+<td>Games, messengers and password managers, as a list</td>
+</tr>
+</tbody>
+</table>
+<p>It has several ways to get the App-Bound Encryption key of the browser: the elevation service of the browser, a DLL injected into the browser, and decryption as SYSTEM. It gets administrator rights with the <code>fodhelper.exe</code> UAC bypass and SYSTEM rights with a scheduled task or an EFS named pipe.</p>
+<p>The data is sent to <code>/api/cookies/upload</code> on the first of four servers that answers.</p>
+<h3 id="Browser-extension">
+<a class="anchor" href="#Browser-extension" aria-hidden="true"><span class="octicon octicon-link"></span></a>Browser extension<a class="anchor-link" href="#Browser-extension"> </a>
+</h3>
+<p>The stealer adds the extension <code>hhkagcfpoflnmnpccmdabmkkdehoejki</code> to the registry keys that Chrome and Edge use for external extensions, with the update URL <code>hxxps://ml.rstsfast[.]com/ext/update.xml</code>. It then restarts Chrome so that the extension loads. The extension is not part of the stealer, and it is not known what it does.</p>
+<p>It also removes a Chrome enterprise enrollment token with a fixed value. This suggests that an older version enrolled the browser in the developer's own management console.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Agent">
+<a class="anchor" href="#Agent" aria-hidden="true"><span class="octicon octicon-link"></span></a>Agent<a class="anchor-link" href="#Agent"> </a>
+</h2>
+<p>The agent is a C program that gives the operator a shell and file access. It installs a scheduled task named <code>Page Assistant</code>, with the description "Keeps Page Assistant running and up to date." With administrator rights the task runs as SYSTEM. If the task cannot be registered, it uses a <code>Run</code> key instead.</p>
+<p>A log message gives the reason for this order. The developer measured that Microsoft Defender detects the <code>Run</code> key as <code>Behavior:Win32/Persistence.A!ml</code>.</p>
+<h3 id="C2">
+<a class="anchor" href="#C2" aria-hidden="true"><span class="octicon octicon-link"></span></a>C2<a class="anchor-link" href="#C2"> </a>
+</h3>
+<p>The agent sends JSON over HTTPS to <code>ml.rstsfast[.]com</code>, the first server of the stealer.</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/api/n/b</code></td>
+<td>Beacon: host, user, OS, IP addresses, persistence, version and the hash of the agent</td>
+</tr>
+<tr>
+<td><code>/api/n/r</code></td>
+<td>Command output and file content, in Base64 pieces</td>
+</tr>
+<tr>
+<td><code>/native</code></td>
+<td>Download of a new version</td>
+</tr>
+</tbody>
+</table>
+<p>The agent ID is the first 8 bytes of <code>SHA256(MachineGuid + "|Page Assistant")</code>, in hex. Each request has the header <code>X-V-Key</code>, which is the HMAC-SHA256 of the agent ID with the hidden key.</p>
+<p>This Python code decodes the hidden key:</p>
+<div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">decode</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="nb">bytearray</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+        <span class="n">c</span> <span class="o">^=</span> <span class="mh">0x2c</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">i</span> <span class="o">&amp;</span> <span class="mi">7</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(((</span><span class="n">c</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="mi">8</span> <span class="o">-</span> <span class="n">r</span><span class="p">))</span> <span class="o">|</span> <span class="p">(</span><span class="n">c</span> <span class="o">&gt;&gt;</span> <span class="n">r</span><span class="p">))</span> <span class="o">&amp;</span> <span class="mh">0xff</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+</pre></div>
+<h3 id="Commands">
+<a class="anchor" href="#Commands" aria-hidden="true"><span class="octicon octicon-link"></span></a>Commands<a class="anchor-link" href="#Commands"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@file &lt;path&gt;</code></td>
+<td>Upload a file</td>
+</tr>
+<tr>
+<td><code>@update &lt;sha256&gt;</code></td>
+<td>Download a new version and install it if the hash matches</td>
+</tr>
+<tr>
+<td>
+<code>@persist</code>, <code>@persist off</code>
+</td>
+<td>Install or remove the persistence</td>
+</tr>
+<tr>
+<td>
+<code>@chrome</code>, <code>@chrome force</code>, <code>@chrome &lt;path&gt;</code>
+</td>
+<td>Start Chrome in the session of the logged-on user, so that the extension loads</td>
+</tr>
+<tr>
+<td><code>@sleep &lt;time&gt;</code></td>
+<td>Change the beacon interval</td>
+</tr>
+<tr>
+<td><code>@exit</code></td>
+<td>Stop the agent</td>
+</tr>
+<tr>
+<td><code>@uninstall</code></td>
+<td>Remove the agent</td>
+</tr>
+<tr>
+<td>Any other text</td>
+<td>Run as a shell command</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="IOCs">
+<a class="anchor" href="#IOCs" aria-hidden="true"><span class="octicon octicon-link"></span></a>IOCs<a class="anchor-link" href="#IOCs"> </a>
+</h2>
+<h3 id="Network">
+<a class="anchor" href="#Network" aria-hidden="true"><span class="octicon octicon-link"></span></a>Network<a class="anchor-link" href="#Network"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ml.rstsfast[.]com</code></td>
+<td>C2 of the agent and the stealer</td>
+</tr>
+<tr>
+<td><code>dd.rstsfast[.]com:8443</code></td>
+<td>C2 of the stealer</td>
+</tr>
+<tr>
+<td><code>45.141.215[.]163</code></td>
+<td>C2 of the stealer, download server of the loader</td>
+</tr>
+<tr>
+<td><code>185.154.154[.]127:8443</code></td>
+<td>C2 of the stealer</td>
+</tr>
+<tr>
+<td><code>hxxp://45.141.215[.]163/p/veyrafudtest.bin</code></td>
+<td>Download URL of the loader</td>
+</tr>
+<tr>
+<td><code>hxxp://45.141.215[.]163/p/veyraf623798527da609a.bin</code></td>
+<td>Download URL of the loader</td>
+</tr>
+<tr>
+<td><code>hxxps://ml.rstsfast[.]com/ext/update.xml</code></td>
+<td>Update URL of the extension</td>
+</tr>
+<tr>
+<td><code>hxxps://ml.rstsfast[.]com/ext/veyra.crx</code></td>
+<td>Extension package</td>
+</tr>
+<tr>
+<td><code>X-V-Key</code></td>
+<td>Request header of the agent</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Host">
+<a class="anchor" href="#Host" aria-hidden="true"><span class="octicon octicon-link"></span></a>Host<a class="anchor-link" href="#Host"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hhkagcfpoflnmnpccmdabmkkdehoejki</code></td>
+<td>Browser extension ID</td>
+</tr>
+<tr>
+<td><code>Page Assistant</code></td>
+<td>Scheduled task or <code>Run</code> value of the agent</td>
+</tr>
+<tr>
+<td>
+<code>Software\Page Assistant</code>, <code>Software\Veyra</code>
+</td>
+<td>Registry keys</td>
+</tr>
+<tr>
+<td>
+<code>VeyraCG_</code>, <code>VeyraKV_</code>
+</td>
+<td>Start of the names of temporary scheduled tasks</td>
+</tr>
+<tr>
+<td><code>Global\Microsoft::Windows::UpdateOrchestrator::Ready</code></td>
+<td>Mutex of the loader</td>
+</tr>
+<tr>
+<td>
+<code>wuhupd.dat</code>, <code>ck_data.tmp</code>
+</td>
+<td>Marker file of the loader, output file of the stealer</td>
+</tr>
+<tr>
+<td>
+<code>pabrowserdata.exe</code>, <code>WindowsUpdateCheck.exe</code>, <code>wu_task_&lt;number&gt;.exe</code>
+</td>
+<td>Names of dropped files</td>
+</tr>
+<tr>
+<td><code>Northwind Technologies Update</code></td>
+<td>Name in the self-signed certificate</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</div>
+
+
+
+  </div><a class="u-url" href="/veyra/rat/infostealer/2026/12/30/veyra.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col">
+        <p class="feed-subscribe">
+          <a href="/feed.xml">
+            <svg class="svg-icon orange">
+              <use xlink:href="/assets/minima-social-icons.svg#rss"></use>
+            </svg><span>Subscribe</span>
+          </a>
+        </p>
+      </div>
+      <div class="footer-col">
+        <p></p>
+      </div>
+    </div>
+
+    <div class="social-links"><ul class="social-media-list"></ul>
+</div>
+
+  </div>
+
+</footer>
+</body>
+
+</html>

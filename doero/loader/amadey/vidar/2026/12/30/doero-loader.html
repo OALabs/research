@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="twitter:card" content="summary_large_image" /><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Doero Loader | OALABS Research</title>
+<meta name="generator" content="Jekyll v4.1.1" />
+<meta property="og:title" content="Doero Loader" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A native loader that disguises and inflates its downloads" />
+<meta name="twitter:description" property="og:description" content="A native loader that disguises and inflates its downloads" />
+<link rel="canonical" href="https://research.openanalysis.net/doero/loader/amadey/vidar/2026/12/30/doero-loader.html" />
+<meta property="og:url" content="https://research.openanalysis.net/doero/loader/amadey/vidar/2026/12/30/doero-loader.html" />
+<meta property="og:site_name" content="OALABS Research" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-30T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-30T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Doero Loader" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-30T00:00:00+00:00","datePublished":"2026-12-30T00:00:00+00:00","description":"A native loader that disguises and inflates its downloads","headline":"Doero Loader","mainEntityOfPage":{"@type":"WebPage","@id":"https://research.openanalysis.net/doero/loader/amadey/vidar/2026/12/30/doero-loader.html"},"url":"https://research.openanalysis.net/doero/loader/amadey/vidar/2026/12/30/doero-loader.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/style.css"><link type="application/atom+xml" rel="alternate" href="https://research.openanalysis.net/feed.xml" title="OALABS Research" /><link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Primer/15.2.0/primer.css" integrity="sha512-xTz2ys4coGAOz8vuV1NcQBkgVmKhsSEtjbqyMJbBHRplFuvKIUo6xhLHpAyPt9mfR6twHJgn9OgVLuqOvjeBhg==" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha512-1PKOgIY59xJ8Co8+NE6FZ+LOAZKjy+KY8iq0G4B3CyeY6wYHN3yt9PW0XpSriVlkMXe40PTKnXrLnZ9+fkDaog==" crossorigin="anonymous" />
+
+<script>
+function wrap_img(fn) {
+    if (document.attachEvent ? document.readyState === "complete" : document.readyState !== "loading") {
+        var elements = document.querySelectorAll(".post img");
+        Array.prototype.forEach.call(elements, function(el, i) {
+            if (el.getAttribute("title") && (el.className != "emoji")) {
+                const caption = document.createElement('figcaption');
+                var node = document.createTextNode(el.getAttribute("title"));
+                caption.appendChild(node);
+                const wrapper = document.createElement('figure');
+                wrapper.className = 'image';
+                el.parentNode.insertBefore(wrapper, el);
+                el.parentNode.removeChild(el);
+                wrapper.appendChild(el);
+                wrapper.appendChild(caption);
+            }
+        });
+    } else { document.addEventListener('DOMContentLoaded', fn); }
+}
+window.onload = wrap_img;
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+    // add link icon to anchor tags
+    var elem = document.querySelectorAll(".anchor-link")
+    elem.forEach(e => (e.innerHTML = '<i class="fas fa-link fa-xs"></i>'));
+    });
+</script>
+</head>
+<body><header class="site-header">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">OALABS Research</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/categories/">Tags</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Doero Loader</h1><p class="page-description">A native loader that disguises and inflates its downloads</p><p class="post-meta post-meta-title"><time class="dt-published" datetime="2026-12-30T00:00:00+00:00" itemprop="datePublished">
+        Dec 30, 2026
+      </time>
+       • <span class="read-time" title="Estimated read time">
+    
+    
+      4 min read
+    
+</span></p>
+
+    
+      <p class="category-tags"><i class="fas fa-tags category-tags-icon"></i></i> 
+      
+        <a class="category-tags-link" href="/categories/#doero">doero</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#loader">loader</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#amadey">amadey</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#vidar">vidar</a>
+        
+      
+      </p>
+    
+
+    
+      
+        <div class="pb-5 d-flex flex-justify-left">
+            <div class="px-2">
+                <a href="https://www.youtube.com/c/OALabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-YouTube-FF0000" alt="Join us on YouTube">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.twitch.tv/oalabslive" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/twitch/status/oalabslive?style=social" alt="Join us on Twitch">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://discord.gg/cw4U3WHvpn" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-Join Our Discord-blueviolet" alt="Join Discord">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.patreon.com/oalabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-OALABS Patreon-FF424D" alt="Support us on Patreon">
+                </a>
+            </div>
+          <div class="px-2">
+
+    <a href="https://github.com/OALabs/research/tree/master/_notebooks/2026-12-30-doero-loader.ipynb" role="button" target="_blank">
+<img class="notebook-badge-image" src="/assets/badges/github.svg" alt="View On GitHub">
+    </a>
+</div>
+
+          
+          
+          
+        </div>
+      </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#Overview">Overview </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Name">Name </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#Samples">Samples </a></li>
+<li class="toc-entry toc-h2"><a href="#Analysis">Analysis </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Config">Config </a></li>
+<li class="toc-entry toc-h3"><a href="#C2">C2 </a></li>
+<li class="toc-entry toc-h3"><a href="#Installed-programs">Installed programs </a></li>
+<li class="toc-entry toc-h3"><a href="#AvisLoader">AvisLoader </a></li>
+<li class="toc-entry toc-h3"><a href="#Download-server">Download server </a></li>
+<li class="toc-entry toc-h3"><a href="#Downloads">Downloads </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#IOCs">IOCs </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Network">Network </a></li>
+<li class="toc-entry toc-h3"><a href="#Host">Host </a></li>
+</ul>
+</li>
+</ul><!--
+#################################################
+### THIS FILE WAS AUTOGENERATED! DO NOT EDIT! ###
+#################################################
+# file to edit: _notebooks/2026-12-30-doero-loader.ipynb
+-->
+
+<div class="container" id="notebook-container">
+        
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Overview">
+<a class="anchor" href="#Overview" aria-hidden="true"><span class="octicon octicon-link"></span></a>Overview<a class="anchor-link" href="#Overview"> </a>
+</h2>
+<p>Doero Loader is a small x64 C++ program that asks its server for a list of programs, downloads them and starts them. The list is filtered by country, which fits a pay-per-install service. We found no public reporting on it as of 2026-12-30.</p>
+<p>On 2026-12-30, the server was online and delivered four programs, among them Warden Stealer.</p>
+<h3 id="Name">
+<a class="anchor" href="#Name" aria-hidden="true"><span class="octicon octicon-link"></span></a>Name<a class="anchor-link" href="#Name"> </a>
+</h3>
+<p>The samples hold no name. We named the loader after one of its request paths, <code>/doero?param=</code>.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Samples">
+<a class="anchor" href="#Samples" aria-hidden="true"><span class="octicon octicon-link"></span></a>Samples<a class="anchor-link" href="#Samples"> </a>
+</h2>
+<table>
+<thead>
+<tr>
+<th>SHA256</th>
+<th>Component</th>
+<th>Build ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>06f806cbac880a3da0bdc8ede66a3b6d9b5b4f07e60569a5fc715576fb98f88b</code></td>
+<td>Packed loader</td>
+<td><code>MCNzId6nj4gWFmIiPE9X</code></td>
+</tr>
+<tr>
+<td><code>3ce5f16266e37228f4129bd106138426253d3536423854005a0863517fda0bd9</code></td>
+<td>Loader, unpacked</td>
+<td><code>MCNzId6nj4gWFmIiPE9X</code></td>
+</tr>
+<tr>
+<td><code>88485e16e2b47fdee1d395c2b926e5b266a586fc9799ce9d40a296618476e5e7</code></td>
+<td>Packed loader</td>
+<td><code>p1GxsEI9RBtHv5as1Dmw</code></td>
+</tr>
+<tr>
+<td><code>19262739450ccb7668d2fb239b15cd457c847f168db38b1c0f9f3da39e861247</code></td>
+<td>Loader, unpacked</td>
+<td><code>p1GxsEI9RBtHv5as1Dmw</code></td>
+</tr>
+<tr>
+<td><code>43e39d41bdc739884109b2f0c3937a563cd51cbd16c80afd681249fff6381c76</code></td>
+<td>Packed loader</td>
+<td><code>aptdyGvc6qbn0hloFE6d</code></td>
+</tr>
+<tr>
+<td><code>186381e2dbb46e53a3c1be732c454b04c64fdba23889911f2fbd6d35dab1577c</code></td>
+<td>Loader, unpacked</td>
+<td><code>aptdyGvc6qbn0hloFE6d</code></td>
+</tr>
+<tr>
+<td><code>aeeac56ee2f75fe5bbbe4a936dd942d7b6d153a4c1491175e81a847a03c941dc</code></td>
+<td>Packed loader</td>
+<td><code>GgiMBWhcDGtoRZ62Wrl1</code></td>
+</tr>
+<tr>
+<td><code>7ffa42b7cf133813e203e3d566f46461e9ea753652580609bcb139fc067a80c7</code></td>
+<td>Loader, unpacked</td>
+<td><code>GgiMBWhcDGtoRZ62Wrl1</code></td>
+</tr>
+<tr>
+<td><code>ede09f7f83255213c10483f2a03f4d2747c769033366b355e392d61e2b2b47b6</code></td>
+<td>Loader</td>
+<td><code>JXGWwd2Nmlp691SHhIIS</code></td>
+</tr>
+<tr>
+<td><code>298604c42121409272567e333eaf2de261248a693716838085b043de61c56228</code></td>
+<td>Loader</td>
+<td><code>uwnCyi3noMJXk1ERG0aq</code></td>
+</tr>
+</tbody>
+</table>
+<p>The four unpacked files were compiled on 2026-12-21 and have the same code. Only the build ID and the server are different.</p>
+<p>The last two files are older. They were compiled on 2026-05-24, are not packed and use a third server. The first of them was uploaded to UnpacMe on 2026-06-09. They use the same request paths, XOR key and download folder.</p>
+<p>The packed files are written in Go and have self-signed certificates with the names "Frost Motion", "Granite Systems" and "Apex Vector Industries". The certificates are fake: no certificate authority checked these names.</p>
+<p>Intelligence from our partners at the <a href="https://loaderinsight.agency/">Loader Insight Agency</a> (LIA) shows that the first packed file was <a href="https://loaderinsight.agency/?p=payload_view&amp;hash=06f806cbac880a3da0bdc8ede66a3b6d9b5b4f07e60569a5fc715576fb98f88b">delivered by Amadey and Vidar</a> on 2026-12-30.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Analysis">
+<a class="anchor" href="#Analysis" aria-hidden="true"><span class="octicon octicon-link"></span></a>Analysis<a class="anchor-link" href="#Analysis"> </a>
+</h2>
+<h3 id="Config">
+<a class="anchor" href="#Config" aria-hidden="true"><span class="octicon octicon-link"></span></a>Config<a class="anchor-link" href="#Config"> </a>
+</h3>
+<p>The config is two plain text strings: the build ID and a comma-separated list of servers. The server field is 100 characters long and is filled up with the letter <code>Q</code>, which the loader removes. This lets the operator change the server without compiling the loader again.</p>
+<h3 id="C2">
+<a class="anchor" href="#C2" aria-hidden="true"><span class="octicon octicon-link"></span></a>C2<a class="anchor-link" href="#C2"> </a>
+</h3>
+<p>The loader sends two requests to each server, until both are answered. It tries the list up to five times.</p>
+
+<pre><code>http://&lt;server&gt;/list?param=&lt;build ID&gt;
+http://&lt;server&gt;/doero?param=&lt;build ID&gt;</code></pre>
+<p>Both answers are JSON, XORed with <code>0x1b</code>. They have the same format:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>list</code></td>
+<td>The programs</td>
+</tr>
+<tr>
+<td><code>u</code></td>
+<td>Download URL</td>
+</tr>
+<tr>
+<td><code>t</code></td>
+<td>URL to request after the program was started, probably to count installs</td>
+</tr>
+<tr>
+<td><code>i</code></td>
+<td>Install only in these countries</td>
+</tr>
+<tr>
+<td><code>e</code></td>
+<td>Do not install in these countries</td>
+</tr>
+<tr>
+<td><code>w</code></td>
+<td>Weight</td>
+</tr>
+<tr>
+<td><code>g</code></td>
+<td>URL to request at the end, probably to count installs. Read from the <code>/list</code> answer only</td>
+</tr>
+</tbody>
+</table>
+<p>The country comes from <code>api.myip.com</code>.</p>
+<p>The loader first takes the <code>/doero</code> list, picks one program that is allowed in the country, at random by weight, and starts it. If that does not work, it starts every allowed program in the <code>/list</code> answer.</p>
+<h3 id="Installed-programs">
+<a class="anchor" href="#Installed-programs" aria-hidden="true"><span class="octicon octicon-link"></span></a>Installed programs<a class="anchor-link" href="#Installed-programs"> </a>
+</h3>
+<p>On 2026-12-30, <code>/list</code> returned the same four programs for all four December build IDs, without a country filter. <code>/doero</code> returned an empty list. Only <code>g</code> was different for each build. The build IDs from May 2026 got empty lists.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>SHA256</th>
+<th>Program</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bundle.exe</code></td>
+<td><code>2a0ea1c95ae36ee55a4fec1625b43a9e896930512c735d283298684c4f0b1719</code></td>
+<td>Warden Stealer, C2 <code>dynastin[.]mom</code>
+</td>
+</tr>
+<tr>
+<td><code>install1.exe</code></td>
+<td><code>80ab87794b266e5c34ab40bf218cf729c2aabce29bf41552eddcadccd49c7066</code></td>
+<td>AvisLoader, controlled over the Tox peer-to-peer network</td>
+</tr>
+<tr>
+<td><code>rrras.exe</code></td>
+<td><code>f99df05ab98bebe3616cf3ae40df37f660d10504ce49628b3bd74b0074812b2a</code></td>
+<td>A downloader that adds Microsoft Defender exclusions and installs <a href="https://research.openanalysis.net/walletsall/stealer/clipper/keylogger/2026/12/30/walletsall-stealer.html">WalletsAll Stealer</a>
+</td>
+</tr>
+<tr>
+<td><code>ggqqmmiixx.exe</code></td>
+<td><code>d4fc0a8feac9a865073fe089e2016609e9b7456bf022ebf7efbc4ef769c95b7c</code></td>
+<td>A downloader that runs a PowerShell script, which installs <a href="https://research.openanalysis.net/valetistealer/stealer/clickfix/2026/12/30/valetistealer.html">ValetiStealer</a>
+</td>
+</tr>
+</tbody>
+</table>
+<p>The PDB path of <code>rrras.exe</code> is <code>C:\Users\danar\source\repos\stuchi\x64\Release\stuchi.pdb</code>. We found <a href="https://research.openanalysis.net/danar/coach/downloader/loader/clipper/ransomware/2026/12/30/danar.html">118 more files from this developer</a>.</p>
+<h3 id="AvisLoader">
+<a class="anchor" href="#AvisLoader" aria-hidden="true"><span class="octicon octicon-link"></span></a>AvisLoader<a class="anchor-link" href="#AvisLoader"> </a>
+</h3>
+<p><code>install1.exe</code> is a new version of AvisLoader, which <a href="https://www.varonis.com/blog/meet-avisloader-a-windows-loader-built-to-outlast-a-takedown">Varonis described in September 2026</a>. It has no C2 server. The operator is a Tox contact, and the loader reaches this contact through public Tox nodes. It can run commands, manage files, download programs and inject them into other processes.</p>
+<p>The strings are encrypted with AES, with one key for each string. This build uses its own AES tables instead of the standard ones. The config holds the version <code>v1.3.2</code>, the build name <code>install1</code> and the Tox ID of the operator.</p>
+<p>Two builds of version <code>v1.1</code> from September 2026 have the same Tox ID, so they belong to the same operator:</p>
+<table>
+<thead>
+<tr>
+<th>SHA256</th>
+<th>Build name</th>
+<th>Delivered by (LIA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>f01eaa0d8abd8932d6ffbaf997c9db7dda27dbdc51bb8868f354527cb2bec978</code></td>
+<td><code>build-01</code></td>
+<td><a href="https://loaderinsight.agency/?p=payload_view&amp;hash=f01eaa0d8abd8932d6ffbaf997c9db7dda27dbdc51bb8868f354527cb2bec978">Vidar</a></td>
+</tr>
+<tr>
+<td><code>dbc0d7546b385d189e70be289d0b101516a790d5a1c7380bbe35193d4fe28aee</code></td>
+<td><code>build-05</code></td>
+<td><a href="https://loaderinsight.agency/?p=payload_view&amp;hash=dbc0d7546b385d189e70be289d0b101516a790d5a1c7380bbe35193d4fe28aee">Amadey</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="Download-server">
+<a class="anchor" href="#Download-server" aria-hidden="true"><span class="octicon octicon-link"></span></a>Download server<a class="anchor-link" href="#Download-server"> </a>
+</h3>
+<p>The server <code>31.76.87[.]109</code> shows the content of its folders. Next to the four programs, it had 21 more EXE files:</p>
+<table>
+<thead>
+<tr>
+<th>Files</th>
+<th>Program</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12</td>
+<td>Warden Stealer</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Remus</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Doero Loader, the four packed files in this post</td>
+</tr>
+<tr>
+<td>1</td>
+<td>
+<code>javaw.exe</code> from OpenJDK, not malicious</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Downloads">
+<a class="anchor" href="#Downloads" aria-hidden="true"><span class="octicon octicon-link"></span></a>Downloads<a class="anchor-link" href="#Downloads"> </a>
+</h3>
+<p>Programs are saved in the folder <code>Screenshot album</code> in the user's Documents folder, with a random name of 24 characters and the extension <code>.exe</code>.</p>
+<p>Two digits in the download URL change how the file is saved:</p>
+<table>
+<thead>
+<tr>
+<th>Digit in the URL</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>7</code></td>
+<td>The icon of the program is replaced with a random <code>.ico</code> file found on the machine</td>
+</tr>
+<tr>
+<td><code>9</code></td>
+<td>The file is inflated. The loader adds random pieces of the <code>.exe</code> and <code>.dll</code> files in <code>System32</code> and <code>Program Files</code>, about 35 MB, and then 750 to 900 MB of zero bytes</td>
+</tr>
+</tbody>
+</table>
+<p>Both make each copy of the file different, and many security products do not scan files of this size.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="IOCs">
+<a class="anchor" href="#IOCs" aria-hidden="true"><span class="octicon octicon-link"></span></a>IOCs<a class="anchor-link" href="#IOCs"> </a>
+</h2>
+<h3 id="Network">
+<a class="anchor" href="#Network" aria-hidden="true"><span class="octicon octicon-link"></span></a>Network<a class="anchor-link" href="#Network"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ivnora[.]website</code></td>
+<td>C2</td>
+</tr>
+<tr>
+<td><code>uvnexo[.]website</code></td>
+<td>C2</td>
+</tr>
+<tr>
+<td><code>neuralpulsecore5[.]sbs</code></td>
+<td>C2 of the May 2026 builds</td>
+</tr>
+<tr>
+<td><code>94.183.224[.]11</code></td>
+<td>Address of both December C2 domains</td>
+</tr>
+<tr>
+<td><code>hxxp://62.60.226[.]140/files/unique3/file.exe</code></td>
+<td>Loader download</td>
+</tr>
+<tr>
+<td><code>hxxp://31.76.87[.]109/files/</code></td>
+<td>Download server</td>
+</tr>
+<tr>
+<td><code>95.85.239[.]146:3000</code></td>
+<td>Requested at the end, probably to count installs</td>
+</tr>
+<tr>
+<td><code>dynastin[.]mom</code></td>
+<td>C2 of Warden Stealer</td>
+</tr>
+<tr>
+<td><code>B7FEA12F31037C9038CC56E4FA83BD63BC01DBF1598631A2AD9852EA3BB9E06902279837C3EC</code></td>
+<td>Tox ID of the AvisLoader operator</td>
+</tr>
+<tr>
+<td><code>hxxp://62.60.226[.]140/files/logn/rop.exe</code></td>
+<td>AvisLoader download, September 2026</td>
+</tr>
+<tr>
+<td><code>hxxp://91.92.242[.]236/files-129312398/files/file_2a246d5665a195b1.exe</code></td>
+<td>AvisLoader download, September 2026</td>
+</tr>
+<tr>
+<td><code>hxxps://launch-individual[.]club/inittochka</code></td>
+<td>PowerShell script of <code>ggqqmmiixx.exe</code>
+</td>
+</tr>
+<tr>
+<td><code>hxxp://185.166.152[.]139:5001/pill.exe</code></td>
+<td>Download of <code>rrras.exe</code>
+</td>
+</tr>
+<tr>
+<td><code>hxxps://prostyshkatest[.]live/download/6b0kkXX6/pill.exe</code></td>
+<td>Download of <code>rrras.exe</code>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Host">
+<a class="anchor" href="#Host" aria-hidden="true"><span class="octicon octicon-link"></span></a>Host<a class="anchor-link" href="#Host"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Documents\Screenshot album\</code></td>
+<td>Download folder</td>
+</tr>
+<tr>
+<td><code>Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.38</code></td>
+<td>User agent</td>
+</tr>
+<tr>
+<td><code>Global\AvisLdr</code></td>
+<td>Mutex of AvisLoader</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</div>
+
+
+
+  </div><a class="u-url" href="/doero/loader/amadey/vidar/2026/12/30/doero-loader.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col">
+        <p class="feed-subscribe">
+          <a href="/feed.xml">
+            <svg class="svg-icon orange">
+              <use xlink:href="/assets/minima-social-icons.svg#rss"></use>
+            </svg><span>Subscribe</span>
+          </a>
+        </p>
+      </div>
+      <div class="footer-col">
+        <p></p>
+      </div>
+    </div>
+
+    <div class="social-links"><ul class="social-media-list"></ul>
+</div>
+
+  </div>
+
+</footer>
+</body>
+
+</html>

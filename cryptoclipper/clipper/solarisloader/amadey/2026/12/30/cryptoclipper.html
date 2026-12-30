@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="twitter:card" content="summary_large_image" /><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>CryptoClipper (syncx) | OALABS Research</title>
+<meta name="generator" content="Jekyll v4.1.1" />
+<meta property="og:title" content="CryptoClipper (syncx)" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A clipboard hijacker delivered by SolarisLoader, Amadey and StealC" />
+<meta name="twitter:description" property="og:description" content="A clipboard hijacker delivered by SolarisLoader, Amadey and StealC" />
+<link rel="canonical" href="https://research.openanalysis.net/cryptoclipper/clipper/solarisloader/amadey/2026/12/30/cryptoclipper.html" />
+<meta property="og:url" content="https://research.openanalysis.net/cryptoclipper/clipper/solarisloader/amadey/2026/12/30/cryptoclipper.html" />
+<meta property="og:site_name" content="OALABS Research" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-30T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-30T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="CryptoClipper (syncx)" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-30T00:00:00+00:00","datePublished":"2026-12-30T00:00:00+00:00","description":"A clipboard hijacker delivered by SolarisLoader, Amadey and StealC","headline":"CryptoClipper (syncx)","mainEntityOfPage":{"@type":"WebPage","@id":"https://research.openanalysis.net/cryptoclipper/clipper/solarisloader/amadey/2026/12/30/cryptoclipper.html"},"url":"https://research.openanalysis.net/cryptoclipper/clipper/solarisloader/amadey/2026/12/30/cryptoclipper.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/style.css"><link type="application/atom+xml" rel="alternate" href="https://research.openanalysis.net/feed.xml" title="OALABS Research" /><link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Primer/15.2.0/primer.css" integrity="sha512-xTz2ys4coGAOz8vuV1NcQBkgVmKhsSEtjbqyMJbBHRplFuvKIUo6xhLHpAyPt9mfR6twHJgn9OgVLuqOvjeBhg==" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha512-1PKOgIY59xJ8Co8+NE6FZ+LOAZKjy+KY8iq0G4B3CyeY6wYHN3yt9PW0XpSriVlkMXe40PTKnXrLnZ9+fkDaog==" crossorigin="anonymous" />
+
+<script>
+function wrap_img(fn) {
+    if (document.attachEvent ? document.readyState === "complete" : document.readyState !== "loading") {
+        var elements = document.querySelectorAll(".post img");
+        Array.prototype.forEach.call(elements, function(el, i) {
+            if (el.getAttribute("title") && (el.className != "emoji")) {
+                const caption = document.createElement('figcaption');
+                var node = document.createTextNode(el.getAttribute("title"));
+                caption.appendChild(node);
+                const wrapper = document.createElement('figure');
+                wrapper.className = 'image';
+                el.parentNode.insertBefore(wrapper, el);
+                el.parentNode.removeChild(el);
+                wrapper.appendChild(el);
+                wrapper.appendChild(caption);
+            }
+        });
+    } else { document.addEventListener('DOMContentLoaded', fn); }
+}
+window.onload = wrap_img;
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+    // add link icon to anchor tags
+    var elem = document.querySelectorAll(".anchor-link")
+    elem.forEach(e => (e.innerHTML = '<i class="fas fa-link fa-xs"></i>'));
+    });
+</script>
+</head>
+<body><header class="site-header">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">OALABS Research</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/categories/">Tags</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">CryptoClipper (syncx)</h1><p class="page-description">A clipboard hijacker delivered by SolarisLoader, Amadey and StealC</p><p class="post-meta post-meta-title"><time class="dt-published" datetime="2026-12-30T00:00:00+00:00" itemprop="datePublished">
+        Dec 30, 2026
+      </time>
+       • <span class="read-time" title="Estimated read time">
+    
+    
+      3 min read
+    
+</span></p>
+
+    
+      <p class="category-tags"><i class="fas fa-tags category-tags-icon"></i></i> 
+      
+        <a class="category-tags-link" href="/categories/#cryptoclipper">cryptoclipper</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#clipper">clipper</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#solarisloader">solarisloader</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#amadey">amadey</a>
+        
+      
+      </p>
+    
+
+    
+      
+        <div class="pb-5 d-flex flex-justify-left">
+            <div class="px-2">
+                <a href="https://www.youtube.com/c/OALabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-YouTube-FF0000" alt="Join us on YouTube">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.twitch.tv/oalabslive" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/twitch/status/oalabslive?style=social" alt="Join us on Twitch">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://discord.gg/cw4U3WHvpn" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-Join Our Discord-blueviolet" alt="Join Discord">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.patreon.com/oalabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-OALABS Patreon-FF424D" alt="Support us on Patreon">
+                </a>
+            </div>
+          <div class="px-2">
+
+    <a href="https://github.com/OALabs/research/tree/master/_notebooks/2026-12-30-cryptoclipper.ipynb" role="button" target="_blank">
+<img class="notebook-badge-image" src="/assets/badges/github.svg" alt="View On GitHub">
+    </a>
+</div>
+
+          
+          
+          
+        </div>
+      </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#Overview">Overview </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Name">Name </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#Samples">Samples </a></li>
+<li class="toc-entry toc-h2"><a href="#Analysis">Analysis </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Components">Components </a></li>
+<li class="toc-entry toc-h3"><a href="#Address-replacement">Address replacement </a></li>
+<li class="toc-entry toc-h3"><a href="#Wallets">Wallets </a></li>
+<li class="toc-entry toc-h3"><a href="#Server">Server </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#IOCs">IOCs </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Network">Network </a></li>
+<li class="toc-entry toc-h3"><a href="#Host">Host </a></li>
+<li class="toc-entry toc-h3"><a href="#Wallets">Wallets </a></li>
+</ul>
+</li>
+</ul><!--
+#################################################
+### THIS FILE WAS AUTOGENERATED! DO NOT EDIT! ###
+#################################################
+# file to edit: _notebooks/2026-12-30-cryptoclipper.ipynb
+-->
+
+<div class="container" id="notebook-container">
+        
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Overview">
+<a class="anchor" href="#Overview" aria-hidden="true"><span class="octicon octicon-link"></span></a>Overview<a class="anchor-link" href="#Overview"> </a>
+</h2>
+<p>CryptoClipper is a clipboard hijacker written in C++ for 64-bit Windows. When the victim copies a cryptocurrency address, it replaces the address with one of the operator's that starts with the same characters. We found no public reporting on it as of 2026-12-30.</p>
+<h3 id="Name">
+<a class="anchor" href="#Name" aria-hidden="true"><span class="octicon octicon-link"></span></a>Name<a class="anchor-link" href="#Name"> </a>
+</h3>
+<p>The operator distributes the file as <code>CryptoClipper.exe</code>. That name is generic, so we add <code>syncx</code>, from the mutex <code>Global\msv78runid-syncx59401</code>, which is the same in every build we have.</p>
+<p>It is not the clipper that was part of SolarisLoader up to version 1.6.8, which <a href="https://www.spamhaus.com/resource-center/solaris-loader-a-new-malware-loader/">Spamhaus described</a> in June 2026. Its code does not overlap with that of three SolarisLoader samples.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Samples">
+<a class="anchor" href="#Samples" aria-hidden="true"><span class="octicon octicon-link"></span></a>Samples<a class="anchor-link" href="#Samples"> </a>
+</h2>
+<table>
+<thead>
+<tr>
+<th>SHA256</th>
+<th>Component</th>
+<th>Compiled</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>e96a425390723930e86dc14889a3a039f63dbd569a324fb6fa18eaa07dc11cb4</code></td>
+<td>Clipper</td>
+<td>2026-12-20</td>
+</tr>
+<tr>
+<td><code>504546fd7933339d272752794dd4bf389569cab657a8460077dea0d3b2da304c</code></td>
+<td>Clipper with persistence</td>
+<td>2026-12-20</td>
+</tr>
+<tr>
+<td><code>c51bc8eec82d4df8d5908e84f0346431511b06262d41cf5312efdd65a567132c</code></td>
+<td>Loader</td>
+<td>2026-12-20</td>
+</tr>
+<tr>
+<td><code>3d35336415be919d4d74fe22d42e22933a256ba2e2091b5c5819a3c54d0328c1</code></td>
+<td>Clipper DLL</td>
+<td>2026-12-20</td>
+</tr>
+<tr>
+<td><code>a847c012c2811df302560a4110052aface9f98a14917eef7e0b31752939a4e0b</code></td>
+<td>Loader</td>
+<td>2026-10-09</td>
+</tr>
+<tr>
+<td><code>d62618e33bfb74f02074ac9832c34b63bcd3bfef92a8d8039bd5c11c4269461c</code></td>
+<td>Clipper with a server</td>
+<td>2026-08-04</td>
+</tr>
+</tbody>
+</table>
+<p>The first sample was unpacked from <code>a0c09564b80e87bbe9ded41edac10ecb58d97283e5d02b60d013dce1997af9c2</code>. We found 55 files. The clipper builds in them were compiled between 2026-08-04 and 2026-12-20.</p>
+<p>Intelligence from our partners at the <a href="https://loaderinsight.agency/">Loader Insight Agency</a> (LIA) shows that several loaders deliver it:</p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Delivered by</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-08-04</td>
+<td>dmtbot</td>
+<td><code>d62618e33bfb74f02074ac9832c34b63bcd3bfef92a8d8039bd5c11c4269461c</code></td>
+</tr>
+<tr>
+<td>2026-09-23</td>
+<td>StealC v3</td>
+<td><code>595ba12751e0e9bf048e2a1df0450d744426d8a21afe3ed14eb273e010c351ca</code></td>
+</tr>
+<tr>
+<td>2026-10-09</td>
+<td>Amadey</td>
+<td><code>a847c012c2811df302560a4110052aface9f98a14917eef7e0b31752939a4e0b</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>SolarisLoader</td>
+<td><code>504546fd7933339d272752794dd4bf389569cab657a8460077dea0d3b2da304c</code></td>
+</tr>
+<tr>
+<td>2026-12-23</td>
+<td>SolarisLoader</td>
+<td><code>e96a425390723930e86dc14889a3a039f63dbd569a324fb6fa18eaa07dc11cb4</code></td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Analysis">
+<a class="anchor" href="#Analysis" aria-hidden="true"><span class="octicon octicon-link"></span></a>Analysis<a class="anchor-link" href="#Analysis"> </a>
+</h2>
+<h3 id="Components">
+<a class="anchor" href="#Components" aria-hidden="true"><span class="octicon octicon-link"></span></a>Components<a class="anchor-link" href="#Components"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clipper</td>
+<td>Runs without persistence</td>
+</tr>
+<tr>
+<td>Clipper with persistence</td>
+<td>Copies itself to <code>%APPDATA%</code> as a hidden system file and adds the Run value <code>WindowsUpdateSvc</code>. The file name is one of ten names, such as <code>svchost</code>, <code>winupdate</code> or <code>nvtelemetry</code>, plus three letters</td>
+</tr>
+<tr>
+<td>Loader</td>
+<td>Copies itself to <code>%APPDATA%\syshost.exe</code>, adds the Run value <code>Syshost</code> and injects the clipper DLL into <code>explorer.exe</code>
+</td>
+</tr>
+<tr>
+<td>Clipper DLL</td>
+<td>The same clipper with a reflective loader</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Address-replacement">
+<a class="anchor" href="#Address-replacement" aria-hidden="true"><span class="octicon octicon-link"></span></a>Address replacement<a class="anchor-link" href="#Address-replacement"> </a>
+</h3>
+<p>The clipper checks the clipboard every 150 milliseconds. It finds addresses with its own matching code and replaces every address in the text, not only text that is a single address.</p>
+<p>For each address it picks the operator's address with the longest identical start. It also tries to keep the address type, so a <code>bc1</code> address is replaced with a <code>bc1</code> address where possible. The end of the address is not compared, so checking the last characters reveals the change.</p>
+<p>The clipper leaves the clipboard alone if the text:</p>
+<ul>
+<li>is longer than about 8190 characters or has more than 8 line breaks</li>
+<li>contains <code>Cookie:</code>, <code>Set-Cookie</code>, <code>&lt;html</code> or <code>-----BEGIN</code>
+</li>
+<li>contains <code>{</code> and is longer than 400 characters</li>
+</ul>
+<h3 id="Wallets">
+<a class="anchor" href="#Wallets" aria-hidden="true"><span class="octicon octicon-link"></span></a>Wallets<a class="anchor-link" href="#Wallets"> </a>
+</h3>
+<p>Each build holds 15 lists of addresses. They are encrypted with XOR and a 32-byte key that is the same in all builds:</p>
+
+<pre><code>5A3F8C17E24D91267BAA3355C80F6EBD419F128BD463FE2C8519B7483ACC77ED</code></pre>
+<p>The 55 files contain 631 different addresses. The XRP address and the BNB address are the same in all of them, which suggests a single operator. The matching code never selects the BNB list, because BNB addresses have the same format as ETH addresses.</p>
+<h3 id="Server">
+<a class="anchor" href="#Server" aria-hidden="true"><span class="octicon octicon-link"></span></a>Server<a class="anchor-link" href="#Server"> </a>
+</h3>
+<p>Nine of the files, compiled between 2026-08-04 and 2026-09-01, report each replacement with an HTTP POST request to <code>hxxp://196.251.107[.]186/auth.php</code>. The request has the fields <code>coin</code>, <code>chain</code>, <code>old</code>, <code>new</code>, <code>pc</code>, <code>user</code> and <code>type</code>. The later builds import no networking functions.</p>
+<p>Bitsight lists the same address, and the file <code>hxxp://196.251.107[.]186/clpr6.exe</code>, among the indicators in its <a href="https://www.bitsight.com/blog/threat-actor-profile-chaos-ransomware-group">Chaos ransomware profile</a> of November 2026. The report does not say what the file is, so it is not confirmed that it is this clipper.</p>
+<p><a href="https://any.run/malware-trends/solaris/">ANY.RUN</a> lists the same IP address as a SolarisLoader C2.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="IOCs">
+<a class="anchor" href="#IOCs" aria-hidden="true"><span class="octicon octicon-link"></span></a>IOCs<a class="anchor-link" href="#IOCs"> </a>
+</h2>
+<h3 id="Network">
+<a class="anchor" href="#Network" aria-hidden="true"><span class="octicon octicon-link"></span></a>Network<a class="anchor-link" href="#Network"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hxxp://196.251.107[.]186/auth.php</code></td>
+<td>Server for replacement reports, builds up to 2026-09-01</td>
+</tr>
+<tr>
+<td><code>hxxp://193.178.158[.]57/bin/6d8de2d7e8591c9d_CryptoClipper.exe</code></td>
+<td>Download</td>
+</tr>
+<tr>
+<td><code>hxxp://193.178.158[.]107//uploads/527f2ea0a0246092_72.php</code></td>
+<td>Download</td>
+</tr>
+<tr>
+<td><code>hxxp://193.178.158[.]107/bin/d447b25a2b29188d_syshost_loader.exe</code></td>
+<td>Download</td>
+</tr>
+<tr>
+<td><code>hxxp://193.178.158[.]107/bin/0e419fea238e8c4e_2.exe</code></td>
+<td>Download</td>
+</tr>
+<tr>
+<td><code>hxxp://62.60.226[.]232/clp.exe</code></td>
+<td>Download</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Host">
+<a class="anchor" href="#Host" aria-hidden="true"><span class="octicon octicon-link"></span></a>Host<a class="anchor-link" href="#Host"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Global\msv78runid-syncx59401</code></td>
+<td>Clipper mutex</td>
+</tr>
+<tr>
+<td><code>Global\{B7E4D9C1-6A2F-4E8B-9C3D-1F5A7E2B8D94}</code></td>
+<td>Loader mutex</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\syshost.exe</code></td>
+<td>Loader</td>
+</tr>
+<tr>
+<td>
+<code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code>, value <code>Syshost</code>
+</td>
+<td>Loader persistence</td>
+</tr>
+<tr>
+<td>
+<code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code>, value <code>WindowsUpdateSvc</code>
+</td>
+<td>Clipper persistence</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Wallets">
+<a class="anchor" href="#Wallets" aria-hidden="true"><span class="octicon octicon-link"></span></a>Wallets<a class="anchor-link" href="#Wallets"> </a>
+</h3>
+<p>These are the 87 addresses in the clipper that SolarisLoader delivered on 2026-12-23 (<code>e96a425390723930e86dc14889a3a039f63dbd569a324fb6fa18eaa07dc11cb4</code>).</p>
+
+<pre><code>BTC
+1Q1FKrCmmtsVp7ZsvoD98z8eeMgS5xgABd
+19aG69WAGxn5QHfKJC2wBEd6XvY23cJgsM
+1MZHvU5LuUb2w9wWW7SxyJ6GifWrj7TS3F
+13JDKN9LtV8ZHyCxMbGtrqxnzf2W5wtNJr
+1GgY8Pc6vLrDtb2vCAhseVURxqmM1meaCj
+1PQhnC3ySEkBtTGNL6KvpnC5bfDq2azTPZ
+1Gxny1DBNqWgMK5F2bSDQwYSrCFyGMepUF
+1CunY9CDT2dPJsjcpbwXG5Wh2tmokJ8cfZ
+189FkqFHT4s2MnMchgSjctKQTm8rMZGV22
+17UmMfJHwJvH49f3joxidxwSaABWkbvF1D
+1PrpgSzPDm23hV2LGiGMHraYoxDXjKCkwW
+bc1q9qw7hk6jxpe4fly85nr9p3cegadm4qm6gwqmfy
+
+ETH
+0x84886ea83d95dd527bf19f1d8ca2d3df5838c6e4
+0x2792618264a4fbab73b5e2d58aedcf3b83f44b8f
+0x2a831489e6e1188a1718b790b41399e9e4a47cb3
+0x0ed62c84b2754bea49798c41f39cd07359f96a90
+0x023410b25f7ebfb9b32b223b2987e7edabb14257
+0xbeb6116b28fd050e4dbe03a9f5269fee2c84f39d
+0xe45cb5cb53fe71f55435f5fb93cf144c48ee9029
+0xea243301deaf31de7cbb69eb69a1f0d47a2b5df4
+0xc1315324e7d907e97d7d4c43f03c0829d365966a
+0x105cebca271b5f7fdfeaf176f5f9912ca271bf4a
+0x8bcc0a083d704c3ed8261c4767f173efd51a2115
+0x69517d5b8e89c181b03bffd86675afa89c26d468
+0xddc4085cd2192e65b8b9866cf03f207eb08cb3e5
+0x5cdc99ebbf3e86b0968751ec5441bd1c969216f6
+0x0138c8a96d08e3006a777d19dd8d4c6cd57803ae
+0xb8c32c5519fe253876ba9c20a17027cf4f7e9824
+0x434738e115bed43ad819404cd68ffb1baef20872
+0x092187a763279fc182803c63e650fb689a9c9c59
+
+BNB
+0xbcc53772903a7d2e843f492e061c4316f8873ad0
+
+TRON
+TMz2959XU7QmzkMPaBtGUKG5nqPV7XmiSN
+TYVzcs8ECkE6JYmrK9yCmeoNGEjmpsgpkp
+TFtXXNRpbBQZxtg5gxsBATPc2SCRocxEzn
+THSG5avBC58Fn6yDB15D8sNMhwoVLox72E
+TD1QnBhdWmXcZFx6SmyEwn9W2sxxFytk1V
+TME9Szm5iHaZLgkzQKdNxaqhxUN7YwpiKP
+TVBGJceVvMA3JhRVn6UVjCNxaPECxaciGW
+TEUfdTopgP2h4vTk5GgqzqyiLJUaE7ErJZ
+TFVrkjpKvGLxTxWER1PXyyXahYrLqrkPt1
+TXJKtT9mT18XnBM7PRpRTfxTkeSPjyaTxT
+TGNE8DBB5ukpgNQVT9eikd6LZAB7wViyFx
+TAveVbkphbm5ihwGuMyNnu4jd3xPevy5AY
+TDndsVGx53bkqfES5gBajKrGh1qAB9iwsC
+TQEzJ6sgt4YHTxySuFjosxxb5XA4Pzy5CR
+TNoUtxSDt5mtEotfiEtGRvziSNNy1aVNPu
+TC57x9jUzcN4t6YduPaH3JSk1HbftCSu2Z
+TFZqE7y1V3VJJse1BtFSi9d2KqWnZdNNpv
+TKerj5SvwKogvKAvxJ84s5o9UmahEk44sB
+TG2eyJ7KEZR6LAotdvN9u1yydmB7u93uQA
+TJr42CiC8dZFZEf7erkfok2QbvotgT7Tgy
+TReB96HEPDFYyFWDdY6Rrd5sgC9ZtN1diQ
+TULqG42FGa5FsCNWZhusFZ8d4yPRu5Rgew
+TLyYvmHJRdzXfjpv3uu4ieAw9ASDabHi2d
+TE5tV1m4TA5YmQX2SM9Y8885BvpJr4qUZu
+TP2vNc9jxoBLX39RwwLb8BB7pVP3LdTkJd
+TBJMVyHXbpBixZukJzPQvc1huhMS7nc14n
+TEf3avfjjaFbHXhLqs97SMNqe6uZh4tvD9
+
+LTC
+LhXqgacczC1XRG1keTFLYrTdh15LGbwwtB
+LWR7cJPRT1ah5X8Xfzw2XRnQKWb8Hnugd3
+LZ5MD7x6yyPraKNB16YGNCe7E5Fv44ee88
+LMXBBFq2tYp5gzzAcBZJgkWbBFnw63g5fz
+Lbi3LjmA9kFTH1W1a87UXtUsWvTbVrGEjA
+LfPw8WBtRQNKSK5ajhiygPTTkWRLj8ohnD
+LPbTGASemACfBktDCDWV8tzo2qfYHy35LA
+Lc7HvTbhC3fWgf65AfAYKBDB4ieXWSwuBq
+LUqJXNiWXqGWLg7giTRgrfWhYoofPzJANN
+LgLwesZ7HjbEPasVM8JenGJsHCML5XxHCZ
+LP3RhkSnByQaLJRMxfgizVCYTF5ZXR8ApR
+
+TON
+UQCQB8vIK2ToGeS827mKi-LQPwTiqa47reovIaubacv4bu3I
+
+DOGE
+D6uhKFbaTJnDjBJSn8czapFHb6Md14gMgp
+DS6bgcPhiE5AD5xNxomYh28M29JcbRwSu8
+DBWgGAPT2MfwDYA5ZsRayocttxRB8xxjXj
+
+SOL
+5CXfr9grd9d493f9GGEzqPJJNsWdFaovbwG36aqCVQNr
+9fdwA2gLJ3ivzQSbmhYnh8tx1naiypm88NQfMY6QX63x
+Dnz6PEK5NJe8eZZJAYdoxGiqbJaya6GRDT7QafFP9HvD
+32aLwV8huGRSQofzx4EpcGa5gFumGFF1dbFsPyQRZ8Yi
+8fQD4EdW6YDzN6RADhtjm18au4jxBKtqjYed1vSTJ4CQ
+6tset9bn3HSzn5Po9TLqNGdCEtPNXKfRErWQwA5ekYSo
+2KcD76vBotR9nszd544tBkPs5fVS4f6dmxtWACWBSguG
+
+XRP
+rPdaiaTaSe3aYCk6bocunwW8jiuXP8mG2J
+
+ADA
+addr1qxj7lfs2jnjj6wfhdz5w6jenuz7dpx2cpgg58rayh7e3am9tlhy3krlac8c7gtngvjrj9auqzwfgj2mz5yyfupslvckqpxk047
+
+XMR
+45DeAMdftbzQpRSjvo4TJKdvaDnyp2uoZhqrhGG1YrRoUGiHhAHpTjyFT76D94UKQBSwW3rvHiubdaYPZPjKGUbVKJY86z5
+
+BCH
+qqfkwagmzdu6ykmnz9vtug7279dxx4ykkv7c8e63gc
+
+XLM
+GC7CDW5B4QWVAPW67KTJ33OAQJDMXZWYSGJTXI5MCR7KUATBTXZSCQC4
+
+DASH
+XcTScFJq7c6XM7iRuRwetamUYJD1hL4byV
+
+ZEC
+t1KeCnL558DfXnpAjyySZAsBbxcpQVBVQ2f</code></pre>
+
+</div>
+</div>
+</div>
+</div>
+
+
+
+  </div><a class="u-url" href="/cryptoclipper/clipper/solarisloader/amadey/2026/12/30/cryptoclipper.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col">
+        <p class="feed-subscribe">
+          <a href="/feed.xml">
+            <svg class="svg-icon orange">
+              <use xlink:href="/assets/minima-social-icons.svg#rss"></use>
+            </svg><span>Subscribe</span>
+          </a>
+        </p>
+      </div>
+      <div class="footer-col">
+        <p></p>
+      </div>
+    </div>
+
+    <div class="social-links"><ul class="social-media-list"></ul>
+</div>
+
+  </div>
+
+</footer>
+</body>
+
+</html>

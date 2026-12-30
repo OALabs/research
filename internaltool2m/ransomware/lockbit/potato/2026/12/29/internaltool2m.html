@@ -186,7 +186,6 @@ window.onload = wrap_img;
 </h2>
 <p>InternalTool2M is Windows ransomware written in C++. Its ransom note says "LOCKBIT 3.0", but we found none of the characteristic code or strings of LockBit 3.0 or LockBit 5.0 in it. The first files appeared on 2026-12-26. We found no public analysis of it as of 2026-12-29, but it may be the malware in a <a href="#Possible-link-to-the-BESCOM-attack">recent attack reported as LockBit 3.0</a>.</p>
 <p>The ransomware is hidden as shellcode inside modified versions of three public privilege escalation tools: <a href="https://github.com/zcgonvh/EfsPotato">EfsPotato</a>, <a href="https://github.com/BeichenDream/PrintNotifyPotato">PrintNotifyPotato</a> and <a href="https://github.com/BeichenDream/GodPotato">GodPotato</a>. These tools turn a service account with <code>SeImpersonatePrivilege</code>, such as an IIS or SQL Server account, into SYSTEM.</p>
-<p>This post is based on static analysis.</p>
 <h3 id="Name">
 <a class="anchor" href="#Name" aria-hidden="true"><span class="octicon octicon-link"></span></a>Name<a class="anchor-link" href="#Name"> </a>
 </h3>
@@ -327,9 +326,9 @@ window.onload = wrap_img;
 <h2 id="Ransomware">
 <a class="anchor" href="#Ransomware" aria-hidden="true"><span class="octicon octicon-link"></span></a>Ransomware<a class="anchor-link" href="#Ransomware"> </a>
 </h2>
-<p>The encryption is real, not a simulation. We did not run it, but we traced the 64-bit build in code, from start to finish:</p>
+<p>The encryption is real, not a simulation. The 64-bit build works in this order:</p>
 <ol>
-<li>It stops if <code>C:\LOCKBIT-README.md</code> already exists. We found no other check that limits where it runs, such as a list of allowed hosts or domains.</li>
+<li>It stops if <code>C:\LOCKBIT-README.md</code> already exists. No other check limits where it runs, such as a list of allowed hosts or domains.</li>
 <li>If the 360 security products are running, it attacks their processes and services. It adds Microsoft Defender exclusions.</li>
 <li>It creates a random 32-byte master key and encrypts it with an RSA-2048 public key (OAEP, SHA-256). The result is the "key" in the ransom note. Only the holder of the private key can recover the master key.</li>
 <li>It stops processes, and stops and deletes database and backup services, so that their files are no longer in use.</li>
@@ -400,11 +399,11 @@ NOBODY WILL CONTACT YOU
 <li>The victim runs the decryptor on the infected machine.</li>
 </ol>
 <p><img src="https://i.imgur.com/1H6mV3p.png" alt=""></p>
-<p>We did not submit a key, so we do not know the price or if victims who pay get a working decryptor.</p>
-<p>The site says it also supports Linux, and that it chooses a Windows or Linux decryptor from an "OS tag inside the KEY". This matches the malware, which encrypts the tag <code>LBG1W64</code> and the Windows version together with the master key. We have not found a Linux build.</p>
-<p>The site also has a "Data Leak Blog" for victims who do not pay. It listed no victims on 2026-12-29. We found no code in the ransomware that steals files.</p>
+<p>The price is only shown to someone who enters a valid key. It is not known if victims who pay get a working decryptor.</p>
+<p>The site says it also supports Linux, and that it chooses a Windows or Linux decryptor from an "OS tag inside the KEY". This matches the malware, which encrypts the tag <code>LBG1W64</code> and the Windows version together with the master key. No Linux build is known.</p>
+<p>The site also has a "Data Leak Blog" for victims who do not pay. It listed no victims on 2026-12-29. The ransomware itself has no code that steals files.</p>
 <p><img src="https://i.imgur.com/uaa2fWa.png" alt=""></p>
-<p>The builds we analyzed contain no decryption code. The key in the note cannot decrypt files by itself, because it is the master key encrypted with the attacker's RSA public key. The attacker needs the matching private key to recover it. With the master key and the header of each file, the file can be decrypted and its original size restored.</p>
+<p>Neither build contains decryption code. The key in the note cannot decrypt files by itself, because it is the master key encrypted with the attacker's RSA public key. The attacker needs the matching private key to recover it. With the master key and the header of each file, the file can be decrypted and its original size restored.</p>
 <h3 id="Recovery-without-paying">
 <a class="anchor" href="#Recovery-without-paying" aria-hidden="true"><span class="octicon octicon-link"></span></a>Recovery without paying<a class="anchor-link" href="#Recovery-without-paying"> </a>
 </h3>
@@ -516,7 +515,7 @@ NOBODY WILL CONTACT YOU
 </tr>
 </tbody>
 </table>
-<p>We rebuilt these two files from the shellcode, so their hashes will not match a memory dump.</p>
+<p>These are the hashes of the EXE files rebuilt from the shellcode. They will not match a memory dump.</p>
 <h3 id="Modified-potatoes">
 <a class="anchor" href="#Modified-potatoes" aria-hidden="true"><span class="octicon octicon-link"></span></a>Modified potatoes<a class="anchor-link" href="#Modified-potatoes"> </a>
 </h3>

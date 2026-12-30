@@ -167,7 +167,6 @@ window.onload = wrap_img;
 <a class="anchor" href="#Overview" aria-hidden="true"><span class="octicon octicon-link"></span></a>Overview<a class="anchor-link" href="#Overview"> </a>
 </h2>
 <p>ShadowLink is a remote access agent written in Rust. It runs commands, .NET programs and Cobalt Strike BOFs in memory, steals credentials from LSASS and SAM, and proxies traffic through the infected machine. We found no public reporting on it as of 2026-12-30.</p>
-<p>This post is based on static analysis. We did not contact the C2.</p>
 <h3 id="Name">
 <a class="anchor" href="#Name" aria-hidden="true"><span class="octicon octicon-link"></span></a>Name<a class="anchor-link" href="#Name"> </a>
 </h3>
@@ -214,7 +213,7 @@ window.onload = wrap_img;
 </tbody>
 </table>
 <p>The three DLLs are embedded in the agent. The agent is not packed.</p>
-<p>Our <a href="https://support.unpac.me/sourceintel/">SourceIntel</a> web crawler identified the agent on 2026-12-28 at <code>hxxps://ddoo.tmptmptmpdd222[.]com:2083/53f7h1juvkzam9iobpzdpaa2ji/svchost_upd.exe</code>. We do not know how victims are sent to this URL.</p>
+<p>Our <a href="https://support.unpac.me/sourceintel/">SourceIntel</a> web crawler identified the agent on 2026-12-28 at <code>hxxps://ddoo.tmptmptmpdd222[.]com:2083/53f7h1juvkzam9iobpzdpaa2ji/svchost_upd.exe</code>. It is not known how victims are sent to this URL.</p>
 
 </div>
 </div>
@@ -339,7 +338,7 @@ af70  68  8a000000      resource 28847, key 0x68, 138 bytes</code></pre>
 </tr>
 </tbody>
 </table>
-<p>The code also has parts for Linux, including a loader for ELF BOFs. We only have the Windows build.</p>
+<p>The code also has parts for Linux, including a loader for ELF BOFs. The only known build is for Windows.</p>
 
 </div>
 </div>

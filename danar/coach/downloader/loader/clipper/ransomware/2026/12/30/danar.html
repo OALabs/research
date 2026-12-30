@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="twitter:card" content="summary_large_image" /><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Danar | OALABS Research</title>
+<meta name="generator" content="Jekyll v4.1.1" />
+<meta property="og:title" content="Danar" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="One developer behind 96 downloaders, the Coach loader, a clipboard hijacker and the ransomware Lab Encryptor" />
+<meta name="twitter:description" property="og:description" content="One developer behind 96 downloaders, the Coach loader, a clipboard hijacker and the ransomware Lab Encryptor" />
+<link rel="canonical" href="https://research.openanalysis.net/danar/coach/downloader/loader/clipper/ransomware/2026/12/30/danar.html" />
+<meta property="og:url" content="https://research.openanalysis.net/danar/coach/downloader/loader/clipper/ransomware/2026/12/30/danar.html" />
+<meta property="og:site_name" content="OALABS Research" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-30T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-30T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Danar" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-30T00:00:00+00:00","datePublished":"2026-12-30T00:00:00+00:00","description":"One developer behind 96 downloaders, the Coach loader, a clipboard hijacker and the ransomware Lab Encryptor","headline":"Danar","mainEntityOfPage":{"@type":"WebPage","@id":"https://research.openanalysis.net/danar/coach/downloader/loader/clipper/ransomware/2026/12/30/danar.html"},"url":"https://research.openanalysis.net/danar/coach/downloader/loader/clipper/ransomware/2026/12/30/danar.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/style.css"><link type="application/atom+xml" rel="alternate" href="https://research.openanalysis.net/feed.xml" title="OALABS Research" /><link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Primer/15.2.0/primer.css" integrity="sha512-xTz2ys4coGAOz8vuV1NcQBkgVmKhsSEtjbqyMJbBHRplFuvKIUo6xhLHpAyPt9mfR6twHJgn9OgVLuqOvjeBhg==" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha512-1PKOgIY59xJ8Co8+NE6FZ+LOAZKjy+KY8iq0G4B3CyeY6wYHN3yt9PW0XpSriVlkMXe40PTKnXrLnZ9+fkDaog==" crossorigin="anonymous" />
+
+<script>
+function wrap_img(fn) {
+    if (document.attachEvent ? document.readyState === "complete" : document.readyState !== "loading") {
+        var elements = document.querySelectorAll(".post img");
+        Array.prototype.forEach.call(elements, function(el, i) {
+            if (el.getAttribute("title") && (el.className != "emoji")) {
+                const caption = document.createElement('figcaption');
+                var node = document.createTextNode(el.getAttribute("title"));
+                caption.appendChild(node);
+                const wrapper = document.createElement('figure');
+                wrapper.className = 'image';
+                el.parentNode.insertBefore(wrapper, el);
+                el.parentNode.removeChild(el);
+                wrapper.appendChild(el);
+                wrapper.appendChild(caption);
+            }
+        });
+    } else { document.addEventListener('DOMContentLoaded', fn); }
+}
+window.onload = wrap_img;
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+    // add link icon to anchor tags
+    var elem = document.querySelectorAll(".anchor-link")
+    elem.forEach(e => (e.innerHTML = '<i class="fas fa-link fa-xs"></i>'));
+    });
+</script>
+</head>
+<body><header class="site-header">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">OALABS Research</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/categories/">Tags</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Danar</h1><p class="page-description">One developer behind 96 downloaders, the Coach loader, a clipboard hijacker and the ransomware Lab Encryptor</p><p class="post-meta post-meta-title"><time class="dt-published" datetime="2026-12-30T00:00:00+00:00" itemprop="datePublished">
+        Dec 30, 2026
+      </time>
+       • <span class="read-time" title="Estimated read time">
+    
+    
+      10 min read
+    
+</span></p>
+
+    
+      <p class="category-tags"><i class="fas fa-tags category-tags-icon"></i></i> 
+      
+        <a class="category-tags-link" href="/categories/#danar">danar</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#coach">coach</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#downloader">downloader</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#loader">loader</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#clipper">clipper</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#ransomware">ransomware</a>
+        
+      
+      </p>
+    
+
+    
+      
+        <div class="pb-5 d-flex flex-justify-left">
+            <div class="px-2">
+                <a href="https://www.youtube.com/c/OALabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-YouTube-FF0000" alt="Join us on YouTube">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.twitch.tv/oalabslive" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/twitch/status/oalabslive?style=social" alt="Join us on Twitch">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://discord.gg/cw4U3WHvpn" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-Join Our Discord-blueviolet" alt="Join Discord">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.patreon.com/oalabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-OALABS Patreon-FF424D" alt="Support us on Patreon">
+                </a>
+            </div>
+          <div class="px-2">
+
+    <a href="https://github.com/OALabs/research/tree/master/_notebooks/2026-12-30-danar.ipynb" role="button" target="_blank">
+<img class="notebook-badge-image" src="/assets/badges/github.svg" alt="View On GitHub">
+    </a>
+</div>
+
+          
+          
+          
+        </div>
+      </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#Overview">Overview </a></li>
+<li class="toc-entry toc-h2"><a href="#The-developer">The developer </a></li>
+<li class="toc-entry toc-h2"><a href="#Danar-Downloader">Danar Downloader </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Hiding-the-download">Hiding the download </a></li>
+<li class="toc-entry toc-h3"><a href="#Certificate">Certificate </a></li>
+<li class="toc-entry toc-h3"><a href="#Delivery">Delivery </a></li>
+<li class="toc-entry toc-h3"><a href="#What-they-install">What they install </a></li>
+<li class="toc-entry toc-h3"><a href="#Use-against-Ukraine">Use against Ukraine </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#Coach">Coach </a></li>
+<li class="toc-entry toc-h2"><a href="#Lab-Encryptor">Lab Encryptor </a></li>
+<li class="toc-entry toc-h2"><a href="#Clipo">Clipo </a></li>
+<li class="toc-entry toc-h2"><a href="#IOCs">IOCs </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Download-servers">Download servers </a></li>
+<li class="toc-entry toc-h3"><a href="#Coach-C2">Coach C2 </a></li>
+<li class="toc-entry toc-h3"><a href="#Host">Host </a></li>
+<li class="toc-entry toc-h3"><a href="#Other-files">Other files </a></li>
+<li class="toc-entry toc-h3"><a href="#Danar-Downloader-samples">Danar Downloader samples </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#References">References </a></li>
+</ul><!--
+#################################################
+### THIS FILE WAS AUTOGENERATED! DO NOT EDIT! ###
+#################################################
+# file to edit: _notebooks/2026-12-30-danar.ipynb
+-->
+
+<div class="container" id="notebook-container">
+        
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Overview">
+<a class="anchor" href="#Overview" aria-hidden="true"><span class="octicon octicon-link"></span></a>Overview<a class="anchor-link" href="#Overview"> </a>
+</h2>
+<p><a href="https://research.openanalysis.net/doero/loader/amadey/vidar/2026/12/30/doero-loader.html">Doero Loader</a> installs a small downloader with this PDB path:</p>
+
+<pre><code>C:\Users\danar\source\repos\stuchi\x64\Release\stuchi.pdb</code></pre>
+<p>The Windows user name <code>danar</code> and shared code link it to a larger set of tools. The set has 119 files, compiled from April 2025 to December 2026:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Files</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Danar Downloader</td>
+<td>96</td>
+<td>Downloads and runs the next stage. 52 project names</td>
+</tr>
+<tr>
+<td>Coach</td>
+<td>19</td>
+<td>Loader that takes commands from a server</td>
+</tr>
+<tr>
+<td>Lab Encryptor</td>
+<td>2</td>
+<td>Ransomware</td>
+</tr>
+<tr>
+<td>Clipo</td>
+<td>1</td>
+<td>Clipboard hijacker</td>
+</tr>
+<tr>
+<td>boost</td>
+<td>1</td>
+<td>Helper that fills a file with zeros up to a chosen size</td>
+</tr>
+</tbody>
+</table>
+<p>"Danar Downloader" is our name, because each project has a different one. The other names are the developer's own.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="The-developer">
+<a class="anchor" href="#The-developer" aria-hidden="true"><span class="octicon octicon-link"></span></a>The developer<a class="anchor-link" href="#The-developer"> </a>
+</h2>
+<ul>
+<li>Until August 2026 most projects are in <code>C:\Users\danar\OneDrive\Рабочий стол\Sources\Add\</code>. <code>Рабочий стол</code> is the Russian name of the Windows desktop folder. Later projects are in <code>C:\Users\danar\source\repos\</code>.</li>
+<li>From June to December 2026 some projects are in <code>C:\Users\Administrator\source\repos\</code>. They have the same code and use the same servers. The Coach project exists under both accounts.</li>
+<li>Coach identifies itself to its server with the tag <code>jopa</code> or <code>hopa</code>. <code>jopa</code> is Russian slang for "arse". Its domain <code>foenfispopka[.]live</code> contains <code>popka</code>, a milder word for the same thing.</li>
+<li>The helper boost asks its questions in Russian, and the note of Lab Encryptor starts with a Russian version.</li>
+</ul>
+<p>These details point to a Russian-speaking developer. The person behind the user name <code>danar</code> is not known.</p>
+<p>The downloaders deliver malware from several families, and other malware installs them. This looks like a service for several customers, but it is not proven.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Danar-Downloader">
+<a class="anchor" href="#Danar-Downloader" aria-hidden="true"><span class="octicon octicon-link"></span></a>Danar Downloader<a class="anchor-link" href="#Danar-Downloader"> </a>
+</h2>
+<p>The downloaders are x64 C++ programs, except for one early .NET build. The download address is in plain text. Nearly all servers use port 5000, 5001 or 5553.</p>
+<p>There are two types:</p>
+<ul>
+<li>64 builds save a program and start it. Most of them first exclude their folders from Microsoft Defender with <code>Add-MpPreference -ExclusionPath</code>. Some add a Run key.</li>
+<li>32 builds get a <code>.bin</code> file with <code>URLDownloadToCacheFileW</code>, delete the cached copy and run the content as shellcode in a new thread.</li>
+</ul>
+<h3 id="Hiding-the-download">
+<a class="anchor" href="#Hiding-the-download" aria-hidden="true"><span class="octicon octicon-link"></span></a>Hiding the download<a class="anchor-link" href="#Hiding-the-download"> </a>
+</h3>
+<p>The developer adds useless work around the download and replaces it every few weeks:</p>
+<table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>March to November 2026</td>
+<td>Shellcode builds: random registry keys, temporary files, hidden windows, processes and requests to well-known websites with the user agent <code>JunkClient/1.0</code> or <code>SystemClient/2.0</code>
+</td>
+</tr>
+<tr>
+<td>May and June 2026</td>
+<td>"System Analyzer Tool v4.2.1", a fake diagnostic tool that solves math problems</td>
+</tr>
+<tr>
+<td>June to August 2026</td>
+<td>Folders full of files with names like <code>ULTIMATE_GARBAGE_</code>
+</td>
+</tr>
+<tr>
+<td>September to November 2026</td>
+<td>Spanish status messages and the log file <code>.useless_activity.log</code>
+</td>
+</tr>
+</tbody>
+</table>
+<p>The status messages are in English, Spanish, Italian or German. 23 files are filled up with zeros to between 1 and 16 MB. The helper boost does exactly this.</p>
+<h3 id="Certificate">
+<a class="anchor" href="#Certificate" aria-hidden="true"><span class="octicon octicon-link"></span></a>Certificate<a class="anchor-link" href="#Certificate"> </a>
+</h3>
+<p>One build is signed: <code>89d44c0230b1897211262a7969a1fb6a94a88c0895f507556fd3d54eaac7ec80</code>. The certificate is a real one from SSL.com for "Alishia Ferneau" in Des Moines, Iowa, US, with the serial number <code>2EC3BC243BBB2521B6A7CE59DF0481B2</code>. It is revoked. The revocation date, 2026-11-06, is before the compile date of the file, 2026-12-06. It is not known if the person exists or if the identity was stolen.</p>
+<h3 id="Delivery">
+<a class="anchor" href="#Delivery" aria-hidden="true"><span class="octicon octicon-link"></span></a>Delivery<a class="anchor-link" href="#Delivery"> </a>
+</h3>
+<p>Our partners at <a href="https://loaderinsight.agency/">Loader Insight Agency</a> saw these downloaders as payloads of other malware:</p>
+<table>
+<thead>
+<tr>
+<th>Installed by</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amadey</td>
+<td>
+<code>cb4c2cb10ee648adf7c5734579802e236c1a5fba79a12cb25a84cf8157d5850b</code>, <code>c4ddc279b913182cdeea144a065415f26a8988648b8415f25369204ecb54cf97</code>
+</td>
+</tr>
+<tr>
+<td>GCleaner</td>
+<td>
+<code>836b40b885573c78b70aaa2e8e9cf49c984a0a53ea2c707e6cdaca391f8545b7</code>, <code>503225b031ced0ed5573439c14fcdc9116b4e0661f1b557b86f84d046f172803</code>
+</td>
+</tr>
+<tr>
+<td>Vidar</td>
+<td><code>a887eb69b77dd0b03f82d6dad6fb5c19c8e6bb00a8aa588d1e3c5a307f5d09f9</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="What-they-install">
+<a class="anchor" href="#What-they-install" aria-hidden="true"><span class="octicon octicon-link"></span></a>What they install<a class="anchor-link" href="#What-they-install"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Malware</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Remus</td>
+<td>The Center for Internet Security <a href="https://www.cisecurity.org/insights/blog/sltt-c2-traffic-tied-to-remus-malware-distribution-operation">describes Remus deliveries</a> from <code>84.21.189[.]150:5000/rena.bin</code> and <code>31.77.168[.]180:5000/umvbr.bin</code>. Danar Downloader builds use both addresses</td>
+</tr>
+<tr>
+<td>Remus</td>
+<td>Huorong Security <a href="https://www.huorong.cn/document/tech/vir_report/2060">analysed the chain</a> behind <code>185.177.239[.]241:5001/dit.bin</code>, which one <code>sosk</code> build downloads. The report gives no family name. Its last stage reads the C2 server from the Ethereum contract <code>0x999941b74F6bbc921D5174A5b29911562cd2D7CF</code>, which <a href="https://intelinsights.substack.com/p/c2-in-the-ether">other reports</a> list for Remus</td>
+</tr>
+<tr>
+<td>WalletsAll Stealer</td>
+<td>
+<a href="https://research.openanalysis.net/walletsall/stealer/clipper/keylogger/2026/12/30/walletsall-stealer.html">Downloaded</a> by the <code>stuchi</code> build of 2026-12-26. The server still delivered it on 2026-12-30</td>
+</tr>
+<tr>
+<td>Chrome stealer</td>
+<td>ExaTrack <a href="https://exatrack.com/publications/coba-autumn-campaign.html">describes <code>arm.exe</code></a> from <code>80.253.249[.]169:5000</code>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Group-IB also lists <code>62.60.226[.]97:5553</code> as a download server of <a href="https://www.group-ib.com/blog/millenium-rat-maas/">Millenium RAT</a>. None of the 96 downloaders requests that file.</p>
+<h3 id="Use-against-Ukraine">
+<a class="anchor" href="#Use-against-Ukraine" aria-hidden="true"><span class="octicon octicon-link"></span></a>Use against Ukraine<a class="anchor-link" href="#Use-against-Ukraine"> </a>
+</h3>
+<p>ExaTrack found the build <code>c90991055abc5848fe35243c614bbd32c310300fc7ecbb615271d2295c9cc8aa</code> as <code>3Armyeu.exe</code> on <code>klichkogov[.]pro</code>. They connect this domain to the group behind the COBA campaign against Ukraine, through shared servers and themes. The report also mentions the user name <code>danar</code>.</p>
+<p>Loader Insight Agency saw <a href="https://loaderinsight.agency/?p=payload_view&amp;hash=c90991055abc5848fe35243c614bbd32c310300fc7ecbb615271d2295c9cc8aa">Amadey install the same file</a> from the same address in May 2026. The file alone is therefore no proof of a targeted attack.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Coach">
+<a class="anchor" href="#Coach" aria-hidden="true"><span class="octicon octicon-link"></span></a>Coach<a class="anchor-link" href="#Coach"> </a>
+</h2>
+<p>Coach is an x64 C++ loader. Andrei Kazantsev <a href="https://github.com/Kobzavr/coach-loader-triage">published an analysis</a> of one build in December 2026. We found 19. The first two have the project names <code>pepeneed</code> and <code>kiki</code>.</p>
+<p>All builds use TCP port 8888:</p>
+<ol>
+<li>Coach sends <code>AUTH|&lt;user name&gt;|&lt;tag&gt;|&lt;ID&gt;</code>. The first version has no ID.</li>
+<li>The server answers <code>AUTH_SUCCESS</code>.</li>
+<li>Coach sends <code>PING|</code> messages. Newer builds report if the user was active in the last five minutes.</li>
+<li>The server sends commands as JSON.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>download_file</code></td>
+<td>Download a program to <code>%LOCALAPPDATA%\Info</code> and start it</td>
+</tr>
+<tr>
+<td><code>delete</code></td>
+<td>Remove Coach with <code>delete_me.bat</code>
+</td>
+</tr>
+<tr>
+<td><code>screenshot</code></td>
+<td>Send a screenshot. Since 2026-10-22</td>
+</tr>
+</tbody>
+</table>
+<p>Since September 2026 the C2 is a domain. If it does not answer, Coach adds a number from 1 to 150 to the name and tries <code>foenfispopka1[.]live</code>, <code>foenfispopka2[.]live</code> and so on. It saves the last working domain in <code>last_domain.txt</code>.</p>
+<p>None of the builds has code that starts Coach after a reboot.</p>
+<table>
+<thead>
+<tr>
+<th>SHA256</th>
+<th>Compiled</th>
+<th>C2</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>390ca378978bedc3f71db8f79c294afd1da652117297729d2dd946eb9e6b6825</code></td>
+<td>2026-03-27</td>
+<td><code>95.164.53[.]53</code></td>
+<td><code>jopa</code></td>
+</tr>
+<tr>
+<td><code>e30127ced233d4b1e0cabce42527d1a6851f6f94920ea0cc1d5a4a58761ff5c3</code></td>
+<td>2026-05-19</td>
+<td><code>150.241.124[.]14</code></td>
+<td><code>jopa</code></td>
+</tr>
+<tr>
+<td><code>8b218ddc4b6b2c57aeab0691bd8abdfa3715fbd4cdfa26717903d6fe1e81f2e8</code></td>
+<td>2026-06-17</td>
+<td><code>132.243.225[.]218</code></td>
+<td><code>jopa</code></td>
+</tr>
+<tr>
+<td><code>034ca2b4ca42877fac7c8234644d8d2792a305f80396e2e1da01a785c6e2a209</code></td>
+<td>2026-07-15</td>
+<td><code>91.92.34[.]23</code></td>
+<td><code>jopa</code></td>
+</tr>
+<tr>
+<td><code>adbe4940cc375c7478107374cc72b9616f99755a58c6862c6dd7c450172be428</code></td>
+<td>2026-07-16</td>
+<td><code>132.243.225[.]218</code></td>
+<td><code>jopa</code></td>
+</tr>
+<tr>
+<td><code>4ce75258613340c976734c04146cf08bc54134d561f746ab3b3be7a8e959c51e</code></td>
+<td>2026-07-25</td>
+<td><code>31.77.168[.]10</code></td>
+<td><code>jopa</code></td>
+</tr>
+<tr>
+<td><code>b8ca62117de1e97a78d766d2df489be5bc6b3414128936b0ab252f0da21f9cd8</code></td>
+<td>2026-07-28</td>
+<td><code>45.92.170[.]238</code></td>
+<td><code>jopa</code></td>
+</tr>
+<tr>
+<td><code>463e71c114d5db041a864d58b729b4e38e2a285fa5edd92116a028ec83255cf9</code></td>
+<td>2026-08-01</td>
+<td><code>31.77.168[.]10</code></td>
+<td><code>jopa</code></td>
+</tr>
+<tr>
+<td><code>156e06516c508cd609f3656d2b13786b0273598500018664e13861c43e5426bd</code></td>
+<td>2026-08-01</td>
+<td><code>91.92.34[.]23</code></td>
+<td><code>jopa</code></td>
+</tr>
+<tr>
+<td><code>4c9dfdcf21998d5012eb939188ff8cd02e34d9b4ca6cc2ad477b17b333ba0553</code></td>
+<td>2026-08-04</td>
+<td><code>45.92.170[.]238</code></td>
+<td><code>jopa</code></td>
+</tr>
+<tr>
+<td><code>97e6203463756a2b3f0f456ab91bceaf63bca081ee6626c6b29f07f7cb37b6f0</code></td>
+<td>2026-08-12</td>
+<td><code>31.77.168[.]10</code></td>
+<td><code>jopa</code></td>
+</tr>
+<tr>
+<td><code>3997c1beb6fd86ed54e8885294bb5ca29c8426a2663dcdbe83227dc1f92e9194</code></td>
+<td>2026-08-17</td>
+<td><code>87.58.201[.]199</code></td>
+<td><code>jopa</code></td>
+</tr>
+<tr>
+<td><code>1c8c74433f6c0b633714be44af12abf443e04ca723579d281a3a1c2e70fa7601</code></td>
+<td>2026-08-24</td>
+<td><code>213.176.95[.]246</code></td>
+<td><code>jopa</code></td>
+</tr>
+<tr>
+<td><code>d8e1caca374a740d2fea922492fb91a2cfe4f89edfe8ea92f12d65d3e5769a63</code></td>
+<td>2026-09-25</td>
+<td><code>foenfispopka[.]live</code></td>
+<td><code>hopa</code></td>
+</tr>
+<tr>
+<td><code>08f817d399bbad41fac3eee9a4df7c83b9eb30208b2aa55b69b05b0413c92ecc</code></td>
+<td>2026-09-30</td>
+<td><code>foenfispopka[.]live</code></td>
+<td><code>jopa</code></td>
+</tr>
+<tr>
+<td><code>4259763a6fd5cb6234b00e82b329f886de73ed015fa39f489d8504a1389a5b72</code></td>
+<td>2026-10-22</td>
+<td><code>foenfispopka[.]live</code></td>
+<td><code>hopa</code></td>
+</tr>
+<tr>
+<td><code>6e1d50eab58653ca17057bfe4d07423b90413e10d62179853478b084de96eb60</code></td>
+<td>2026-10-22</td>
+<td><code>foenfispopka[.]live</code></td>
+<td><code>jopa</code></td>
+</tr>
+<tr>
+<td><code>8a9d365ee0e7b1dc21f0955997e882a3f04b73da5c418a83fd1a8a33b08d4c93</code></td>
+<td>2026-11-05</td>
+<td><code>foenfispopka1[.]live</code></td>
+<td><code>jopa</code></td>
+</tr>
+<tr>
+<td><code>849e00e74647b4c3e5315a53dccbf2e6d895c4e39406a7a9bace9643fbc198fa</code></td>
+<td>2026-12-07</td>
+<td><code>foenfispopka1[.]live</code></td>
+<td><code>hopa</code></td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Lab-Encryptor">
+<a class="anchor" href="#Lab-Encryptor" aria-hidden="true"><span class="octicon octicon-link"></span></a>Lab Encryptor<a class="anchor-link" href="#Lab-Encryptor"> </a>
+</h2>
+<p>The name is from the banner of the program, <code>=== Lab Encryptor (PROD) ===</code>. The project name is <code>testcryptor</code>. Our <a href="https://support.unpac.me/sourceintel/">SourceIntel</a> web crawler identified the PROD version on <code>hxxp://31.77.109[.]224:5001//Telegram.exe</code>. A downloader from the same week uses the same server.</p>
+<table>
+<thead>
+<tr>
+<th>SHA256</th>
+<th>Compiled</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>560f3f6ab87466295b7353aae7e99eba7549fd8b4e475fc6ee9c69268b4ff12a</code></td>
+<td>2026-10-26</td>
+<td>GUI</td>
+</tr>
+<tr>
+<td><code>1eb3eb5bc086d270f445826fee95ad81cb572d22cae18c5728c7ba1dacc62c1e</code></td>
+<td>2026-10-26</td>
+<td>PROD</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>It encrypts files with AES-256-CBC and adds <code>.enc</code>. There is one key for each run, which is encrypted with an RSA-2048 public key. We found no way to decrypt the files without the operator's private key.</li>
+<li>Files up to 5 MB are encrypted completely, larger files in parts. Files over 10 GB are skipped.</li>
+<li>Before that, it ends 102 processes, stops 43 services, deletes the shadow copies, turns off Windows recovery and clears the System event log.</li>
+<li>The PROD version repeats the UAC prompt until the user accepts it.</li>
+</ul>
+<p>There is no ransom note file. A message box with the title "INFO" opens again each time it is closed. The text is in Russian and English, with the Russian version first:</p>
+
+<pre><code>Если вы видите это сообщение, значит все ваши данные зашифрованы и выгружены.
+Переустановка и попытка восстановления приведут к полной потере данных.
+Вероятнее всего вы занимаетесь незаконной предпринимательской деятельностью и подозреваетесь в уклонении в уплате налогов.
+Для подробной информации и сотрудничества Telegram: @upalnamo
+
+If you are seeing this message, it means that all your data has been encrypted and uploaded.
+Reinstalling the system or attempting to restore it will result in the complete loss of your data.
+It is highly likely that you are engaged in illegal business activities and are suspected of tax evasion.
+For further information and to cooperate Telegram: @upalnamo</code></pre>
+<p>Lab Encryptor has no network code, so it does not upload anything itself.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Clipo">
+<a class="anchor" href="#Clipo" aria-hidden="true"><span class="octicon octicon-link"></span></a>Clipo<a class="anchor-link" href="#Clipo"> </a>
+</h2>
+<p><code>497f281f86324aa4173e8118b7f3d8a5b8e9b3b91abb7f929594ad6c7ee5bf43</code>, compiled on 2026-03-02, replaces wallet addresses in the clipboard. It has no network code.</p>
+<table>
+<thead>
+<tr>
+<th>Currency</th>
+<th>Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bitcoin</td>
+<td><code>bc1qm0cdxlnntnrapjt4356f4n6ytmzszfle3c37pu</code></td>
+</tr>
+<tr>
+<td>Ethereum</td>
+<td><code>0xA7E2A88FDeE82f6aD805016DcE2A9AdbC6F8615a</code></td>
+</tr>
+<tr>
+<td>Tron</td>
+<td><code>TFSR8vmrgh5ttt21guf2etwqtXtc1M4UhK</code></td>
+</tr>
+<tr>
+<td>Solana</td>
+<td><code>2ixUHEsGgEgPfvU4RHk1LsjV3Gxvym4GPniWgCQEdm2z</code></td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="IOCs">
+<a class="anchor" href="#IOCs" aria-hidden="true"><span class="octicon octicon-link"></span></a>IOCs<a class="anchor-link" href="#IOCs"> </a>
+</h2>
+<h3 id="Download-servers">
+<a class="anchor" href="#Download-servers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Download servers<a class="anchor-link" href="#Download-servers"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Compile dates of the downloaders</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>github[.]com/crockod1</code></td>
+<td>2025-04</td>
+</tr>
+<tr>
+<td><code>github[.]com/ailojam</code></td>
+<td>unknown</td>
+</tr>
+<tr>
+<td><code>141.98.6[.]111:5553</code></td>
+<td>2025-06</td>
+</tr>
+<tr>
+<td><code>62.60.226[.]97:5553</code></td>
+<td>2026-02 to 2026-03</td>
+</tr>
+<tr>
+<td><code>local-host[.]life</code></td>
+<td>2026-03</td>
+</tr>
+<tr>
+<td><code>84.21.189[.]150:5000</code></td>
+<td>2026-03 to 2026-04</td>
+</tr>
+<tr>
+<td><code>80.253.249[.]169:5000</code></td>
+<td>2026-04 to 2026-06</td>
+</tr>
+<tr>
+<td><code>31.77.168[.]8:5000</code></td>
+<td>2026-06</td>
+</tr>
+<tr>
+<td><code>31.77.168[.]180:5000</code></td>
+<td>2026-06 to 2026-07</td>
+</tr>
+<tr>
+<td><code>193.221.200[.]26:5001</code></td>
+<td>2026-07 to 2026-08</td>
+</tr>
+<tr>
+<td><code>95.164.53[.]193:5001</code></td>
+<td>2026-07 to 2026-08</td>
+</tr>
+<tr>
+<td><code>185.199.198[.]48:5001</code></td>
+<td>2026-09</td>
+</tr>
+<tr>
+<td><code>185.177.239[.]241:5001</code></td>
+<td>2026-09</td>
+</tr>
+<tr>
+<td><code>185.166.155[.]141:5001</code></td>
+<td>2026-09</td>
+</tr>
+<tr>
+<td><code>185.99.97[.]21:5001</code></td>
+<td>2026-10</td>
+</tr>
+<tr>
+<td><code>185.166.155[.]61:5001</code></td>
+<td>2026-10</td>
+</tr>
+<tr>
+<td><code>92.118.231[.]186:5001</code></td>
+<td>2026-10</td>
+</tr>
+<tr>
+<td><code>31.77.109[.]224:5001</code></td>
+<td>2026-10</td>
+</tr>
+<tr>
+<td><code>31.77.57[.]242:5001</code></td>
+<td>2026-10</td>
+</tr>
+<tr>
+<td><code>185.166.155[.]180:5011</code></td>
+<td>2026-10</td>
+</tr>
+<tr>
+<td><code>179.254.190[.]136:5001</code></td>
+<td>2026-11</td>
+</tr>
+<tr>
+<td><code>prostyshkatest[.]live</code></td>
+<td>2026-11 to 2026-12</td>
+</tr>
+<tr>
+<td><code>185.166.152[.]139:5001</code></td>
+<td>2026-12</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Coach-C2">
+<a class="anchor" href="#Coach-C2" aria-hidden="true"><span class="octicon octicon-link"></span></a>Coach C2<a class="anchor-link" href="#Coach-C2"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>95.164.53[.]53</code></td>
+<td>8888</td>
+</tr>
+<tr>
+<td><code>150.241.124[.]14</code></td>
+<td>8888</td>
+</tr>
+<tr>
+<td><code>132.243.225[.]218</code></td>
+<td>8888</td>
+</tr>
+<tr>
+<td><code>91.92.34[.]23</code></td>
+<td>8888</td>
+</tr>
+<tr>
+<td><code>31.77.168[.]10</code></td>
+<td>8888</td>
+</tr>
+<tr>
+<td><code>45.92.170[.]238</code></td>
+<td>8888</td>
+</tr>
+<tr>
+<td><code>87.58.201[.]199</code></td>
+<td>8888</td>
+</tr>
+<tr>
+<td><code>213.176.95[.]246</code></td>
+<td>8888</td>
+</tr>
+<tr>
+<td><code>foenfispopka[.]live</code></td>
+<td>8888</td>
+</tr>
+<tr>
+<td><code>foenfispopka1[.]live</code></td>
+<td>8888</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Host">
+<a class="anchor" href="#Host" aria-hidden="true"><span class="octicon octicon-link"></span></a>Host<a class="anchor-link" href="#Host"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>C:\Users\danar\</code></td>
+<td>User folder in the PDB paths</td>
+</tr>
+<tr>
+<td>
+<code>add_excl.ps1</code>, <code>add_exclusions.ps1</code>
+</td>
+<td>Scripts for the Defender exclusions</td>
+</tr>
+<tr>
+<td><code>.useless_activity.log</code></td>
+<td>Log file of the downloaders</td>
+</tr>
+<tr>
+<td>
+<code>JunkClient/1.0</code>, <code>SystemClient/2.0</code>, <code>Downloader/1.0</code>
+</td>
+<td>User agents of the downloaders</td>
+</tr>
+<tr>
+<td><code>PingClient/1.0</code></td>
+<td>User agent of the first Coach version</td>
+</tr>
+<tr>
+<td>
+<code>ServiceHost</code>, <code>SystemService</code>
+</td>
+<td>Names of Run key values</td>
+</tr>
+<tr>
+<td><code>%LOCALAPPDATA%\Info</code></td>
+<td>Folder of Coach</td>
+</tr>
+<tr>
+<td><code>CryptoClipboardMonitor_Mutex</code></td>
+<td>Mutex of Clipo</td>
+</tr>
+<tr>
+<td><code>C:\lab\session.key</code></td>
+<td>Encrypted key of Lab Encryptor</td>
+</tr>
+<tr>
+<td><code>@upalnamo</code></td>
+<td>Telegram contact of Lab Encryptor</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Other-files">
+<a class="anchor" href="#Other-files" aria-hidden="true"><span class="octicon octicon-link"></span></a>Other files<a class="anchor-link" href="#Other-files"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>SHA256</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>772c35bf8c8e37a063e0ec1681e1cd516fd61250c593c1849d05d3a1defcee65</code></td>
+<td>boost</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Danar-Downloader-samples">
+<a class="anchor" href="#Danar-Downloader-samples" aria-hidden="true"><span class="octicon octicon-link"></span></a>Danar Downloader samples<a class="anchor-link" href="#Danar-Downloader-samples"> </a>
+</h3>
+<p>The compile date of the .NET build <code>polkanersa</code> is fake.</p>
+<table>
+<thead>
+<tr>
+<th>SHA256</th>
+<th>Compiled</th>
+<th>Project</th>
+<th>Download</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>d1a494af94a21c12d8709114be21eea8b1cea97f057b112a9c079e1f162e5f6b</code></td>
+<td>2025-04-23</td>
+<td><code>mafe</code></td>
+<td><code>hxxps://github[.]com/crockod1/plo/raw/refs/heads/main/minpoprap.exe</code></td>
+</tr>
+<tr>
+<td><code>43e54727001873f571abbb19f1fc420bfaa010698d68f222d0eea4c4356f8789</code></td>
+<td>2025-04-24</td>
+<td><code>mafe</code></td>
+<td><code>hxxps://github[.]com/crockod1/plo/raw/refs/heads/main/minminxar1.exe</code></td>
+</tr>
+<tr>
+<td><code>e61a2b0e025887ff5854fa1303a15512196042163001b196c3361840e6a1d9ec</code></td>
+<td>fake</td>
+<td><code>polkanersa</code></td>
+<td><code>hxxps://github[.]com/ailojam/aiopef/raw/refs/heads/main/nbykslefktyhad.exe</code></td>
+</tr>
+<tr>
+<td><code>f79ea6a3e362f66b0fe259c2e64a4014157eaa2d960004f76fe909fd54ebf11f</code></td>
+<td>2025-06-16</td>
+<td><code>riklass</code></td>
+<td><code>hxxp://141.98.6[.]111:5553/memorialtes.exe</code></td>
+</tr>
+<tr>
+<td><code>ac7b49ca7294e8f3b10245b99efce3bc5334817ab01f9f4104eef65675a84da7</code></td>
+<td>2026-02-27</td>
+<td><code>ternuert</code></td>
+<td><code>hxxp://62.60.226[.]97:5553/freks.exe</code></td>
+</tr>
+<tr>
+<td><code>a887eb69b77dd0b03f82d6dad6fb5c19c8e6bb00a8aa588d1e3c5a307f5d09f9</code></td>
+<td>2026-03-03</td>
+<td><code>macosos</code></td>
+<td><code>hxxp://62.60.226[.]97:5553/irom.exe</code></td>
+</tr>
+<tr>
+<td><code>ed1dc7dc8add72b0ad195db97081171d97f2c665270b0a0b6a7e689ca7fd726f</code></td>
+<td>2026-03-03</td>
+<td><code>vipertus</code></td>
+<td><code>hxxp://62.60.226[.]97:5553/jesses.bin</code></td>
+</tr>
+<tr>
+<td><code>d43020bc9ddeb79e896073252c7573d849d45192fd3b9ed76101c3e3eed7a386</code></td>
+<td>2026-03-09</td>
+<td><code>macosos</code></td>
+<td><code>hxxp://62.60.226[.]97:5553/ssl.exe</code></td>
+</tr>
+<tr>
+<td><code>512094c5705570402452ff84ba94d4594b1c2fffe06b5238613ff76c636a452c</code></td>
+<td>2026-03-10</td>
+<td><code>macosos</code></td>
+<td><code>hxxp://62.60.226[.]97:5553/saort.exe</code></td>
+</tr>
+<tr>
+<td><code>65f2be2c59219610a4d3d9f27d4a5605bae6d1034ad1537d3f499e407c2c3f86</code></td>
+<td>2026-03-10</td>
+<td><code>macosos</code></td>
+<td><code>hxxp://62.60.226[.]97:5553/xenos.exe</code></td>
+</tr>
+<tr>
+<td><code>059d9606779b5aacbe16eb97abbc3f29ba752c61c7a8933ae6c793b9605e6db3</code></td>
+<td>2026-03-11</td>
+<td><code>aplication</code></td>
+<td><code>hxxp://62.60.226[.]97:5553/babubin.exe</code></td>
+</tr>
+<tr>
+<td><code>98f3a1992156348e4ca8d027e683d1edaea73f988452cf98c2db99f148e9eeee</code></td>
+<td>2026-03-11</td>
+<td><code>aplication</code></td>
+<td><code>hxxp://62.60.226[.]97:5553/sdrnyciu34.exe</code></td>
+</tr>
+<tr>
+<td><code>cbe42cdee08cbc1bee83a746ead27de69d949de4e2f7b8690740693347ab2865</code></td>
+<td>2026-03-12</td>
+<td><code>aboba</code></td>
+<td><code>hxxp://62.60.226[.]97:5553/xenosa.exe</code></td>
+</tr>
+<tr>
+<td><code>2bc1faa319b02dc4bae6c00ec584a6f6f8bf7549f6bc54b05d030fa886e033a9</code></td>
+<td>2026-03-13</td>
+<td><code>hert</code></td>
+<td>
+<code>hxxps://local-host[.]life/download_raw/9U116InjUiX3h3LY/ser.txt</code>, <code>hxxps://local-host[.]life/download_raw/9fAOsJEZjLr6FRRj/hui.png</code>, <code>hxxps://local-host[.]life/download_raw/Cw9aoa7PZwvcnVU5/mer.txt</code>, <code>hxxps://local-host[.]life/download_raw/Ig4TEtDBfygg1gOZ/sabvs.txt</code>, <code>hxxps://local-host[.]life/download_raw/Rgple3DXXxCUvYUB/images.png</code>, <code>hxxps://local-host[.]life/download_raw/npQsPyFlP3k5Jq8h/pissda.png</code>
+</td>
+</tr>
+<tr>
+<td><code>591902603acc284754bfbe0dfaf3522edc3f8372f1a8152c5a86465808d90bf9</code></td>
+<td>2026-03-14</td>
+<td><code>hernba</code></td>
+<td><code>hxxp://62.60.226[.]97:5553/seshea.exe</code></td>
+</tr>
+<tr>
+<td><code>2c6deb1d941d416dce4dbc1c5d06f0752f31aa4af58bebd82f6129d48b342d16</code></td>
+<td>2026-03-25</td>
+<td><code>blackwolf</code></td>
+<td><code>hxxp://84.21.189[.]150:5000/srapert.exe</code></td>
+</tr>
+<tr>
+<td><code>8179ff635cab71470e5d30b62a309241f50c7615ac8c718705027a7a7f726c99</code></td>
+<td>2026-03-30</td>
+<td><code>vipertus</code></td>
+<td><code>hxxp://84.21.189[.]150:5000/rena.bin</code></td>
+</tr>
+<tr>
+<td><code>497b815376d321e75e7fcca899ac1a66536c2cf7545d42b4c28a37faeee1b4ab</code></td>
+<td>2026-03-31</td>
+<td><code>vipertus</code></td>
+<td><code>hxxp://84.21.189[.]150:5000/sorna.bin</code></td>
+</tr>
+<tr>
+<td><code>d06cc0063bb6ac4a132e3a6104e62a3de0d48423180a1de4ff0d2276755fffc4</code></td>
+<td>2026-04-11</td>
+<td><code>adistot</code></td>
+<td><code>hxxp://84.21.189[.]150:5000/abrams.exe</code></td>
+</tr>
+<tr>
+<td><code>b565850ba9c30976f47cc1cef3b5e0dad5ce81403d1f7110727563ef7df40b26</code></td>
+<td>2026-04-14</td>
+<td><code>vipertus</code></td>
+<td><code>hxxp://84.21.189[.]150:5000/kla.bin</code></td>
+</tr>
+<tr>
+<td><code>003ff73d7b3a8f7ed6c414ef4946caf6cfac1c991a01de44813983533a9cf46e</code></td>
+<td>2026-04-25</td>
+<td><code>ports</code></td>
+<td><code>hxxp://80.253.249[.]169:5000/stormyy.exe</code></td>
+</tr>
+<tr>
+<td><code>5de2b348d466bb6690b77174db254d2b6718984a0e8a4b886e69db786013c085</code></td>
+<td>2026-04-30</td>
+<td><code>himert</code></td>
+<td><code>hxxp://80.253.249[.]169:5000/sistron.exe</code></td>
+</tr>
+<tr>
+<td><code>5387372b2ac54854b8e99201675221e3e477a924bc767b9cb247fb516c9ef4dc</code></td>
+<td>2026-05-06</td>
+<td><code>zlapupart</code></td>
+<td><code>hxxp://80.253.249[.]169:5000/opentr.exe</code></td>
+</tr>
+<tr>
+<td><code>19e3136afd62d84d8df2a712cb62fa7a60e0d1233c6649035b4b19e8cd50eed4</code></td>
+<td>2026-05-10</td>
+<td><code>zlapupart</code></td>
+<td><code>hxxp://80.253.249[.]169:5000/jaspert.exe</code></td>
+</tr>
+<tr>
+<td><code>312f74461b96165887d62b7d3ba6000c58976ee2fd38cf5d53c0f546dabc55d5</code></td>
+<td>2026-05-14</td>
+<td><code>hethe</code></td>
+<td><code>hxxp://80.253.249[.]169:5000/hesoyama.exe</code></td>
+</tr>
+<tr>
+<td><code>8b06710b0381269449269e3251124a0d52e4f1c6c59505ae7a3b132764f45a87</code></td>
+<td>2026-05-18</td>
+<td><code>herbaloper</code></td>
+<td><code>hxxp://80.253.249[.]169:5000/yonhtasd.exe</code></td>
+</tr>
+<tr>
+<td><code>1d75191eafc1f3116ca7dec22fbc479adf4dea857c83f57212600d8209c79e4f</code></td>
+<td>2026-05-20</td>
+<td><code>certpert</code></td>
+<td><code>hxxp://80.253.249[.]169:5000/arm.exe</code></td>
+</tr>
+<tr>
+<td><code>c90991055abc5848fe35243c614bbd32c310300fc7ecbb615271d2295c9cc8aa</code></td>
+<td>2026-05-20</td>
+<td><code>certpert</code></td>
+<td><code>hxxp://80.253.249[.]169:5000/arm.exe</code></td>
+</tr>
+<tr>
+<td><code>3b13b28ca3a6d3c82228f5cc6a6e0bef583e9c3b3092da4c20fe72c75f3dd386</code></td>
+<td>2026-05-22</td>
+<td><code>certpert</code></td>
+<td><code>hxxp://80.253.249[.]169:5000/upfevb.exe</code></td>
+</tr>
+<tr>
+<td><code>5e909e405330da0c6f0dcbb7543af54e354e3492fdb44f1fb208c48bf96e3d5d</code></td>
+<td>2026-05-22</td>
+<td><code>certpert</code></td>
+<td><code>hxxp://80.253.249[.]169:5000/upfevb.exe</code></td>
+</tr>
+<tr>
+<td><code>99fce8661ab61acdbcbd270262b6ef67a56eda29d93981b05cac42e0480834b5</code></td>
+<td>2026-05-22</td>
+<td><code>certpert</code></td>
+<td><code>hxxp://80.253.249[.]169:5000/upfevb.exe</code></td>
+</tr>
+<tr>
+<td><code>937f85ff4e6082e4292ee8393620fbc52a8a1fb81c7459f3bd8492c3b9e0b394</code></td>
+<td>2026-05-23</td>
+<td><code>certpert</code></td>
+<td><code>hxxp://80.253.249[.]169:5000/neogpas.exe</code></td>
+</tr>
+<tr>
+<td><code>5837a507c7a388a2662196182975da586c4656083928ddb95dd9aafb50bb5a66</code></td>
+<td>2026-05-26</td>
+<td><code>pudgerti</code></td>
+<td><code>hxxp://80.253.249[.]169:5000/rizonno.exe</code></td>
+</tr>
+<tr>
+<td><code>6eb9083823813997a13bddfd14ce0f6114a51fb4510e7766dc71342fa6bbe52e</code></td>
+<td>2026-05-28</td>
+<td><code>pudgerti</code></td>
+<td><code>hxxp://80.253.249[.]169:5000/sitropa.exe</code></td>
+</tr>
+<tr>
+<td><code>8c55a019d82d2ec05d28d4dabde5f5d556b4115cab79d8c3d33999372043b967</code></td>
+<td>2026-05-28</td>
+<td><code>pudgerti</code></td>
+<td><code>hxxp://80.253.249[.]169:5000/sitropa.exe</code></td>
+</tr>
+<tr>
+<td><code>2a47a642f23b083800bb2a0efddf716812813df6d000368bbabd774629abf676</code></td>
+<td>2026-05-31</td>
+<td><code>soberu</code></td>
+<td><code>hxxp://80.253.249[.]169:5000/jaspert.exe</code></td>
+</tr>
+<tr>
+<td><code>4352a28a58035c1a2cd8490ec71af6b043384aa4a0f24aa24dbbb05145f0ffba</code></td>
+<td>2026-05-31</td>
+<td><code>soberu</code></td>
+<td><code>hxxp://80.253.249[.]169:5000/jaspert.exe</code></td>
+</tr>
+<tr>
+<td><code>117c028b01460024b204c4342ab3989098c9fa4cab7a987520d073e904a86fdf</code></td>
+<td>2026-06-03</td>
+<td><code>shablon</code></td>
+<td><code>hxxp://80.253.249[.]169:5000/opuska.exe</code></td>
+</tr>
+<tr>
+<td><code>8f7195963c7e228a39682131feee6223b997385881f67db608c51863fd319cd9</code></td>
+<td>2026-06-03</td>
+<td><code>shablon</code></td>
+<td><code>hxxp://80.253.249[.]169:5000/jasomgf.exe</code></td>
+</tr>
+<tr>
+<td><code>04349b9c113aaa3bcd4adef3710e44708930c28421d87c55f4e85b22d8c2b3a2</code></td>
+<td>2026-06-06</td>
+<td><code>nakakalsa</code></td>
+<td><code>hxxp://80.253.249[.]169:5000/uopfas.exe</code></td>
+</tr>
+<tr>
+<td><code>fc0fd807aa3d677a2de655b85ed7b98de50b85e1bb1488c720cd903150f887d2</code></td>
+<td>2026-06-14</td>
+<td><code>tnjs</code></td>
+<td><code>hxxp://31.77.168[.]8:5000/tochka.exe</code></td>
+</tr>
+<tr>
+<td><code>c4ddc279b913182cdeea144a065415f26a8988648b8415f25369204ecb54cf97</code></td>
+<td>2026-06-16</td>
+<td><code>tiad</code></td>
+<td><code>hxxp://31.77.168[.]180:5000/vip.exe</code></td>
+</tr>
+<tr>
+<td><code>0932c80cd89391d69281f4938676d354d5982379f52381794a31f8e20fc74f17</code></td>
+<td>2026-06-18</td>
+<td><code>thad</code></td>
+<td><code>hxxp://31.77.168[.]180:5000/tutur.exe</code></td>
+</tr>
+<tr>
+<td><code>91353758f603272eb516d160bdf4fa7f56f99559328953b9e6549279aff3b14e</code></td>
+<td>2026-06-25</td>
+<td><code>kakasas</code></td>
+<td><code>hxxp://31.77.168[.]180:5000/niletos.exe</code></td>
+</tr>
+<tr>
+<td><code>aefee4fdd329815e03eebb23d19d8c154b69e797600498b1bba964173542ff95</code></td>
+<td>2026-06-26</td>
+<td><code>kakasas</code></td>
+<td><code>hxxp://31.77.168[.]180:5000/ntmyebewekca.exe</code></td>
+</tr>
+<tr>
+<td><code>3260b15258831fc9f8dde6773035726c3f6d63a2082b7c6b109323f85802c1e8</code></td>
+<td>2026-06-30</td>
+<td><code>kakasas</code></td>
+<td>
+<code>hxxp://31.77.168[.]180:5000/first.exe</code>, <code>hxxp://31.77.168[.]180:5000/soltwo.exe</code>
+</td>
+</tr>
+<tr>
+<td><code>755eabf49b0c45ad0e9c2c2282af00ebe9553af5bd5f1a8dca565389580fb79a</code></td>
+<td>2026-06-30</td>
+<td><code>kakasas</code></td>
+<td><code>hxxp://31.77.168[.]180:5000/sisor.exe</code></td>
+</tr>
+<tr>
+<td><code>f07d854d04a406a3506346f9e39c924865f8a9cd1b074629e1461f53bc247ea6</code></td>
+<td>2026-06-30</td>
+<td><code>Pov</code></td>
+<td><code>hxxp://31.77.168[.]180:5000/porlonert.bin</code></td>
+</tr>
+<tr>
+<td><code>5139f93689b446491172f9d157d563a91ba5e1da1403591eebbbb9d66d15549c</code></td>
+<td>2026-07-04</td>
+<td><code>Pov</code></td>
+<td><code>hxxp://31.77.168[.]180:5000/ftr.bin</code></td>
+</tr>
+<tr>
+<td><code>8a710cccc278dc81e3fda6081c71cfac7bcfa0099821d7d0a7fab7f415cfd411</code></td>
+<td>2026-07-05</td>
+<td><code>Pov</code></td>
+<td><code>hxxp://31.77.168[.]180:5000/ftr.bin</code></td>
+</tr>
+<tr>
+<td><code>74f9b450ab1970423b27a92930cc2fcef2d58d9a6b84d23116027d749d6fedc8</code></td>
+<td>2026-07-07</td>
+<td><code>Pov</code></td>
+<td><code>hxxp://31.77.168[.]180:5000/umvbr.bin</code></td>
+</tr>
+<tr>
+<td><code>485163c279b9dced626742d7fbb6dc9deb989459ba4781aac1a733c9f9b67596</code></td>
+<td>2026-07-08</td>
+<td><code>Pov</code></td>
+<td><code>hxxp://31.77.168[.]180:5000/umvbr.bin</code></td>
+</tr>
+<tr>
+<td><code>bfcab5e114b87543cb400b328ba6555da34ddc0bcd05e0313baa3236e6cd671c</code></td>
+<td>2026-07-08</td>
+<td><code>kakasas</code></td>
+<td><code>hxxp://31.77.168[.]180:5000/refac.exe</code></td>
+</tr>
+<tr>
+<td><code>d3d8e0363520cf5dd010122ffdf1ffe4d73f461029caa992d381dae096f16db2</code></td>
+<td>2026-07-08</td>
+<td><code>Pov</code></td>
+<td><code>hxxp://31.77.168[.]180:5000/umvbr.bin</code></td>
+</tr>
+<tr>
+<td><code>da483f0d56aabc55d45b170c4f605c97c722b3c2400cc6a5643a45f116121258</code></td>
+<td>2026-07-08</td>
+<td><code>Pov</code></td>
+<td><code>hxxp://31.77.168[.]180:5000/umvbr.bin</code></td>
+</tr>
+<tr>
+<td><code>3066874504f49274ec261de95cf94797158d0a169a61d9e546eb2df731b1b74b</code></td>
+<td>2026-07-09</td>
+<td><code>kola</code></td>
+<td><code>hxxp://31.77.168[.]180:5000/wbozon.exe</code></td>
+</tr>
+<tr>
+<td><code>746c06f05b8e3bc93d6495a6c447c3c1874bd77011c33b0bcfe74ae27addbfaf</code></td>
+<td>2026-07-11</td>
+<td><code>sosermasn</code></td>
+<td><code>hxxp://31.77.168[.]180:5000/umvbr.bin</code></td>
+</tr>
+<tr>
+<td><code>4049128f0308d05dcb8d24b668f69238d720199de32ba0d8304cd3c3b3bde1b9</code></td>
+<td>2026-07-12</td>
+<td><code>Pov</code></td>
+<td><code>hxxp://31.77.168[.]180:5000/umvbr.bin</code></td>
+</tr>
+<tr>
+<td><code>014b894eafc577d24b7c7794cc36995575e2012f6ba52ff6fa93ca0d0dd0724e</code></td>
+<td>2026-07-14</td>
+<td><code>kakasas</code></td>
+<td><code>hxxp://193.221.200[.]26:5001/61dec04a223e.exe</code></td>
+</tr>
+<tr>
+<td><code>d9caf6b0f7220657c8ebd40ee6e8a20ce2ff71b977d99553c3db0b59bb0eaad9</code></td>
+<td>2026-07-23</td>
+<td><code>kakasas</code></td>
+<td><code>hxxp://193.221.200[.]26:5001/877901a58750.exe</code></td>
+</tr>
+<tr>
+<td><code>6747147c5ba29975a557d88cd22114478890a0a0a613f36512dcb730e4efe965</code></td>
+<td>2026-07-24</td>
+<td><code>kakasas</code></td>
+<td><code>hxxp://193.221.200[.]26:5001/a1d68312807f.exe</code></td>
+</tr>
+<tr>
+<td><code>86c6bd8098246eaf4527d9caa406221b3ff1ce551cf3b029cfc71d2e5e7a7963</code></td>
+<td>2026-07-25</td>
+<td><code>actami</code></td>
+<td><code>hxxp://95.164.53[.]193:5001/uos.bin</code></td>
+</tr>
+<tr>
+<td><code>fa05d90b717904173938dc9c4ff6c32069e55b0c25ff147199d716840d87fb0c</code></td>
+<td>2026-07-25</td>
+<td><code>actami</code></td>
+<td><code>hxxp://95.164.53[.]193:5001/uos.bin</code></td>
+</tr>
+<tr>
+<td><code>11a258ccf1bf0cc0a8edfd2b5afda3e7bf6b1b4b25936ff32e7db5b48514b66b</code></td>
+<td>2026-08-03</td>
+<td><code>bunbun</code></td>
+<td><code>hxxp://95.164.53[.]193:5001/uos.bin</code></td>
+</tr>
+<tr>
+<td><code>dd17e871204619a3de34126e366221b64e684ec13e24dfc871698abe343acbff</code></td>
+<td>2026-08-04</td>
+<td><code>kakasas</code></td>
+<td><code>hxxp://193.221.200[.]26:5001/31a73c84b27f.exe</code></td>
+</tr>
+<tr>
+<td><code>1d65b76219f184a4fc87d597b0ae50e2ef6f98a79558448b0f0868f761c5479f</code></td>
+<td>2026-08-18</td>
+<td><code>kis</code></td>
+<td><code>hxxp://193.221.200[.]26:5001/ses.bin</code></td>
+</tr>
+<tr>
+<td><code>84e7bfee748488cb379d02ad8e1ab7c127266e187163e5fbbfba7f063bb79d8d</code></td>
+<td>2026-08-24</td>
+<td><code>vermut</code></td>
+<td>
+<code>hxxp://193.221.200[.]26:5001/infos.exe</code>, <code>hxxp://193.221.200[.]26:5001/video.mp4</code>
+</td>
+</tr>
+<tr>
+<td><code>b8b9654b57a0445ea1f5645d0f6063df790448dea4d5ae27d502a2b136bb8da1</code></td>
+<td>2026-08-24</td>
+<td><code>vermut</code></td>
+<td><code>hxxp://193.221.200[.]26:5001/colaps.exe</code></td>
+</tr>
+<tr>
+<td><code>9ef65179f70432f0a665ac922a6b78c494997128df69ac8da1b72bde28050bb4</code></td>
+<td>2026-09-01</td>
+<td><code>kapsolit</code></td>
+<td><code>hxxp://185.199.198[.]48:5001/mona.bin</code></td>
+</tr>
+<tr>
+<td><code>11db652095abfe193306e29164342735aeb7c6bdccb51a966c97253535c61b7f</code></td>
+<td>2026-09-08</td>
+<td><code>sosk</code></td>
+<td><code>hxxp://185.177.239[.]241:5001/dit.bin</code></td>
+</tr>
+<tr>
+<td><code>37a3d7f47dfaff63354658895d972008f6f5020c4b0936b49d76afdf1f2ad3c8</code></td>
+<td>2026-09-13</td>
+<td><code>sosk</code></td>
+<td><code>hxxp://185.177.239[.]241:5001/renas.bin</code></td>
+</tr>
+<tr>
+<td><code>58d7e807582c672da09aa9e831cf916671405a145a2deaae9c43579bdfa48612</code></td>
+<td>2026-09-14</td>
+<td><code>sosk</code></td>
+<td><code>hxxp://185.177.239[.]241:5001/miro.bin</code></td>
+</tr>
+<tr>
+<td><code>84aba03bd72611277861964a657bb9c12decdee1add2e1b3f3cf5d986b52b3f1</code></td>
+<td>2026-09-17</td>
+<td><code>sosk</code></td>
+<td><code>hxxp://185.177.239[.]241:5001/fa.bin</code></td>
+</tr>
+<tr>
+<td><code>0b862e75b387740f22b7eeb3c38df3655b2b2cd044f14aefac12e53adf2eccff</code></td>
+<td>2026-09-20</td>
+<td><code>dwea</code></td>
+<td><code>hxxp://185.177.239[.]241:5001/reeps.bin</code></td>
+</tr>
+<tr>
+<td><code>d5d0cdc977d8a33d664d8ed4487afc3a8bb7c507d2338b13e1e3e2674d2b78b9</code></td>
+<td>2026-09-25</td>
+<td><code>shrimp</code></td>
+<td><code>hxxp://185.166.155[.]141:5001/ufrop.exe</code></td>
+</tr>
+<tr>
+<td><code>3972463dd46be677e12f76b58a8c00fd5c00856522442360a1c91a6ee7a52c7d</code></td>
+<td>2026-09-26</td>
+<td><code>sfnjkl</code></td>
+<td><code>hxxp://185.166.155[.]141:5001/pip.bin</code></td>
+</tr>
+<tr>
+<td><code>903a309eedb926e4bbd1227748096814c612dbb7dfcee379f7360a8c9ed21542</code></td>
+<td>2026-09-29</td>
+<td><code>optimal</code></td>
+<td><code>hxxp://185.166.155[.]141:5001/tr.bin</code></td>
+</tr>
+<tr>
+<td><code>049b268f6fe7dee81651ff0d3ddc72b205f465c9aba3e57e9222fe9c5eadff88</code></td>
+<td>2026-10-02</td>
+<td><code>zaeks</code></td>
+<td><code>hxxp://185.99.97[.]21:5001/formela.bin</code></td>
+</tr>
+<tr>
+<td><code>d39be9b1c8bdca49b3d814849ae507df280c6fe967e5c08fadfdc81d6f2f1cbc</code></td>
+<td>2026-10-02</td>
+<td><code>sigjaw</code></td>
+<td>
+<code>hxxp://185.99.97[.]21:5001/one.exe</code>, <code>hxxp://185.99.97[.]21:5001/second.exe</code>
+</td>
+</tr>
+<tr>
+<td><code>a6fd9946588813407f8e625f2450d22874e1dbbf7c0dc602b16786ebed410035</code></td>
+<td>2026-10-04</td>
+<td><code>pfoa</code></td>
+<td><code>hxxp://185.166.155[.]61:5001/oerta.exe</code></td>
+</tr>
+<tr>
+<td><code>406627d034ccf27232851600b6d2f4f93e93fce673b6c3b801e2f1140dc76736</code></td>
+<td>2026-10-05</td>
+<td><code>optimal</code></td>
+<td><code>hxxp://185.166.155[.]61:5001/opusas.bin</code></td>
+</tr>
+<tr>
+<td><code>ff6379a044085e27758b1718515b16869a1bba31bb5e31b989aeaf07178fe87a</code></td>
+<td>2026-10-07</td>
+<td><code>uvc</code></td>
+<td><code>hxxp://185.166.155[.]61:5001/fa.bin</code></td>
+</tr>
+<tr>
+<td><code>de007a3bc1cfcdf8985690b5127eb099292a3edfd6f4f7b462c65229011a669b</code></td>
+<td>2026-10-08</td>
+<td><code>uvc</code></td>
+<td><code>hxxp://185.166.155[.]61:5001/daws.bin</code></td>
+</tr>
+<tr>
+<td><code>4ecd3a4ad58c94418c8dcc5d154588374862d538590038202cf95e5163622242</code></td>
+<td>2026-10-17</td>
+<td><code>aabvv</code></td>
+<td><code>hxxp://185.166.155[.]61:5001/hdet.bin</code></td>
+</tr>
+<tr>
+<td><code>e431ed7da6b3659737c29b34a0416a886926bee01f8883dd241e9d9214cc9394</code></td>
+<td>2026-10-20</td>
+<td><code>klasdert</code></td>
+<td><code>hxxp://92.118.231[.]186:5001/ha.exe</code></td>
+</tr>
+<tr>
+<td><code>503225b031ced0ed5573439c14fcdc9116b4e0661f1b557b86f84d046f172803</code></td>
+<td>2026-10-21</td>
+<td><code>aabvv</code></td>
+<td><code>hxxp://92.118.231[.]186:5001/ruftar.bin</code></td>
+</tr>
+<tr>
+<td><code>6fe5dc28e45d8a6381acdfe0f387a1f76233348971506c81759a1ff79602d986</code></td>
+<td>2026-10-21</td>
+<td><code>znsake</code></td>
+<td><code>hxxp://92.118.231[.]186:5001/woh.exe</code></td>
+</tr>
+<tr>
+<td><code>dfc45c4f5c47878fe698c9ac6b0a46ba760de894b41f2e9f5088f8256f5c845d</code></td>
+<td>2026-10-28</td>
+<td><code>ipsoaer</code></td>
+<td><code>hxxp://31.77.109[.]224:5001/sanert.exe</code></td>
+</tr>
+<tr>
+<td><code>6e4078d47d0ea396c36bb2eda69d1ba9757557fa1998a966cd130cd86db627c6</code></td>
+<td>2026-10-29</td>
+<td><code>ipsoaer</code></td>
+<td><code>hxxp://31.77.57[.]242:5001/sanert.exe</code></td>
+</tr>
+<tr>
+<td><code>d4b9c2118987d0b7ef0df12b27e8f4bab0152c8d50bf0bed7e937c215a42ccd7</code></td>
+<td>2026-10-31</td>
+<td><code>hftsadf</code></td>
+<td><code>hxxp://185.166.155[.]180:5011/sanert.exe</code></td>
+</tr>
+<tr>
+<td><code>cb4c2cb10ee648adf7c5734579802e236c1a5fba79a12cb25a84cf8157d5850b</code></td>
+<td>2026-11-04</td>
+<td><code>mey</code></td>
+<td><code>hxxp://179.254.190[.]136:5001/tes.exe</code></td>
+</tr>
+<tr>
+<td><code>132afd6172cbbecefd7118a30099b4d5254a3a8e7377123e0b02f2a4c198cf4a</code></td>
+<td>2026-11-22</td>
+<td><code>freepewr</code></td>
+<td><code>hxxp://179.254.190[.]136:5001/jdsfe.exe</code></td>
+</tr>
+<tr>
+<td><code>836b40b885573c78b70aaa2e8e9cf49c984a0a53ea2c707e6cdaca391f8545b7</code></td>
+<td>2026-11-27</td>
+<td><code>Pov</code></td>
+<td><code>hxxps://prostyshkatest[.]live/download/P19OrVeP/gyihlj.bin</code></td>
+</tr>
+<tr>
+<td><code>89d44c0230b1897211262a7969a1fb6a94a88c0895f507556fd3d54eaac7ec80</code></td>
+<td>2026-12-06</td>
+<td><code>kujhlgdnlkj</code></td>
+<td><code>hxxps://prostyshkatest[.]live/download/ofgBRrVl/harhis.exe</code></td>
+</tr>
+<tr>
+<td><code>f9e084befbb693201b7ab39da15ed505e5b41061083a3820bba39ff20f58cfbe</code></td>
+<td>2026-12-21</td>
+<td><code>stuchi</code></td>
+<td>
+<code>hxxp://185.166.152[.]139:5001/havers.exe</code>, <code>hxxp://185.166.152[.]139:5001/mins.exe</code>
+</td>
+</tr>
+<tr>
+<td><code>f99df05ab98bebe3616cf3ae40df37f660d10504ce49628b3bd74b0074812b2a</code></td>
+<td>2026-12-26</td>
+<td><code>stuchi</code></td>
+<td>
+<code>hxxp://185.166.152[.]139:5001/pill.exe</code>, <code>hxxps://prostyshkatest[.]live/download/6b0kkXX6/pill.exe</code>
+</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="References">
+<a class="anchor" href="#References" aria-hidden="true"><span class="octicon octicon-link"></span></a>References<a class="anchor-link" href="#References"> </a>
+</h2>
+<ul>
+<li>ExaTrack, <a href="https://exatrack.com/publications/coba-autumn-campaign.html">COBA autumn campaign against Ukraine</a>. One downloader and the user name <code>danar</code>
+</li>
+<li>Center for Internet Security, <a href="https://www.cisecurity.org/insights/blog/sltt-c2-traffic-tied-to-remus-malware-distribution-operation">SLTT C2 Traffic Tied to Remus Malware Distribution Operation</a>. Two of the download servers</li>
+<li>Huorong Security, <a href="https://www.huorong.cn/document/tech/vir_report/2060">多层伪装躲避防护检测！分层式模块化窃密木马解析</a> (Chinese). A shellcode downloader and its payload</li>
+<li>PPEE, <a href="https://www.mzrst.com/puppy/docs/walkthroughs/shellcode-loader/">Walkthrough: From a URL to Its Call Site in a Shellcode Loader</a>. The <code>actami</code> downloader</li>
+<li>Andrei Kazantsev, <a href="https://github.com/Kobzavr/coach-loader-triage">Static Triage &amp; C2 Takedown: "Coach" TLS Loader</a>
+</li>
+<li>Group-IB, <a href="https://www.group-ib.com/blog/millenium-rat-maas/">Millenium: A RAT Rewritten, A Threat Multiplied</a>. One of the download servers</li>
+<li>Vasilis Orlof, <a href="https://intelinsights.substack.com/p/c2-in-the-ether">C2 in the Ether</a>. The Ethereum contract of Remus</li>
+</ul>
+
+</div>
+</div>
+</div>
+</div>
+
+
+
+  </div><a class="u-url" href="/danar/coach/downloader/loader/clipper/ransomware/2026/12/30/danar.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col">
+        <p class="feed-subscribe">
+          <a href="/feed.xml">
+            <svg class="svg-icon orange">
+              <use xlink:href="/assets/minima-social-icons.svg#rss"></use>
+            </svg><span>Subscribe</span>
+          </a>
+        </p>
+      </div>
+      <div class="footer-col">
+        <p></p>
+      </div>
+    </div>
+
+    <div class="social-links"><ul class="social-media-list"></ul>
+</div>
+
+  </div>
+
+</footer>
+</body>
+
+</html>

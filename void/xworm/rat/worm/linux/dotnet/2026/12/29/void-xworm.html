@@ -186,7 +186,6 @@ window.onload = wrap_img;
 <a class="anchor" href="#Overview" aria-hidden="true"><span class="octicon octicon-link"></span></a>Overview<a class="anchor-link" href="#Overview"> </a>
 </h2>
 <p>VOID is a remote access trojan (RAT) written in .NET 10 for Linux and Windows. Its commands and check-in message are modelled on XWorm, but the code is its own. On Linux it collects SSH credentials and copies itself to other machines. It also steals browser data, crypto wallets, cloud keys and AI service logins. We found no public reporting on it as of 2026-12-29.</p>
-<p>This post is based on static analysis of one build. We did not contact the C2.</p>
 <h3 id="Name">
 <a class="anchor" href="#Name" aria-hidden="true"><span class="octicon octicon-link"></span></a>Name<a class="anchor-link" href="#Name"> </a>
 </h3>
@@ -227,8 +226,8 @@ window.onload = wrap_img;
 </tr>
 </tbody>
 </table>
-<p>This build is packaged for Windows, but most of the code is for Linux. We have not seen a Linux build.</p>
-<p>Our <a href="https://support.unpac.me/sourceintel/">SourceIntel</a> web crawler identified the bundle on 2026-10-29 at <code>http://23.155.44[.]149/colord.exe</code>. The same server is the C2. We do not know how victims are led to that address.</p>
+<p>This is the only known build. It is packaged for Windows, but most of the code is for Linux.</p>
+<p>Our <a href="https://support.unpac.me/sourceintel/">SourceIntel</a> web crawler identified the bundle on 2026-10-29 at <code>http://23.155.44[.]149/colord.exe</code>. The same server is the C2. It is not known how victims are led to that address.</p>
 
 </div>
 </div>

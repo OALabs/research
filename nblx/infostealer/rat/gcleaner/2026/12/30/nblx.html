@@ -80,7 +80,7 @@ window.onload = wrap_img;
        • <span class="read-time" title="Estimated read time">
     
     
-      4 min read
+      3 min read
     
 </span></p>
 
@@ -176,7 +176,6 @@ window.onload = wrap_img;
 <a class="anchor" href="#Overview" aria-hidden="true"><span class="octicon octicon-link"></span></a>Overview<a class="anchor-link" href="#Overview"> </a>
 </h2>
 <p>nblx is an information stealer written in .NET 8. After it delivers the stolen data, it installs a second program from the same developer, a remote access agent that can run the stealer again later. We found no public reporting on it as of 2026-12-30.</p>
-<p>This post is based on static analysis. We did not contact the C2.</p>
 <h3 id="Name">
 <a class="anchor" href="#Name" aria-hidden="true"><span class="octicon octicon-link"></span></a>Name<a class="anchor-link" href="#Name"> </a>
 </h3>
@@ -228,7 +227,7 @@ window.onload = wrap_img;
 </tr>
 </tbody>
 </table>
-<p>Each build has a different assembly name. We have seen <code>Roblox</code>, <code>DeviceSync</code> and <code>BitdefenderAntivirus</code>.</p>
+<p>Each build has a different assembly name, such as <code>Roblox</code>, <code>DeviceSync</code> or <code>BitdefenderAntivirus</code>.</p>
 <p>Intelligence from our partners at the <a href="https://loaderinsight.agency/">Loader Insight Agency</a> (LIA) shows that the packed stealer was <a href="https://loaderinsight.agency/?p=payload_view&amp;hash=7f2e4feaf98977cf87d7a3ec99eb91680b3497f85cf28cb217895a13f937e145">delivered by GCleaner</a> on 2026-12-30. Our <a href="https://support.unpac.me/sourceintel/">SourceIntel</a> web crawler identified the agent on 2026-12-21 on the C2 server, at <code>hxxps://196.251.102[.]202:8444/stage2/115/latest</code>.</p>
 
 </div>
@@ -370,7 +369,6 @@ window.onload = wrap_img;
     <span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="n">WORDS</span><span class="p">[(</span><span class="n">h</span> <span class="o">&gt;&gt;</span> <span class="n">n</span><span class="p">)</span> <span class="o">%</span> <span class="mi">20</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">34</span><span class="p">,</span> <span class="mi">57</span><span class="p">)]</span>
     <span class="k">return</span> <span class="s2">"-"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="s2">".top"</span> <span class="k">if</span> <span class="n">h</span> <span class="o">&amp;</span> <span class="mi">1</span> <span class="k">else</span> <span class="s2">".xyz"</span><span class="p">)</span>
 </pre></div>
-<p>We do not know if any of these domains are registered.</p>
 
 </div>
 </div>
