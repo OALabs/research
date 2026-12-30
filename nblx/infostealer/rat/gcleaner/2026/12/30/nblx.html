@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="twitter:card" content="summary_large_image" /><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>nblx | OALABS Research</title>
+<meta name="generator" content="Jekyll v4.1.1" />
+<meta property="og:title" content="nblx" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A .NET stealer that installs its own remote access agent" />
+<meta name="twitter:description" property="og:description" content="A .NET stealer that installs its own remote access agent" />
+<link rel="canonical" href="https://research.openanalysis.net/nblx/infostealer/rat/gcleaner/2026/12/30/nblx.html" />
+<meta property="og:url" content="https://research.openanalysis.net/nblx/infostealer/rat/gcleaner/2026/12/30/nblx.html" />
+<meta property="og:site_name" content="OALABS Research" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-30T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-30T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="nblx" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-30T00:00:00+00:00","datePublished":"2026-12-30T00:00:00+00:00","description":"A .NET stealer that installs its own remote access agent","headline":"nblx","mainEntityOfPage":{"@type":"WebPage","@id":"https://research.openanalysis.net/nblx/infostealer/rat/gcleaner/2026/12/30/nblx.html"},"url":"https://research.openanalysis.net/nblx/infostealer/rat/gcleaner/2026/12/30/nblx.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/style.css"><link type="application/atom+xml" rel="alternate" href="https://research.openanalysis.net/feed.xml" title="OALABS Research" /><link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Primer/15.2.0/primer.css" integrity="sha512-xTz2ys4coGAOz8vuV1NcQBkgVmKhsSEtjbqyMJbBHRplFuvKIUo6xhLHpAyPt9mfR6twHJgn9OgVLuqOvjeBhg==" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha512-1PKOgIY59xJ8Co8+NE6FZ+LOAZKjy+KY8iq0G4B3CyeY6wYHN3yt9PW0XpSriVlkMXe40PTKnXrLnZ9+fkDaog==" crossorigin="anonymous" />
+
+<script>
+function wrap_img(fn) {
+    if (document.attachEvent ? document.readyState === "complete" : document.readyState !== "loading") {
+        var elements = document.querySelectorAll(".post img");
+        Array.prototype.forEach.call(elements, function(el, i) {
+            if (el.getAttribute("title") && (el.className != "emoji")) {
+                const caption = document.createElement('figcaption');
+                var node = document.createTextNode(el.getAttribute("title"));
+                caption.appendChild(node);
+                const wrapper = document.createElement('figure');
+                wrapper.className = 'image';
+                el.parentNode.insertBefore(wrapper, el);
+                el.parentNode.removeChild(el);
+                wrapper.appendChild(el);
+                wrapper.appendChild(caption);
+            }
+        });
+    } else { document.addEventListener('DOMContentLoaded', fn); }
+}
+window.onload = wrap_img;
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+    // add link icon to anchor tags
+    var elem = document.querySelectorAll(".anchor-link")
+    elem.forEach(e => (e.innerHTML = '<i class="fas fa-link fa-xs"></i>'));
+    });
+</script>
+</head>
+<body><header class="site-header">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">OALABS Research</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/categories/">Tags</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">nblx</h1><p class="page-description">A .NET stealer that installs its own remote access agent</p><p class="post-meta post-meta-title"><time class="dt-published" datetime="2026-12-30T00:00:00+00:00" itemprop="datePublished">
+        Dec 30, 2026
+      </time>
+       • <span class="read-time" title="Estimated read time">
+    
+    
+      4 min read
+    
+</span></p>
+
+    
+      <p class="category-tags"><i class="fas fa-tags category-tags-icon"></i></i> 
+      
+        <a class="category-tags-link" href="/categories/#nblx">nblx</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#infostealer">infostealer</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#rat">rat</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#gcleaner">gcleaner</a>
+        
+      
+      </p>
+    
+
+    
+      
+        <div class="pb-5 d-flex flex-justify-left">
+            <div class="px-2">
+                <a href="https://www.youtube.com/c/OALabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-YouTube-FF0000" alt="Join us on YouTube">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.twitch.tv/oalabslive" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/twitch/status/oalabslive?style=social" alt="Join us on Twitch">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://discord.gg/cw4U3WHvpn" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-Join Our Discord-blueviolet" alt="Join Discord">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.patreon.com/oalabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-OALABS Patreon-FF424D" alt="Support us on Patreon">
+                </a>
+            </div>
+          <div class="px-2">
+
+    <a href="https://github.com/OALabs/research/tree/master/_notebooks/2026-12-30-nblx.ipynb" role="button" target="_blank">
+<img class="notebook-badge-image" src="/assets/badges/github.svg" alt="View On GitHub">
+    </a>
+</div>
+
+          
+          
+          
+        </div>
+      </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#Overview">Overview </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Name">Name </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#Samples">Samples </a></li>
+<li class="toc-entry toc-h2"><a href="#Analysis">Analysis </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Stealer">Stealer </a></li>
+<li class="toc-entry toc-h3"><a href="#Agent">Agent </a></li>
+<li class="toc-entry toc-h3"><a href="#String-encryption">String encryption </a></li>
+<li class="toc-entry toc-h3"><a href="#C2">C2 </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#IOCs">IOCs </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Network">Network </a></li>
+<li class="toc-entry toc-h3"><a href="#Fallback-domains-for-2026-12-30">Fallback domains for 2026-12-30 </a></li>
+</ul>
+</li>
+</ul><!--
+#################################################
+### THIS FILE WAS AUTOGENERATED! DO NOT EDIT! ###
+#################################################
+# file to edit: _notebooks/2026-12-30-nblx.ipynb
+-->
+
+<div class="container" id="notebook-container">
+        
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Overview">
+<a class="anchor" href="#Overview" aria-hidden="true"><span class="octicon octicon-link"></span></a>Overview<a class="anchor-link" href="#Overview"> </a>
+</h2>
+<p>nblx is an information stealer written in .NET 8. After it delivers the stolen data, it installs a second program from the same developer, a remote access agent that can run the stealer again later. We found no public reporting on it as of 2026-12-30.</p>
+<p>This post is based on static analysis. We did not contact the C2.</p>
+<h3 id="Name">
+<a class="anchor" href="#Name" aria-hidden="true"><span class="octicon octicon-link"></span></a>Name<a class="anchor-link" href="#Name"> </a>
+</h3>
+<p>The name is the developer's. It is used in temporary files (<code>nblx_cdp.log</code>, <code>nblx_nss_</code>), in the mutex of the agent (<code>Global\nblx-</code>) and as the seed for the fallback domains (<code>nblx-v2</code>). The oldest build was uploaded as <code>DeviceSync_nblx_v2.dll.exe</code>.</p>
+<p>The malware calls itself "Device Sync" on the infected machine. It is not related to the DeviceSync Python RAT.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Samples">
+<a class="anchor" href="#Samples" aria-hidden="true"><span class="octicon octicon-link"></span></a>Samples<a class="anchor-link" href="#Samples"> </a>
+</h2>
+<table>
+<thead>
+<tr>
+<th>SHA256</th>
+<th>Component</th>
+<th>Build</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>7f2e4feaf98977cf87d7a3ec99eb91680b3497f85cf28cb217895a13f937e145</code></td>
+<td>Packed stealer</td>
+<td><code>nbx153</code></td>
+</tr>
+<tr>
+<td><code>ed7358e67236b16876ce9939ce1ebdf397d6697737cfda2a975191368ed78c01</code></td>
+<td>Stealer, unpacked</td>
+<td><code>nbx153</code></td>
+</tr>
+<tr>
+<td><code>494610ff80608b4f0ca922fb27a8e1a2cd9d896ee4ae03384cf405faf4a6e3fc</code></td>
+<td>Stealer, first seen 2026-11-24</td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>cbd9ba8132696959e28a18ea066982247b8e9f3c1f9fee50318664bb35b55e57</code></td>
+<td>Agent, as downloaded</td>
+<td><code>nbx115</code></td>
+</tr>
+<tr>
+<td><code>ac5ac6df1a6e3f6f5f54a70ae487494e38ae497f34217c29a81f8151a2bbcdb7</code></td>
+<td>Agent, extracted</td>
+<td><code>nbx115</code></td>
+</tr>
+</tbody>
+</table>
+<p>Each build has a different assembly name. We have seen <code>Roblox</code>, <code>DeviceSync</code> and <code>BitdefenderAntivirus</code>.</p>
+<p>Intelligence from our partners at the <a href="https://loaderinsight.agency/">Loader Insight Agency</a> (LIA) shows that the packed stealer was <a href="https://loaderinsight.agency/?p=payload_view&amp;hash=7f2e4feaf98977cf87d7a3ec99eb91680b3497f85cf28cb217895a13f937e145">delivered by GCleaner</a> on 2026-12-30. Our <a href="https://support.unpac.me/sourceintel/">SourceIntel</a> web crawler identified the agent on 2026-12-21 on the C2 server, at <code>hxxps://196.251.102[.]202:8444/stage2/115/latest</code>.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Analysis">
+<a class="anchor" href="#Analysis" aria-hidden="true"><span class="octicon octicon-link"></span></a>Analysis<a class="anchor-link" href="#Analysis"> </a>
+</h2>
+<h3 id="Stealer">
+<a class="anchor" href="#Stealer" aria-hidden="true"><span class="octicon octicon-link"></span></a>Stealer<a class="anchor-link" href="#Stealer"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browsers</td>
+<td>Cookies, passwords, autofill, cards and history from Chromium browsers and Firefox</td>
+</tr>
+<tr>
+<td>Wallets</td>
+<td>Browser extensions and desktop wallets, including MetaMask, Phantom, Exodus, Electrum and Ledger Live</td>
+</tr>
+<tr>
+<td>Mail</td>
+<td>Outlook and Thunderbird</td>
+</tr>
+<tr>
+<td>Messengers</td>
+<td>Discord, Telegram and Signal</td>
+</tr>
+<tr>
+<td>2FA and password managers</td>
+<td>Authy, Bitwarden, KeePass databases</td>
+</tr>
+<tr>
+<td>AI services</td>
+<td>API keys in environment variables, such as <code>OPENAI_API_KEY</code> and <code>ANTHROPIC_API_KEY</code>
+</td>
+</tr>
+<tr>
+<td>Files</td>
+<td>Documents, keys and VPN or RDP profiles from the desktop and documents folders</td>
+</tr>
+</tbody>
+</table>
+<p>Before it steals data, the stealer scores the machine for signs of a sandbox and waits between 170 and 200 seconds. An operator can also exclude countries. The country is looked up with <code>ipwho.is</code>.</p>
+<p>The stealer can replace wallet addresses in the clipboard with addresses from its config. Build <code>nbx153</code> has no addresses in its config, so this function is off.</p>
+<p>On each run the stealer asks a control URL for orders. The answer can tell it to remove itself or give it a new payload to install.</p>
+<h3 id="Agent">
+<a class="anchor" href="#Agent" aria-hidden="true"><span class="octicon octicon-link"></span></a>Agent<a class="anchor-link" href="#Agent"> </a>
+</h3>
+<p>The agent accepts these commands:</p>
+<table>
+<thead>
+<tr>
+<th>Commands</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<code>exec</code>, <code>execbg</code>, <code>run</code>
+</td>
+<td>Run commands and programs</td>
+</tr>
+<tr>
+<td>
+<code>ls</code>, <code>mkdir</code>, <code>mv</code>, <code>rm</code>
+</td>
+<td>Manage files. Files can also be uploaded and downloaded</td>
+</tr>
+<tr>
+<td><code>screen</code></td>
+<td>Take a screenshot</td>
+</tr>
+<tr>
+<td><code>collect</code></td>
+<td>Run the stealer again</td>
+</tr>
+<tr>
+<td><code>drop</code></td>
+<td>Download and run a file</td>
+</tr>
+<tr>
+<td><code>module</code></td>
+<td>Install, start and stop extra modules</td>
+</tr>
+<tr>
+<td><code>elevate</code></td>
+<td>Get administrator rights</td>
+</tr>
+<tr>
+<td><code>persist</code></td>
+<td>Change the persistence method</td>
+</tr>
+<tr>
+<td>
+<code>update</code>, <code>uninstall</code>, <code>exit</code>
+</td>
+<td>Manage the agent</td>
+</tr>
+</tbody>
+</table>
+<p>It keeps itself installed with a service named "Device Sync Service", scheduled tasks and shortcuts that start with <code>DevSync-</code>, a WMI event subscription and a Run key. If one method fails, it moves to the next. A second process, the guard, starts the agent again when it stops.</p>
+<h3 id="String-encryption">
+<a class="anchor" href="#String-encryption" aria-hidden="true"><span class="octicon octicon-link"></span></a>String encryption<a class="anchor-link" href="#String-encryption"> </a>
+</h3>
+<p>Most strings are stored in the code as arrays of integers:</p>
+<div class="highlight"><pre><span></span><span class="n">char</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="p">((</span><span class="n">array</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">i</span> <span class="o">*</span> <span class="mi">7</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0xffff</span><span class="p">)</span> <span class="o">^</span> <span class="n">key</span> <span class="o">^</span> <span class="p">(</span><span class="n">key</span> <span class="o">&gt;&gt;</span> <span class="mi">8</span><span class="p">)</span>
+</pre></div>
+<h3 id="C2">
+<a class="anchor" href="#C2" aria-hidden="true"><span class="octicon octicon-link"></span></a>C2<a class="anchor-link" href="#C2"> </a>
+</h3>
+<p>All builds have the same server, <code>196.251.102[.]202:443</code>, and the same login token. They also contain the server's RSA public key and refuse a server that cannot prove it has the private key.</p>
+<p>If the server does not answer, the malware generates fallback domains. There are 30 for each day, and it uses the ones for yesterday and today (UTC). The day is the number of days since 0001-01-01.</p>
+<div class="highlight"><pre><span></span><span class="n">WORDS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"hub sync dev cdn api edge app core mesh wave node grid "</span>
+         <span class="s2">"link dock byte data port relay beam unit"</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+<span class="n">PRIME</span> <span class="o">=</span> <span class="mh">0x100000001b3</span>
+<span class="n">MASK</span> <span class="o">=</span> <span class="mh">0xffffffffffffffff</span>
+
+<span class="k">def</span> <span class="nf">domain</span><span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="s2">"nblx-v2"</span><span class="p">):</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="mh">0xcbf29ce484222325</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">seed</span><span class="si">}</span><span class="s2">|</span><span class="si">{</span><span class="n">day</span><span class="si">}</span><span class="s2">|</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">"</span><span class="o">.</span><span class="n">encode</span><span class="p">():</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="p">(</span><span class="n">h</span> <span class="o">^</span> <span class="n">c</span><span class="p">)</span> <span class="o">*</span> <span class="n">PRIME</span> <span class="o">&amp;</span> <span class="n">MASK</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="p">(</span><span class="n">h</span> <span class="o">^</span> <span class="n">day</span><span class="p">)</span> <span class="o">*</span> <span class="n">PRIME</span> <span class="o">&amp;</span> <span class="n">MASK</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="p">(</span><span class="n">h</span> <span class="o">^</span> <span class="n">index</span><span class="p">)</span> <span class="o">*</span> <span class="n">PRIME</span> <span class="o">&amp;</span> <span class="n">MASK</span>
+    <span class="n">h</span> <span class="o">^=</span> <span class="n">h</span> <span class="o">&gt;&gt;</span> <span class="mi">33</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">h</span> <span class="o">*</span> <span class="mh">0xff51afd7ed558ccd</span> <span class="o">&amp;</span> <span class="n">MASK</span>
+    <span class="n">h</span> <span class="o">^=</span> <span class="n">h</span> <span class="o">&gt;&gt;</span> <span class="mi">33</span>
+    <span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="n">WORDS</span><span class="p">[(</span><span class="n">h</span> <span class="o">&gt;&gt;</span> <span class="n">n</span><span class="p">)</span> <span class="o">%</span> <span class="mi">20</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">34</span><span class="p">,</span> <span class="mi">57</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="s2">"-"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="s2">".top"</span> <span class="k">if</span> <span class="n">h</span> <span class="o">&amp;</span> <span class="mi">1</span> <span class="k">else</span> <span class="s2">".xyz"</span><span class="p">)</span>
+</pre></div>
+<p>We do not know if any of these domains are registered.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="IOCs">
+<a class="anchor" href="#IOCs" aria-hidden="true"><span class="octicon octicon-link"></span></a>IOCs<a class="anchor-link" href="#IOCs"> </a>
+</h2>
+<h3 id="Network">
+<a class="anchor" href="#Network" aria-hidden="true"><span class="octicon octicon-link"></span></a>Network<a class="anchor-link" href="#Network"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>196.251.102[.]202:443</code></td>
+<td>C2</td>
+</tr>
+<tr>
+<td><code>hxxps://196.251.102[.]202:8444/stage2/153/latest</code></td>
+<td>Agent download</td>
+</tr>
+<tr>
+<td><code>hxxps://196.251.102[.]202:8444/stage2/115/latest</code></td>
+<td>Agent download</td>
+</tr>
+<tr>
+<td><code>hxxps://196.251.102[.]202:8444/c/153.json</code></td>
+<td>Control URL</td>
+</tr>
+<tr>
+<td><code>hxxp://109.238.86[.]13/service</code></td>
+<td>Stealer download</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Fallback-domains-for-2026-12-30">
+<a class="anchor" href="#Fallback-domains-for-2026-12-30" aria-hidden="true"><span class="octicon octicon-link"></span></a>Fallback domains for 2026-12-30<a class="anchor-link" href="#Fallback-domains-for-2026-12-30"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unit-data-link[.]top</code></td>
+<td><code>sync-unit-edge[.]xyz</code></td>
+<td><code>byte-relay-grid[.]top</code></td>
+</tr>
+<tr>
+<td><code>data-api-edge[.]top</code></td>
+<td><code>wave-edge-port[.]xyz</code></td>
+<td><code>grid-mesh-node[.]top</code></td>
+</tr>
+<tr>
+<td><code>unit-mesh-data[.]xyz</code></td>
+<td><code>data-port-data[.]top</code></td>
+<td><code>hub-link-wave[.]xyz</code></td>
+</tr>
+<tr>
+<td><code>wave-api-cdn[.]top</code></td>
+<td><code>wave-relay-dock[.]top</code></td>
+<td><code>unit-grid-dock[.]top</code></td>
+</tr>
+<tr>
+<td><code>sync-data-data[.]top</code></td>
+<td><code>beam-data-unit[.]top</code></td>
+<td><code>app-relay-dev[.]xyz</code></td>
+</tr>
+<tr>
+<td><code>dev-port-edge[.]xyz</code></td>
+<td><code>edge-sync-data[.]top</code></td>
+<td><code>node-edge-app[.]top</code></td>
+</tr>
+<tr>
+<td><code>grid-link-byte[.]xyz</code></td>
+<td><code>relay-unit-byte[.]xyz</code></td>
+<td><code>relay-core-node[.]top</code></td>
+</tr>
+<tr>
+<td><code>wave-data-app[.]top</code></td>
+<td><code>grid-relay-dev[.]xyz</code></td>
+<td><code>hub-node-core[.]top</code></td>
+</tr>
+<tr>
+<td><code>dev-sync-byte[.]top</code></td>
+<td><code>port-node-cdn[.]xyz</code></td>
+<td><code>sync-sync-api[.]xyz</code></td>
+</tr>
+<tr>
+<td><code>cdn-wave-core[.]top</code></td>
+<td><code>sync-wave-core[.]top</code></td>
+<td><code>grid-sync-beam[.]xyz</code></td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</div>
+
+
+
+  </div><a class="u-url" href="/nblx/infostealer/rat/gcleaner/2026/12/30/nblx.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col">
+        <p class="feed-subscribe">
+          <a href="/feed.xml">
+            <svg class="svg-icon orange">
+              <use xlink:href="/assets/minima-social-icons.svg#rss"></use>
+            </svg><span>Subscribe</span>
+          </a>
+        </p>
+      </div>
+      <div class="footer-col">
+        <p></p>
+      </div>
+    </div>
+
+    <div class="social-links"><ul class="social-media-list"></ul>
+</div>
+
+  </div>
+
+</footer>
+</body>
+
+</html>

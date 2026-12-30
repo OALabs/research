@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="twitter:card" content="summary_large_image" /><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>ShadowLink | OALABS Research</title>
+<meta name="generator" content="Jekyll v4.1.1" />
+<meta property="og:title" content="ShadowLink" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A Rust remote access agent with a Cobalt Strike compatible BOF loader" />
+<meta name="twitter:description" property="og:description" content="A Rust remote access agent with a Cobalt Strike compatible BOF loader" />
+<link rel="canonical" href="https://research.openanalysis.net/shadowlink/rust/rat/2026/12/30/shadowlink.html" />
+<meta property="og:url" content="https://research.openanalysis.net/shadowlink/rust/rat/2026/12/30/shadowlink.html" />
+<meta property="og:site_name" content="OALABS Research" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-30T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-30T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="ShadowLink" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-30T00:00:00+00:00","datePublished":"2026-12-30T00:00:00+00:00","description":"A Rust remote access agent with a Cobalt Strike compatible BOF loader","headline":"ShadowLink","mainEntityOfPage":{"@type":"WebPage","@id":"https://research.openanalysis.net/shadowlink/rust/rat/2026/12/30/shadowlink.html"},"url":"https://research.openanalysis.net/shadowlink/rust/rat/2026/12/30/shadowlink.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/style.css"><link type="application/atom+xml" rel="alternate" href="https://research.openanalysis.net/feed.xml" title="OALABS Research" /><link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Primer/15.2.0/primer.css" integrity="sha512-xTz2ys4coGAOz8vuV1NcQBkgVmKhsSEtjbqyMJbBHRplFuvKIUo6xhLHpAyPt9mfR6twHJgn9OgVLuqOvjeBhg==" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha512-1PKOgIY59xJ8Co8+NE6FZ+LOAZKjy+KY8iq0G4B3CyeY6wYHN3yt9PW0XpSriVlkMXe40PTKnXrLnZ9+fkDaog==" crossorigin="anonymous" />
+
+<script>
+function wrap_img(fn) {
+    if (document.attachEvent ? document.readyState === "complete" : document.readyState !== "loading") {
+        var elements = document.querySelectorAll(".post img");
+        Array.prototype.forEach.call(elements, function(el, i) {
+            if (el.getAttribute("title") && (el.className != "emoji")) {
+                const caption = document.createElement('figcaption');
+                var node = document.createTextNode(el.getAttribute("title"));
+                caption.appendChild(node);
+                const wrapper = document.createElement('figure');
+                wrapper.className = 'image';
+                el.parentNode.insertBefore(wrapper, el);
+                el.parentNode.removeChild(el);
+                wrapper.appendChild(el);
+                wrapper.appendChild(caption);
+            }
+        });
+    } else { document.addEventListener('DOMContentLoaded', fn); }
+}
+window.onload = wrap_img;
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+    // add link icon to anchor tags
+    var elem = document.querySelectorAll(".anchor-link")
+    elem.forEach(e => (e.innerHTML = '<i class="fas fa-link fa-xs"></i>'));
+    });
+</script>
+</head>
+<body><header class="site-header">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">OALABS Research</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/categories/">Tags</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">ShadowLink</h1><p class="page-description">A Rust remote access agent with a Cobalt Strike compatible BOF loader</p><p class="post-meta post-meta-title"><time class="dt-published" datetime="2026-12-30T00:00:00+00:00" itemprop="datePublished">
+        Dec 30, 2026
+      </time>
+       • <span class="read-time" title="Estimated read time">
+    
+    
+      2 min read
+    
+</span></p>
+
+    
+      <p class="category-tags"><i class="fas fa-tags category-tags-icon"></i></i> 
+      
+        <a class="category-tags-link" href="/categories/#shadowlink">shadowlink</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#rust">rust</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#rat">rat</a>
+        
+      
+      </p>
+    
+
+    
+      
+        <div class="pb-5 d-flex flex-justify-left">
+            <div class="px-2">
+                <a href="https://www.youtube.com/c/OALabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-YouTube-FF0000" alt="Join us on YouTube">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.twitch.tv/oalabslive" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/twitch/status/oalabslive?style=social" alt="Join us on Twitch">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://discord.gg/cw4U3WHvpn" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-Join Our Discord-blueviolet" alt="Join Discord">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.patreon.com/oalabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-OALABS Patreon-FF424D" alt="Support us on Patreon">
+                </a>
+            </div>
+          <div class="px-2">
+
+    <a href="https://github.com/OALabs/research/tree/master/_notebooks/2026-12-30-shadowlink.ipynb" role="button" target="_blank">
+<img class="notebook-badge-image" src="/assets/badges/github.svg" alt="View On GitHub">
+    </a>
+</div>
+
+          
+          
+          
+        </div>
+      </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#Overview">Overview </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Name">Name </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#Samples">Samples </a></li>
+<li class="toc-entry toc-h2"><a href="#Analysis">Analysis </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Config">Config </a></li>
+<li class="toc-entry toc-h3"><a href="#C2">C2 </a></li>
+<li class="toc-entry toc-h3"><a href="#Capabilities">Capabilities </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#IOCs">IOCs </a></li>
+</ul><!--
+#################################################
+### THIS FILE WAS AUTOGENERATED! DO NOT EDIT! ###
+#################################################
+# file to edit: _notebooks/2026-12-30-shadowlink.ipynb
+-->
+
+<div class="container" id="notebook-container">
+        
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Overview">
+<a class="anchor" href="#Overview" aria-hidden="true"><span class="octicon octicon-link"></span></a>Overview<a class="anchor-link" href="#Overview"> </a>
+</h2>
+<p>ShadowLink is a remote access agent written in Rust. It runs commands, .NET programs and Cobalt Strike BOFs in memory, steals credentials from LSASS and SAM, and proxies traffic through the infected machine. We found no public reporting on it as of 2026-12-30.</p>
+<p>This post is based on static analysis. We did not contact the C2.</p>
+<h3 id="Name">
+<a class="anchor" href="#Name" aria-hidden="true"><span class="octicon octicon-link"></span></a>Name<a class="anchor-link" href="#Name"> </a>
+</h3>
+<p>The name is the developer's. The agent reads its settings from environment variables such as <code>SHADOWLINK_C2_HOST</code>, <code>SHADOWLINK_TRANSPORT</code> and <code>SHADOWLINK_SANDBOX_EXIT</code>. The names of the variables are encrypted in the file.</p>
+<p>Microsoft uses the name ShadowLink for a <a href="https://www.microsoft.com/en-us/security/blog/2025/02/12/the-badpilot-campaign-seashell-blizzard-subgroup-conducts-multiyear-global-access-operation/">Tor hidden service utility</a> used by Seashell Blizzard. We found no connection between the two.</p>
+<p>A help text for the SOCKS5 proxy is in Chinese, which suggests a Chinese-speaking developer.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Samples">
+<a class="anchor" href="#Samples" aria-hidden="true"><span class="octicon octicon-link"></span></a>Samples<a class="anchor-link" href="#Samples"> </a>
+</h2>
+<table>
+<thead>
+<tr>
+<th>SHA256</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2c0dc7d00d5abb880463dd002d5ad1b1717d9becb45280a914e504fe472febe3</code></td>
+<td>Agent, <code>svchost_upd.exe</code>, x64, compiled 2026-11-24</td>
+</tr>
+<tr>
+<td><code>b5e1927341f1bf8e00ac3fd6c363de23319bf7c3bb3b8c657ff53cffe4643f6e</code></td>
+<td>
+<code>slps.dll</code>, runs PowerShell inside the agent</td>
+</tr>
+<tr>
+<td><code>c45e1942a5d8cbeff296fd3b0c9313cb3cec8153427afd6111d18dd46cb1a816</code></td>
+<td>
+<code>slcap.dll</code>, runs .NET programs in memory and captures their output</td>
+</tr>
+<tr>
+<td><code>c623a08871e393b1f39b48e9d1e97dbfd324c7a268b190897346f1b1a368f016</code></td>
+<td>
+<code>win_com_proxy.x64.bin</code>, DLL for persistence through COM hijacking</td>
+</tr>
+</tbody>
+</table>
+<p>The three DLLs are embedded in the agent. The agent is not packed.</p>
+<p>Our <a href="https://support.unpac.me/sourceintel/">SourceIntel</a> web crawler identified the agent on 2026-12-28 at <code>hxxps://ddoo.tmptmptmpdd222[.]com:2083/53f7h1juvkzam9iobpzdpaa2ji/svchost_upd.exe</code>. We do not know how victims are sent to this URL.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Analysis">
+<a class="anchor" href="#Analysis" aria-hidden="true"><span class="octicon octicon-link"></span></a>Analysis<a class="anchor-link" href="#Analysis"> </a>
+</h2>
+<h3 id="Config">
+<a class="anchor" href="#Config" aria-hidden="true"><span class="octicon octicon-link"></span></a>Config<a class="anchor-link" href="#Config"> </a>
+</h3>
+<p>The config is a JSON object, split into four pieces. Each piece is a resource with a random ID. A fifth resource is the index: a count, then the ID, XOR key and length of each piece.</p>
+
+<pre><code>04                      count
+4f6c  4d  7c000000      resource 27727, key 0x4d, 124 bytes
+41dd  5c  75000000      resource 56641, key 0x5c, 117 bytes
+b95d  3c  81000000      resource 23993, key 0x3c, 129 bytes
+af70  68  8a000000      resource 28847, key 0x68, 138 bytes</code></pre>
+<p>The joined pieces are encrypted again. The key block is in the <code>.rdata</code> section after the marker <code>SLCFOBF1</code>: a 32-byte key, one multiplier byte and one byte to add.</p>
+<div class="highlight"><pre><span></span><span class="n">plain</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">^</span> <span class="n">key</span><span class="p">[</span><span class="n">i</span> <span class="o">%</span> <span class="mi">32</span><span class="p">]</span> <span class="o">^</span> <span class="p">((</span><span class="n">i</span> <span class="o">*</span> <span class="n">mul</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0xff</span><span class="p">)</span> <span class="o">^</span> <span class="n">add</span>
+</pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<code>c2_host</code>, <code>hb_host</code>
+</td>
+<td><code>xxad.tmptmptmp222[.]com:443</code></td>
+</tr>
+<tr>
+<td><code>http_host</code></td>
+<td><code>xxad.tmptmptmp222[.]com</code></td>
+</tr>
+<tr>
+<td><code>transport</code></td>
+<td><code>wss</code></td>
+</tr>
+<tr>
+<td><code>tls</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td>
+<code>psk</code>, <code>server_pub</code>, <code>cookie_key</code>
+</td>
+<td>Keys for the C2 session</td>
+</tr>
+</tbody>
+</table>
+<p>Other strings are XOR encrypted with a fixed 32-byte key:</p>
+
+<pre><code>a73c915e2bf408d671c29a4de316b86f450adc8327f15b9e64c812af7d30e699</code></pre>
+<h3 id="C2">
+<a class="anchor" href="#C2" aria-hidden="true"><span class="octicon octicon-link"></span></a>C2<a class="anchor-link" href="#C2"> </a>
+</h3>
+<p>The agent supports WebSocket, HTTP and KCP, a protocol on top of UDP. An agent can also connect through another agent instead of the C2. For HTTP, the agent has a list of paths that look like a news site, such as <code>/news/world/2026/08/{rand}.html</code>.</p>
+<h3 id="Capabilities">
+<a class="anchor" href="#Capabilities" aria-hidden="true"><span class="octicon octicon-link"></span></a>Capabilities<a class="anchor-link" href="#Capabilities"> </a>
+</h3>
+<p>The Rust source paths in the file show how the agent is organised:</p>
+<table>
+<thead>
+<tr>
+<th>Source path</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<code>bof/cs_shim.rs</code>, <code>bof/loader/coff.rs</code>
+</td>
+<td>Load BOFs, with the Cobalt Strike API</td>
+</tr>
+<tr>
+<td>
+<code>job/clr_job.rs</code>, <code>job/win_pe_job.rs</code>
+</td>
+<td>Run .NET and native programs in memory</td>
+</tr>
+<tr>
+<td>
+<code>postex/lsass_parse.rs</code>, <code>postex/sam.rs</code>
+</td>
+<td>Steal credentials from LSASS and SAM</td>
+</tr>
+<tr>
+<td>
+<code>postex/token.rs</code>, <code>postex/uac.rs</code>
+</td>
+<td>Token theft and UAC bypass</td>
+</tr>
+<tr>
+<td>
+<code>persist/win_task.rs</code>, <code>persist/win_svc.rs</code>, <code>persist/win_com.rs</code>
+</td>
+<td>Persistence through a scheduled task, a service or COM hijacking</td>
+</tr>
+<tr>
+<td>
+<code>stealth/inject_engine.rs</code>, <code>stealth/sleep_encrypt.rs</code>, <code>win_unhook.rs</code>
+</td>
+<td>Process injection, memory encryption during sleep, removal of hooks</td>
+</tr>
+<tr>
+<td><code>proxy/socks5.rs</code></td>
+<td>SOCKS5 proxy</td>
+</tr>
+<tr>
+<td>
+<code>file/transfer.rs</code>, <code>screenshot.rs</code>, <code>shell.rs</code>
+</td>
+<td>File transfer, screenshots, interactive shell</td>
+</tr>
+</tbody>
+</table>
+<p>The code also has parts for Linux, including a loader for ELF BOFs. We only have the Windows build.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="IOCs">
+<a class="anchor" href="#IOCs" aria-hidden="true"><span class="octicon octicon-link"></span></a>IOCs<a class="anchor-link" href="#IOCs"> </a>
+</h2>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xxad.tmptmptmp222[.]com:443</code></td>
+<td>C2</td>
+</tr>
+<tr>
+<td><code>hxxps://ddoo.tmptmptmpdd222[.]com:2083/53f7h1juvkzam9iobpzdpaa2ji/svchost_upd.exe</code></td>
+<td>Download URL</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</div>
+
+
+
+  </div><a class="u-url" href="/shadowlink/rust/rat/2026/12/30/shadowlink.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col">
+        <p class="feed-subscribe">
+          <a href="/feed.xml">
+            <svg class="svg-icon orange">
+              <use xlink:href="/assets/minima-social-icons.svg#rss"></use>
+            </svg><span>Subscribe</span>
+          </a>
+        </p>
+      </div>
+      <div class="footer-col">
+        <p></p>
+      </div>
+    </div>
+
+    <div class="social-links"><ul class="social-media-list"></ul>
+</div>
+
+  </div>
+
+</footer>
+</body>
+
+</html>

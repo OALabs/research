@@ -179,7 +179,7 @@ window.onload = wrap_img;
 <a class="anchor" href="#Overview" aria-hidden="true"><span class="octicon octicon-link"></span></a>Overview<a class="anchor-link" href="#Overview"> </a>
 </h2>
 <p>PaladinLoader is a remote access trojan (RAT) written in Go. It installs itself as a fake VPN product, gives the operator a shell and file access, and can run almost any type of payload. Some builds have no C2 address in the file and read it from a smart contract instead. We found no public reporting on it as of 2026-12-29.</p>
-<p>This post is based on static analysis of eight builds. We did not contact the C2 or query the contracts.</p>
+<p><strong>EDIT - December 30 2026</strong> - We found a post on PaladinLoader from our friends over at CYFAR: <a href="https://cyfar.ca/engagements/nemesiis-part-1-of-4-paladin-loader-an-etherhiding-go-rat">NemesIIS Part 1 of 4: Paladin Loader, an EtherHiding Go RAT</a>. Their honeypot observed PaladinLoader being dropped via a NemesIIS intrustion chain.</p>
 <h3 id="Name">
 <a class="anchor" href="#Name" aria-hidden="true"><span class="octicon octicon-link"></span></a>Name<a class="anchor-link" href="#Name"> </a>
 </h3>
