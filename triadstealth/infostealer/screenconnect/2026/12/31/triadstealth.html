@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="twitter:card" content="summary_large_image" /><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>TriadStealth | OALABS Research</title>
+<meta name="generator" content="Jekyll v4.1.1" />
+<meta property="og:title" content="TriadStealth" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A .NET stealer that runs as several copies of itself" />
+<meta name="twitter:description" property="og:description" content="A .NET stealer that runs as several copies of itself" />
+<link rel="canonical" href="https://research.openanalysis.net/triadstealth/infostealer/screenconnect/2026/12/31/triadstealth.html" />
+<meta property="og:url" content="https://research.openanalysis.net/triadstealth/infostealer/screenconnect/2026/12/31/triadstealth.html" />
+<meta property="og:site_name" content="OALABS Research" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-31T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-31T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="TriadStealth" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-31T00:00:00+00:00","datePublished":"2026-12-31T00:00:00+00:00","description":"A .NET stealer that runs as several copies of itself","headline":"TriadStealth","mainEntityOfPage":{"@type":"WebPage","@id":"https://research.openanalysis.net/triadstealth/infostealer/screenconnect/2026/12/31/triadstealth.html"},"url":"https://research.openanalysis.net/triadstealth/infostealer/screenconnect/2026/12/31/triadstealth.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/style.css"><link type="application/atom+xml" rel="alternate" href="https://research.openanalysis.net/feed.xml" title="OALABS Research" /><link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Primer/15.2.0/primer.css" integrity="sha512-xTz2ys4coGAOz8vuV1NcQBkgVmKhsSEtjbqyMJbBHRplFuvKIUo6xhLHpAyPt9mfR6twHJgn9OgVLuqOvjeBhg==" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha512-1PKOgIY59xJ8Co8+NE6FZ+LOAZKjy+KY8iq0G4B3CyeY6wYHN3yt9PW0XpSriVlkMXe40PTKnXrLnZ9+fkDaog==" crossorigin="anonymous" />
+
+<script>
+function wrap_img(fn) {
+    if (document.attachEvent ? document.readyState === "complete" : document.readyState !== "loading") {
+        var elements = document.querySelectorAll(".post img");
+        Array.prototype.forEach.call(elements, function(el, i) {
+            if (el.getAttribute("title") && (el.className != "emoji")) {
+                const caption = document.createElement('figcaption');
+                var node = document.createTextNode(el.getAttribute("title"));
+                caption.appendChild(node);
+                const wrapper = document.createElement('figure');
+                wrapper.className = 'image';
+                el.parentNode.insertBefore(wrapper, el);
+                el.parentNode.removeChild(el);
+                wrapper.appendChild(el);
+                wrapper.appendChild(caption);
+            }
+        });
+    } else { document.addEventListener('DOMContentLoaded', fn); }
+}
+window.onload = wrap_img;
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+    // add link icon to anchor tags
+    var elem = document.querySelectorAll(".anchor-link")
+    elem.forEach(e => (e.innerHTML = '<i class="fas fa-link fa-xs"></i>'));
+    });
+</script>
+</head>
+<body><header class="site-header">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">OALABS Research</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/categories/">Tags</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">TriadStealth</h1><p class="page-description">A .NET stealer that runs as several copies of itself</p><p class="post-meta post-meta-title"><time class="dt-published" datetime="2026-12-31T00:00:00+00:00" itemprop="datePublished">
+        Dec 31, 2026
+      </time>
+       • <span class="read-time" title="Estimated read time">
+    
+    
+      5 min read
+    
+</span></p>
+
+    
+      <p class="category-tags"><i class="fas fa-tags category-tags-icon"></i></i> 
+      
+        <a class="category-tags-link" href="/categories/#triadstealth">triadstealth</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#infostealer">infostealer</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#screenconnect">screenconnect</a>
+        
+      
+      </p>
+    
+
+    
+      
+        <div class="pb-5 d-flex flex-justify-left">
+            <div class="px-2">
+                <a href="https://www.youtube.com/c/OALabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-YouTube-FF0000" alt="Join us on YouTube">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.twitch.tv/oalabslive" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/twitch/status/oalabslive?style=social" alt="Join us on Twitch">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://discord.gg/cw4U3WHvpn" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-Join Our Discord-blueviolet" alt="Join Discord">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.patreon.com/oalabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-OALABS Patreon-FF424D" alt="Support us on Patreon">
+                </a>
+            </div>
+          <div class="px-2">
+
+    <a href="https://github.com/OALabs/research/tree/master/_notebooks/2026-12-31-triadstealth.ipynb" role="button" target="_blank">
+<img class="notebook-badge-image" src="/assets/badges/github.svg" alt="View On GitHub">
+    </a>
+</div>
+
+          
+          
+          
+        </div>
+      </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#Overview">Overview </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Name">Name </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#Samples">Samples </a></li>
+<li class="toc-entry toc-h2"><a href="#Analysis">Analysis </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Copies-and-roles">Copies and roles </a></li>
+<li class="toc-entry toc-h3"><a href="#Stolen-data">Stolen data </a></li>
+<li class="toc-entry toc-h3"><a href="#Commands">Commands </a></li>
+<li class="toc-entry toc-h3"><a href="#C2">C2 </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#IOCs">IOCs </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Network">Network </a></li>
+<li class="toc-entry toc-h3"><a href="#Host">Host </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#References">References </a></li>
+</ul><!--
+#################################################
+### THIS FILE WAS AUTOGENERATED! DO NOT EDIT! ###
+#################################################
+# file to edit: _notebooks/2026-12-31-triadstealth.ipynb
+-->
+
+<div class="container" id="notebook-container">
+        
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Overview">
+<a class="anchor" href="#Overview" aria-hidden="true"><span class="octicon octicon-link"></span></a>Overview<a class="anchor-link" href="#Overview"> </a>
+</h2>
+<p>TriadStealth is an information stealer written in .NET Framework. It collects documents, Firefox cookies, browsing history, crypto wallet addresses, recovery phrases and card numbers, and sends them to a PHP server. The operator can run commands on the infected machine and install ScreenConnect on it. Its code for browser passwords and for Chrome and Edge cookies does not work. We found no public reporting on it as of 2026-12-31.</p>
+<h3 id="Name">
+<a class="anchor" href="#Name" aria-hidden="true"><span class="octicon octicon-link"></span></a>Name<a class="anchor-link" href="#Name"> </a>
+</h3>
+<p>The developer's code is in the namespace <code>TriadStealth.Worker</code>. A triad is a group of three, which matches the three roles of the malware: <code>brain</code>, <code>guardianA</code> and <code>guardianB</code>.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Samples">
+<a class="anchor" href="#Samples" aria-hidden="true"><span class="octicon octicon-link"></span></a>Samples<a class="anchor-link" href="#Samples"> </a>
+</h2>
+<table>
+<thead>
+<tr>
+<th>SHA256</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>c693971a011bf636bec0a586dfad087bc974172021f140f82004b6d98b4dcf85</code></td>
+<td>Stealer</td>
+</tr>
+</tbody>
+</table>
+<p>The original file name is <code>winmgmt.exe</code>. The version information claims "Windows Management Instrumentation" from Microsoft Corporation, version 10.0.19041.1, but the file is unsigned. The libraries Newtonsoft.Json and System.Data.SQLite are embedded with Costura. The code is not obfuscated and contains its debug messages.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Analysis">
+<a class="anchor" href="#Analysis" aria-hidden="true"><span class="octicon octicon-link"></span></a>Analysis<a class="anchor-link" href="#Analysis"> </a>
+</h2>
+<h3 id="Copies-and-roles">
+<a class="anchor" href="#Copies-and-roles" aria-hidden="true"><span class="octicon octicon-link"></span></a>Copies and roles<a class="anchor-link" href="#Copies-and-roles"> </a>
+</h3>
+<p>Without administrator rights, the malware starts itself again and asks for them. It stops if the user refuses. With administrator rights, it copies itself to three locations and starts each copy with a role, for example <code>--role=guardianA</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Path</th>
+<th>Task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>brain</code></td>
+<td><code>%PROGRAMDATA%\Microsoft\Windows\Update\svchost32.exe</code></td>
+<td>Steals data, runs commands and restarts the guardians</td>
+</tr>
+<tr>
+<td><code>guardianA</code></td>
+<td><code>%PROGRAMDATA%\Microsoft\Windows\Update\taskeng.exe</code></td>
+<td>Checks every 5 seconds and restarts <code>brain</code> and <code>guardianB</code>
+</td>
+</tr>
+<tr>
+<td><code>guardianB</code></td>
+<td><code>%LOCALAPPDATA%\Temp\Update\taskhostsvc.exe</code></td>
+<td>Checks every 5 seconds and restarts <code>brain</code> and <code>guardianA</code>
+</td>
+</tr>
+</tbody>
+</table>
+<p>The first copy keeps running with the role <code>worker</code> and does the same work as <code>brain</code>. The folder names imitate Windows Update. <code>taskeng.exe</code> is the name of the Windows Task Scheduler engine, and <code>svchost32.exe</code> imitates <code>svchost.exe</code>.</p>
+<p>The malware has no code that starts it again after a reboot.</p>
+<h3 id="Stolen-data">
+<a class="anchor" href="#Stolen-data" aria-hidden="true"><span class="octicon octicon-link"></span></a>Stolen data<a class="anchor-link" href="#Stolen-data"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>system_info</code></td>
+<td>Computer name, user name, hardware ID and public IP address (from <code>api.ipify.org</code>)</td>
+</tr>
+<tr>
+<td><code>keylogs</code></td>
+<td>Keystrokes with the window title</td>
+</tr>
+<tr>
+<td><code>artifacts</code></td>
+<td>Files smaller than 256 KB from the desktop, documents and downloads folders, up to three at a time. <code>.exe</code>, <code>.dll</code>, <code>.mp4</code>, <code>.zip</code> and <code>.rar</code> files are skipped</td>
+</tr>
+<tr>
+<td><code>cookies</code></td>
+<td>Chrome, Edge and Firefox</td>
+</tr>
+<tr>
+<td><code>passwords</code></td>
+<td>Chrome, Edge and Firefox, for all users of the machine</td>
+</tr>
+<tr>
+<td><code>credit_cards</code></td>
+<td>Card numbers in <code>.txt</code> files</td>
+</tr>
+<tr>
+<td><code>software_credentials</code></td>
+<td>Passwords and tokens in <code>.json</code> files in the folders of Slack, Discord and Telegram Desktop, in <code>%LOCALAPPDATA%\Programs</code> and in the documents folder</td>
+</tr>
+<tr>
+<td><code>click_swaps</code></td>
+<td>Up to 50 addresses from the Chrome and Edge history of the last day</td>
+</tr>
+<tr>
+<td><code>wallet_data</code></td>
+<td>Bitcoin, Ethereum and Litecoin addresses and a recovery phrase from text files</td>
+</tr>
+<tr>
+<td><code>clipper_addresses</code></td>
+<td>The same three types of address again</td>
+</tr>
+<tr>
+<td><code>windows_logins</code></td>
+<td>Windows logon sessions with user name, type and server</td>
+</tr>
+</tbody>
+</table>
+<p>The names <code>clipper_addresses</code> and <code>click_swaps</code> suggest a clipper and a function that replaces links. This build has code for neither and never opens the clipboard.</p>
+<p>Several functions fail:</p>
+<ul>
+<li>
+<strong>Chrome and Edge passwords:</strong> The browsers encrypt passwords with AES-GCM. The malware uses AES-CBC with the 12-byte nonce as the IV. .NET requires a 16-byte IV and raises an error, so no password is sent.</li>
+<li>
+<strong>Firefox passwords:</strong> The malware reads the fields <code>usernameValue</code> and <code>encryptedValue</code> from <code>logins.json</code>. <a href="https://raw.githubusercontent.com/mozilla/gecko-dev/master/toolkit/components/passwordmgr/storage-json.sys.mjs">Firefox</a> calls them <code>encryptedUsername</code> and <code>encryptedPassword</code>, so no password is sent.</li>
+<li>
+<strong>Chrome and Edge cookies:</strong> The malware reads <code>Default\Cookies</code>. Current versions keep the file in <code>Default\Network\Cookies</code>. The malware also decrypts cookies with DPAPI only, the format that Chrome used before version 80.</li>
+<li>
+<strong>Recovery phrases:</strong> The malware checks phrases against a built-in BIP39 word list and the BIP39 checksum. Its list lacks 54 of the 2,048 official words and contains 18 words that are not official. The gaps shift the word numbers, so the checksum is wrong for most phrases. About 4% of valid 12-word phrases and 0.2% of valid 24-word phrases pass.</li>
+<li>
+<strong>Keylogger:</strong> Windows calls a low-level keyboard hook through the <a href="https://learn.microsoft.com/en-us/windows/win32/winmsg/lowlevelkeyboardproc">message loop</a> of the thread that installed it. This thread has no message loop and sleeps about 15 seconds between rounds. Keystrokes typed during the sleep are lost.</li>
+</ul>
+<h3 id="Commands">
+<a class="anchor" href="#Commands" aria-hidden="true"><span class="octicon octicon-link"></span></a>Commands<a class="anchor-link" href="#Commands"> </a>
+</h3>
+<p>The malware asks the server for commands about every 15 seconds.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<code>shell</code>, <code>exec</code>
+</td>
+<td>Run a command with <code>cmd.exe</code> and return the output</td>
+</tr>
+<tr>
+<td><code>screenconnect</code></td>
+<td>End every process named <code>winmgmt</code>, then start a ScreenConnect client that was downloaded to <code>C:\Temp\winmgmt.exe</code>. The default address is <code>hxxp://31.57.147[.]211/winmgmt.exe</code>
+</td>
+</tr>
+<tr>
+<td><code>update</code></td>
+<td>Download a new version, copy it over the running file and restart. Windows does not allow a running program to be overwritten, so the command returns an error</td>
+</tr>
+</tbody>
+</table>
+<p>The ScreenConnect client has the same file name as the malware.</p>
+<h3 id="C2">
+<a class="anchor" href="#C2" aria-hidden="true"><span class="octicon octicon-link"></span></a>C2<a class="anchor-link" href="#C2"> </a>
+</h3>
+<p>The malware contacts the server over HTTP without TLS.</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/c2/get_key.php</code></td>
+<td>Get the encryption key</td>
+</tr>
+<tr>
+<td><code>/c2/api.php?action=register</code></td>
+<td>Register the machine</td>
+</tr>
+<tr>
+<td><code>/c2/api.php</code></td>
+<td>Send data and heartbeats</td>
+</tr>
+<tr>
+<td><code>/c2/get_commands.php?hwid=</code></td>
+<td>Get commands</td>
+</tr>
+<tr>
+<td><code>/c2/update_command.php</code></td>
+<td>Send the result of a command</td>
+</tr>
+</tbody>
+</table>
+<p>Registration, heartbeats and stolen data are sent as JSON with two fields, <code>hwid</code> and <code>data</code>. The hardware ID is the SHA256 hash of the computer name followed by the MAC address of the first active network adapter. The <code>data</code> field is encrypted with XOR and then with AES-256-CBC. Both keys are derived from the key that the server sends. If the server does not send one, the malware uses a key in its code. This Python code decrypts the field:</p>
+<div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">base64</span>
+<span class="kn">from</span> <span class="nn">hashlib</span> <span class="kn">import</span> <span class="n">sha256</span>
+<span class="kn">from</span> <span class="nn">Crypto.Cipher</span> <span class="kn">import</span> <span class="n">AES</span>
+<span class="kn">from</span> <span class="nn">Crypto.Util.Padding</span> <span class="kn">import</span> <span class="n">unpad</span>
+
+<span class="n">FALLBACK</span> <span class="o">=</span> <span class="sa">b</span><span class="s2">"2641dc4e6a3cbfa266f6cb10eaf1a05935b92ccd0015441494ef5cf296ab6dee"</span>
+
+<span class="k">def</span> <span class="nf">decrypt</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">FALLBACK</span><span class="p">):</span>
+    <span class="n">raw</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+    <span class="n">aes</span> <span class="o">=</span> <span class="n">AES</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">sha256</span><span class="p">(</span><span class="n">key</span><span class="p">)</span><span class="o">.</span><span class="n">digest</span><span class="p">(),</span> <span class="n">AES</span><span class="o">.</span><span class="n">MODE_CBC</span><span class="p">,</span> <span class="n">raw</span><span class="p">[:</span><span class="mi">16</span><span class="p">])</span>
+    <span class="n">xor</span> <span class="o">=</span> <span class="n">sha256</span><span class="p">(</span><span class="n">key</span> <span class="o">+</span> <span class="sa">b</span><span class="s2">"XOR"</span><span class="p">)</span><span class="o">.</span><span class="n">digest</span><span class="p">()</span>
+    <span class="k">return</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">c</span> <span class="o">^</span> <span class="n">xor</span><span class="p">[</span><span class="n">i</span> <span class="o">%</span> <span class="mi">32</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">unpad</span><span class="p">(</span><span class="n">aes</span><span class="o">.</span><span class="n">decrypt</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="mi">16</span><span class="p">:]),</span> <span class="mi">16</span><span class="p">)))</span>
+</pre></div>
+<p>The server sends its key in plain text, so recorded traffic that includes the key can be decrypted. Command results are sent in plain text.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="IOCs">
+<a class="anchor" href="#IOCs" aria-hidden="true"><span class="octicon octicon-link"></span></a>IOCs<a class="anchor-link" href="#IOCs"> </a>
+</h2>
+<h3 id="Network">
+<a class="anchor" href="#Network" aria-hidden="true"><span class="octicon octicon-link"></span></a>Network<a class="anchor-link" href="#Network"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>31.57.147[.]211</code></td>
+<td>C2</td>
+</tr>
+<tr>
+<td><code>hxxp://31.57.147[.]211/c2/api.php</code></td>
+<td>Registration, data and heartbeats</td>
+</tr>
+<tr>
+<td><code>hxxp://31.57.147[.]211/c2/get_key.php</code></td>
+<td>Encryption key</td>
+</tr>
+<tr>
+<td><code>hxxp://31.57.147[.]211/c2/get_commands.php</code></td>
+<td>Commands</td>
+</tr>
+<tr>
+<td><code>hxxp://31.57.147[.]211/c2/update_command.php</code></td>
+<td>Command results</td>
+</tr>
+<tr>
+<td><code>hxxp://31.57.147[.]211/winmgmt.exe</code></td>
+<td>Default address of the ScreenConnect client</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Host">
+<a class="anchor" href="#Host" aria-hidden="true"><span class="octicon octicon-link"></span></a>Host<a class="anchor-link" href="#Host"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%PROGRAMDATA%\Microsoft\Windows\Update\svchost32.exe</code></td>
+<td>Copy of the malware</td>
+</tr>
+<tr>
+<td><code>%PROGRAMDATA%\Microsoft\Windows\Update\taskeng.exe</code></td>
+<td>Copy of the malware</td>
+</tr>
+<tr>
+<td><code>%LOCALAPPDATA%\Temp\Update\taskhostsvc.exe</code></td>
+<td>Copy of the malware</td>
+</tr>
+<tr>
+<td>
+<code>--role=brain</code>, <code>--role=guardianA</code>, <code>--role=guardianB</code>
+</td>
+<td>Command line arguments</td>
+</tr>
+<tr>
+<td><code>%LOCALAPPDATA%\Temp\Update\worker.log</code></td>
+<td>Log file</td>
+</tr>
+<tr>
+<td><code>C:\Temp\worker_fallback.log</code></td>
+<td>Log file, used when the first cannot be written</td>
+</tr>
+<tr>
+<td><code>C:\Temp\winmgmt.exe</code></td>
+<td>ScreenConnect client</td>
+</tr>
+<tr>
+<td><code>%TEMP%\update_&lt;GUID&gt;.exe</code></td>
+<td>Downloaded update</td>
+</tr>
+<tr>
+<td><code>%TEMP%\temp_&lt;GUID&gt;.sqlite</code></td>
+<td>Copy of a browser database</td>
+</tr>
+<tr>
+<td><code>Global\WinSvc_Sess_Worker_&lt;process ID&gt;</code></td>
+<td>Shared memory for keystrokes</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="References">
+<a class="anchor" href="#References" aria-hidden="true"><span class="octicon octicon-link"></span></a>References<a class="anchor-link" href="#References"> </a>
+</h2>
+<ul>
+<li>
+<a href="https://github.com/Fody/Costura">Costura.Fody</a>, the tool that embeds the libraries</li>
+<li>
+<a href="https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki">BIP39</a>, the standard for recovery phrases, and its <a href="https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt">English word list</a>
+</li>
+<li>
+<a href="https://learn.microsoft.com/en-us/windows/win32/winmsg/lowlevelkeyboardproc">LowLevelKeyboardProc</a>, Microsoft documentation on keyboard hooks</li>
+<li>
+<a href="https://raw.githubusercontent.com/mozilla/gecko-dev/master/toolkit/components/passwordmgr/storage-json.sys.mjs">storage-json.sys.mjs</a>, the Firefox code that writes <code>logins.json</code>
+</li>
+</ul>
+
+</div>
+</div>
+</div>
+</div>
+
+
+
+  </div><a class="u-url" href="/triadstealth/infostealer/screenconnect/2026/12/31/triadstealth.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col">
+        <p class="feed-subscribe">
+          <a href="/feed.xml">
+            <svg class="svg-icon orange">
+              <use xlink:href="/assets/minima-social-icons.svg#rss"></use>
+            </svg><span>Subscribe</span>
+          </a>
+        </p>
+      </div>
+      <div class="footer-col">
+        <p></p>
+      </div>
+    </div>
+
+    <div class="social-links"><ul class="social-media-list"></ul>
+</div>
+
+  </div>
+
+</footer>
+</body>
+
+</html>
