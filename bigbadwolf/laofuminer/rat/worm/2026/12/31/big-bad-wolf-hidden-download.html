@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="twitter:card" content="summary_large_image" /><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Big Bad Wolf’s Hidden Download | OALABS Research</title>
+<meta name="generator" content="Jekyll v4.1.1" />
+<meta property="og:title" content="Big Bad Wolf’s Hidden Download" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A RAT that installs someone else’s malware on its operators’ victims" />
+<meta name="twitter:description" property="og:description" content="A RAT that installs someone else’s malware on its operators’ victims" />
+<link rel="canonical" href="https://research.openanalysis.net/bigbadwolf/laofuminer/rat/worm/2026/12/31/big-bad-wolf-hidden-download.html" />
+<meta property="og:url" content="https://research.openanalysis.net/bigbadwolf/laofuminer/rat/worm/2026/12/31/big-bad-wolf-hidden-download.html" />
+<meta property="og:site_name" content="OALABS Research" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-31T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-31T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Big Bad Wolf’s Hidden Download" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-31T00:00:00+00:00","datePublished":"2026-12-31T00:00:00+00:00","description":"A RAT that installs someone else’s malware on its operators’ victims","headline":"Big Bad Wolf’s Hidden Download","mainEntityOfPage":{"@type":"WebPage","@id":"https://research.openanalysis.net/bigbadwolf/laofuminer/rat/worm/2026/12/31/big-bad-wolf-hidden-download.html"},"url":"https://research.openanalysis.net/bigbadwolf/laofuminer/rat/worm/2026/12/31/big-bad-wolf-hidden-download.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/style.css"><link type="application/atom+xml" rel="alternate" href="https://research.openanalysis.net/feed.xml" title="OALABS Research" /><link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Primer/15.2.0/primer.css" integrity="sha512-xTz2ys4coGAOz8vuV1NcQBkgVmKhsSEtjbqyMJbBHRplFuvKIUo6xhLHpAyPt9mfR6twHJgn9OgVLuqOvjeBhg==" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha512-1PKOgIY59xJ8Co8+NE6FZ+LOAZKjy+KY8iq0G4B3CyeY6wYHN3yt9PW0XpSriVlkMXe40PTKnXrLnZ9+fkDaog==" crossorigin="anonymous" />
+
+<script>
+function wrap_img(fn) {
+    if (document.attachEvent ? document.readyState === "complete" : document.readyState !== "loading") {
+        var elements = document.querySelectorAll(".post img");
+        Array.prototype.forEach.call(elements, function(el, i) {
+            if (el.getAttribute("title") && (el.className != "emoji")) {
+                const caption = document.createElement('figcaption');
+                var node = document.createTextNode(el.getAttribute("title"));
+                caption.appendChild(node);
+                const wrapper = document.createElement('figure');
+                wrapper.className = 'image';
+                el.parentNode.insertBefore(wrapper, el);
+                el.parentNode.removeChild(el);
+                wrapper.appendChild(el);
+                wrapper.appendChild(caption);
+            }
+        });
+    } else { document.addEventListener('DOMContentLoaded', fn); }
+}
+window.onload = wrap_img;
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+    // add link icon to anchor tags
+    var elem = document.querySelectorAll(".anchor-link")
+    elem.forEach(e => (e.innerHTML = '<i class="fas fa-link fa-xs"></i>'));
+    });
+</script>
+</head>
+<body><header class="site-header">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">OALABS Research</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/categories/">Tags</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Big Bad Wolf&#39;s Hidden Download</h1><p class="page-description">A RAT that installs someone else's malware on its operators' victims</p><p class="post-meta post-meta-title"><time class="dt-published" datetime="2026-12-31T00:00:00+00:00" itemprop="datePublished">
+        Dec 31, 2026
+      </time>
+       • <span class="read-time" title="Estimated read time">
+    
+    
+      11 min read
+    
+</span></p>
+
+    
+      <p class="category-tags"><i class="fas fa-tags category-tags-icon"></i></i> 
+      
+        <a class="category-tags-link" href="/categories/#bigbadwolf">bigbadwolf</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#laofuminer">laofuminer</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#rat">rat</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#worm">worm</a>
+        
+      
+      </p>
+    
+
+    
+      
+        <div class="pb-5 d-flex flex-justify-left">
+            <div class="px-2">
+                <a href="https://www.youtube.com/c/OALabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-YouTube-FF0000" alt="Join us on YouTube">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.twitch.tv/oalabslive" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/twitch/status/oalabslive?style=social" alt="Join us on Twitch">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://discord.gg/cw4U3WHvpn" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-Join Our Discord-blueviolet" alt="Join Discord">
+                </a>
+            </div>
+            <div class="px-2">
+                <a href="https://www.patreon.com/oalabs" role="button" target="_blank">
+                    <img class="notebook-badge-image" src="https://img.shields.io/badge/-OALABS Patreon-FF424D" alt="Support us on Patreon">
+                </a>
+            </div>
+          <div class="px-2">
+
+    <a href="https://github.com/OALabs/research/tree/master/_notebooks/2026-12-31-big-bad-wolf-hidden-download.ipynb" role="button" target="_blank">
+<img class="notebook-badge-image" src="/assets/badges/github.svg" alt="View On GitHub">
+    </a>
+</div>
+
+          
+          
+          
+        </div>
+      </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#Overview">Overview </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Names">Names </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#Samples">Samples </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Big-Bad-Wolf">Big Bad Wolf </a></li>
+<li class="toc-entry toc-h3"><a href="#LaofuMiner">LaofuMiner </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#Current-activity">Current activity </a></li>
+<li class="toc-entry toc-h2"><a href="#The-hidden-download">The hidden download </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Who-it-is-for">Who it is for </a></li>
+<li class="toc-entry toc-h3"><a href="#Status">Status </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#LaofuMiner">LaofuMiner </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Loader-and-downloader">Loader and downloader </a></li>
+<li class="toc-entry toc-h3"><a href="#C2-protocol">C2 protocol </a></li>
+<li class="toc-entry toc-h3"><a href="#Main-module">Main module </a></li>
+<li class="toc-entry toc-h3"><a href="#Bitcoin-key-search">Bitcoin key search </a></li>
+<li class="toc-entry toc-h3"><a href="#Worm">Worm </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#IOCs">IOCs </a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#Network">Network </a></li>
+<li class="toc-entry toc-h3"><a href="#Host">Host </a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#References">References </a></li>
+</ul><!--
+#################################################
+### THIS FILE WAS AUTOGENERATED! DO NOT EDIT! ###
+#################################################
+# file to edit: _notebooks/2026-12-31-big-bad-wolf-hidden-download.ipynb
+-->
+
+<div class="container" id="notebook-container">
+        
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Overview">
+<a class="anchor" href="#Overview" aria-hidden="true"><span class="octicon octicon-link"></span></a>Overview<a class="anchor-link" href="#Overview"> </a>
+</h2>
+<p>Big Bad Wolf (大灰狼) is a Chinese remote access trojan (RAT) based on Gh0st RAT. The earliest reports we found are from 360, which <a href="https://www.anquanke.com/post/id/82865/">analyzed the RAT and traced its seller</a> in November 2015 and published <a href="https://www.anquanke.com/post/id/83006/">a follow-up on the seller</a>. Later reports by <a href="https://guanjia.qq.com/news/n3/2466.html">Tencent</a> and <a href="https://www.secrss.com/articles/12463">Qi An Xin</a> in 2019 describe variants made from its leaked source code.</p>
+<p><strong>Both malware families are still active as of 2026-12-31.</strong> New Big Bad Wolf samples appeared throughout 2026, the latest on 2026-12-31. The server behind the hidden download is online, and its files were updated on 2026-12-29. The evidence is in the section <a href="#current-activity">Current activity</a>.</p>
+<p>The RAT contains a hidden thread that waits roughly 10 to 20 days after the installation, then downloads and starts a program from a fixed address. The address is in the code of the RAT. It is separate from the settings of the operator, and the thread needs no command. The code is in builds from 2017 to 2023.</p>
+<p>The server behind the download currently delivers a new version of LaofuMiner. This version does not mine Monero. It uses the processor of the victim to search for the private key of a public Bitcoin puzzle with a prize of about 7.1 BTC. It also brings a worm that spreads with EternalBlue and steals Bitcoin wallet files.</p>
+<p>Kingsoft <a href="https://www.ijinshan.com/info/202110282022.shtml">wrote in 2021</a> that a modified Big Bad Wolf had a function to download and run a miner. We found no public reporting on the conditions of the hidden thread, the Bitcoin key search, the worm or the wallet theft as of 2026-12-31.</p>
+<h3 id="Names">
+<a class="anchor" href="#Names" aria-hidden="true"><span class="octicon octicon-link"></span></a>Names<a class="anchor-link" href="#Names"> </a>
+</h3>
+<p>"Big Bad Wolf" is the common translation of the Chinese name 大灰狼. Tencent <a href="https://guanjia.qq.com/news/n3/2559.html">named LaofuMiner</a> in 2019 after its mining pool <code>laofubtc[.]com</code>. The same family is also reported as BearMiner and MoyuMiner.</p>
+<p>The new version matches the one that Kingsoft described in 2021. The event name was <code>huixingwa100</code> and is now <code>huixingwa105</code>. Both versions install to a folder in <code>%SystemRoot%</code> that starts with <code>System</code>, and the service description ends with "net.msmq and msmq".</p>
+<h2 id="Samples">
+<a class="anchor" href="#Samples" aria-hidden="true"><span class="octicon octicon-link"></span></a>Samples<a class="anchor-link" href="#Samples"> </a>
+</h2>
+<h3 id="Big-Bad-Wolf">
+<a class="anchor" href="#Big-Bad-Wolf" aria-hidden="true"><span class="octicon octicon-link"></span></a>Big Bad Wolf<a class="anchor-link" href="#Big-Bad-Wolf"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>SHA256</th>
+<th>Component</th>
+<th>Compiled</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>5c40d3a2a86c1748ca888c0087361bed776e74c649eefd8b333bbb0e0e707a0d</code></td>
+<td>RAT module</td>
+<td>2017-05-25</td>
+</tr>
+<tr>
+<td><code>e0029f8e44bf100566b4ff313081f666156b1f96d0b813d3f4c7e1dbeef5892a</code></td>
+<td>RAT module</td>
+<td>2021-09-27</td>
+</tr>
+<tr>
+<td><code>7bcdf59b6b585cd10ac7986ab3400479c476546f6c4c42756893293086132fa0</code></td>
+<td>RAT module, packed with UPX</td>
+<td>2023-05-26</td>
+</tr>
+<tr>
+<td><code>b4561fca18c606cbdf22852c1dbd8b5ec2c9424337d43413e121196fec1e2f84</code></td>
+<td>The same module, unpacked</td>
+<td>2023-05-26</td>
+</tr>
+<tr>
+<td><code>876cb0a4af30e47a6bc0f4b16e948bf2998d4ec7577de438869249d5988ea715</code></td>
+<td>Loader, C2 <code>telnets[.]top</code>
+</td>
+<td>May 2023</td>
+</tr>
+<tr>
+<td><code>1d134e924b420744675d9ed18e96628a38744a08202fb47d4bbe39747fc68b9b</code></td>
+<td>Loader, C2 <code>rat.185035[.]xyz</code>
+</td>
+<td>May 2023</td>
+</tr>
+<tr>
+<td><code>5e2e474ca9f43003a3a508fd082f11f3edbb9f08a634cc127eda5ed9860473f1</code></td>
+<td>Loader <code>btc_xm.exe</code>, C2 <code>atrs.vivoios[.]com</code>
+</td>
+<td>2023-05-26</td>
+</tr>
+</tbody>
+</table>
+<h3 id="LaofuMiner">
+<a class="anchor" href="#LaofuMiner" aria-hidden="true"><span class="octicon octicon-link"></span></a>LaofuMiner<a class="anchor-link" href="#LaofuMiner"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>SHA256</th>
+<th>Component</th>
+<th>Compiled</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>71fcc69b0976c4f29767a595474f0857c5eac31fe5fe1b5ec1cb1c29daa9a862</code></td>
+<td>Loader, the hidden download</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><code>f0b7cb07f19370874947c47f9a32917e063ab98b289114c60b0b56b97aaa6303</code></td>
+<td>Downloader <code>Monito_Dll.dll</code>
+</td>
+<td>2026-01-18</td>
+</tr>
+<tr>
+<td><code>dbe411ec611ffa03d04c31e825e9ab67376ac6b742f8620aece4cd3990e2f42b</code></td>
+<td>Main module <code>Usdata.dat</code>, version V4.8</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><code>c7e72614dd405af13bc7b068073a2cb8fcb8ff56de350e175b18d4e8452d6bd3</code></td>
+<td>Bitcoin key search</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><code>86df9037f5d117af7215d35c785f990ac440ab78b4eaa8eeead5e325bb6e3279</code></td>
+<td>Loader of the worm, <code>HelpSmb.exe</code>
+</td>
+<td>2026-11-21</td>
+</tr>
+<tr>
+<td><code>42fac8c4f14479483ea0d477f0ea18242cb7ed421a6f34e1291b55df3e3acadf</code></td>
+<td>Worm <code>SmbEten.dll</code>
+</td>
+<td>2026-11-21</td>
+</tr>
+</tbody>
+</table>
+<p>The first loader poses as a file from NVIDIA with the original name <code>Nvwmi64.exe</code>. It has a certificate of NVIDIA Corporation (serial <code>62E745E92165213C971F5C490AEA12A5</code>), but the signature is copied from another file and is invalid.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Current-activity">
+<a class="anchor" href="#Current-activity" aria-hidden="true"><span class="octicon octicon-link"></span></a>Current activity<a class="anchor-link" href="#Current-activity"> </a>
+</h2>
+<p>Big Bad Wolf is more than ten years old, but operators still build and distribute new samples:</p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-03-17</td>
+<td>The loader for <code>telnets[.]top</code> (<code>876cb0a4af30e47a6bc0f4b16e948bf2998d4ec7577de438869249d5988ea715</code>) was first submitted to UnpacMe. The version in its settings is <code>T260313</code>, which fits a date four days earlier</td>
+</tr>
+<tr>
+<td>2026-05-10</td>
+<td>A loader for <code>218.93.206[.]43</code> (<code>bd9a01ccbcc832fb0dad5c8e4fe9ece3694338c7d2c03b4ccf24cff3fea41d75</code>) was first submitted. The version in its settings is <code>T260419</code>
+</td>
+</tr>
+<tr>
+<td>2026-09-22</td>
+<td>Our <a href="https://support.unpac.me/sourceintel/">SourceIntel</a> web crawler identified a downloader (<code>758a5aa3f34428173c9a92123aa55b2fc273d2f7c7a147cc63c3dfbcdf7afb06</code>) at <code>hxxp://156.225.17[.]60:113/cn.exe</code>
+</td>
+</tr>
+<tr>
+<td>2026-11-04</td>
+<td>The operator of LaofuMiner uploaded the Big Bad Wolf loader <code>btc_xm.exe</code> to <code>contr.netmows[.]com:8286</code>
+</td>
+</tr>
+<tr>
+<td>2026-12-15</td>
+<td>SourceIntel identified another downloader (<code>c171b0378136e7e2f01e8dfb693de7d40e7052521f2e042e1b80384ba90f5a18</code>) on the same server, at <code>hxxp://156.225.17[.]60:122/cn1.exe</code>
+</td>
+</tr>
+<tr>
+<td>2026-12-31</td>
+<td>A downloader with a new server, <code>154.222.21[.]108</code>, was first submitted (<code>1f37cc1a9ff2d433790915356e8f4db085f3831cc3d7830435c0bd767e1b6303</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>The programs themselves are often old builds. The operators reuse them with new settings.</p>
+<p>LaofuMiner is under active development:</p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-11-21</td>
+<td>The worm and its loader were compiled</td>
+</tr>
+<tr>
+<td>2026-12-29</td>
+<td>The first loader, the main module V4.8 and the Bitcoin key search were compiled. The server gives the same date for the upload of the loader (<code>Last-Modified: Tue, 29 Dec 2026 13:27:32 GMT</code>)</td>
+</tr>
+<tr>
+<td>2026-12-31</td>
+<td>The C2 answered requests on ports 8686 and 8786. It delivered the main module and work for the key search</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="The-hidden-download">
+<a class="anchor" href="#The-hidden-download" aria-hidden="true"><span class="octicon octicon-link"></span></a>The hidden download<a class="anchor-link" href="#The-hidden-download"> </a>
+</h2>
+<p>About 10 to 20 days after the RAT is installed, or earlier if a new month starts, a hidden thread downloads and starts a program. The RAT starts this thread every time it runs. The thread builds the address in memory one character at a time, so it does not appear in the strings of the file.</p>
+<table>
+<thead>
+<tr>
+<th>Build</th>
+<th>Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2017</td>
+<td><code>hxxp://www.baihes[.]com:8285/ws.exe</code></td>
+</tr>
+<tr>
+<td>2021 and 2023</td>
+<td><code>hxxp://www.vivoios[.]com:8283/wk.exe</code></td>
+</tr>
+</tbody>
+</table>
+<p>The thread checks these conditions:</p>
+<ol>
+<li>
+<strong>Processor:</strong> The computer must have at least four logical processors. On a smaller machine, the thread ends.</li>
+<li>
+<strong>C2 server:</strong> The thread ends if the operator's C2 address is part of the host name in the hidden address. An operator with the C2 <code>www.vivoios[.]com</code> gets no download.</li>
+<li>
+<strong>Time:</strong> The thread sleeps for 30 minutes, then compares the date with the installation date. It repeats this until enough time has passed.</li>
+</ol>
+<p>The time check writes both dates as numbers in the format <code>YYYYMMDD</code> and subtracts them. The difference must be at least 10 in the 2017 build and at least 20 in the later builds. The end of a month breaks this calculation: from 2026-12-31 to 2027-01-01, the difference is 8,870. The download therefore starts after 10 or 20 days, or when a new month starts, whichever comes first.</p>
+<p>After that, the thread saves the file with the extension <code>.exe</code> and starts it. If the download fails, it tries again after 30 minutes.</p>
+<h3 id="Who-it-is-for">
+<a class="anchor" href="#Who-it-is-for" aria-hidden="true"><span class="octicon octicon-link"></span></a>Who it is for<a class="anchor-link" href="#Who-it-is-for"> </a>
+</h3>
+<p>The loaders for <code>telnets[.]top</code> and <code>rat.185035[.]xyz</code> have different operators' settings, but they contain exactly the same RAT module. The hidden address is part of that module. An operator who uses this build also gives the owner of the hidden address access to the infected computers.</p>
+<p>The processor check fits a program that needs computing power, and the C2 check shows that the author expected copies of the RAT with other C2 servers. The delay makes the download hard to notice in a short test of the RAT. This points to code that was hidden from the operators of the RAT, but the files do not prove what the operators knew.</p>
+<p>The files also do not show who added the code. Big Bad Wolf was <a href="https://www.anquanke.com/post/id/82865/">sold on a website in 2015</a>, and its <a href="https://www.secrss.com/articles/12463">source code leaked</a>, so it could be the developer or a reseller.</p>
+<p>The owner of the hidden address uses the RAT too. The C2 of <code>btc_xm.exe</code> is <code>atrs.vivoios[.]com</code>, on the same domain as the hidden address, and it contains the same RAT module as the other two loaders.</p>
+<h3 id="Status">
+<a class="anchor" href="#Status" aria-hidden="true"><span class="octicon octicon-link"></span></a>Status<a class="anchor-link" href="#Status"> </a>
+</h3>
+<p>On 2026-12-31, <code>www.baihes[.]com</code> and <code>www.vivoios[.]com</code> resolved to <code>127.0.0.1</code>, so the hidden download in the known builds is switched off. The owner can switch it on again by changing the DNS records. The worm uses a third host, <code>appbols.vivoios[.]com</code>, which was active at <code>185.148.144[.]59</code>. It returned the same LaofuMiner loader for the names <code>ws.exe</code>, <code>wk.exe</code>, <code>cpa.exe</code>, <code>smb.exe</code> and <code>smb2.exe</code>. The file was uploaded on 2026-12-29.</p>
+<p>A <a href="https://learn.microsoft.com/en-us/answers/questions/2187550/task-manager-disappear-immediately-after-opining-w">post in a Microsoft forum</a> from January 2024 shows the download on a victim's computer. The user of a Windows server reports a detection of Farfli, Microsoft's name for Gh0st RAT variants, and a blocked connection to <code>www.vivoios[.]com:8283/wk.exe</code>.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="LaofuMiner">
+<a class="anchor" href="#LaofuMiner" aria-hidden="true"><span class="octicon octicon-link"></span></a>LaofuMiner<a class="anchor-link" href="#LaofuMiner"> </a>
+</h2>
+<h3 id="Loader-and-downloader">
+<a class="anchor" href="#Loader-and-downloader" aria-hidden="true"><span class="octicon octicon-link"></span></a>Loader and downloader<a class="anchor-link" href="#Loader-and-downloader"> </a>
+</h3>
+<p>The loader holds the next stage in a container that starts with <code>LTY 1.0</code>, encrypted with RC4 and the key <code>CaoLqr999</code>. It also holds the settings for the installation. They are encoded with base64 after 12 filler characters:</p>
+<div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">base64</span>
+<span class="kn">from</span> <span class="nn">Crypto.Cipher</span> <span class="kn">import</span> <span class="n">ARC4</span>
+
+<span class="k">def</span> <span class="nf">decrypt_settings</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+    <span class="n">raw</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="mi">12</span><span class="p">:])</span>
+    <span class="n">raw</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">(((</span><span class="n">b</span> <span class="o">+</span> <span class="mh">0x7A</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0xFF</span><span class="p">)</span> <span class="o">^</span> <span class="mh">0x59</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">raw</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ARC4</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="sa">b</span><span class="s2">"wrpsng930"</span><span class="p">)</span><span class="o">.</span><span class="n">decrypt</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">b</span><span class="s2">"</span><span class="se">\0</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Service name</td>
+<td><code>NetWellcora NVDisplayPhelle</code></td>
+</tr>
+<tr>
+<td>Display name</td>
+<td><code>NetWellcora NVDisplayPhelle Container</code></td>
+</tr>
+<tr>
+<td>Description</td>
+<td><code>NetWellcora NVDisplayPhelle Container net.msmq and msmq</code></td>
+</tr>
+<tr>
+<td>Event name</td>
+<td><code>huixingwa105</code></td>
+</tr>
+<tr>
+<td>Path</td>
+<td><code>%SystemRoot%\SystemNVDksPlaw\NVDksPlaw.exe</code></td>
+</tr>
+<tr>
+<td>File size</td>
+<td>85 MB. The installed copy is filled up to this size</td>
+</tr>
+<tr>
+<td>C2</td>
+<td><code>contr.netmows[.]com:8686</code></td>
+</tr>
+</tbody>
+</table>
+<p>The downloader installs the service, asks the C2 for the current version and loads the main module into memory.</p>
+<h3 id="C2-protocol">
+<a class="anchor" href="#C2-protocol" aria-hidden="true"><span class="octicon octicon-link"></span></a>C2 protocol<a class="anchor-link" href="#C2-protocol"> </a>
+</h3>
+<p>All parts use the same protocol over TCP. A packet starts with <code>DHXKT</code>, followed by the packet length as a 32-bit number and the data. The whole packet is encrypted with RC4 and the key <code>Kother598</code>. The main module is encrypted a second time with the key <code>Skeit_530</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Port</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-versio2</code></td>
+<td>8686</td>
+<td>Get the current version</td>
+</tr>
+<tr>
+<td><code>-contro2</code></td>
+<td>8686</td>
+<td>Get the main module</td>
+</tr>
+<tr>
+<td><code>-btc_key</code></td>
+<td>8786</td>
+<td>Get work for the key search</td>
+</tr>
+<tr>
+<td><code>-bit_dat</code></td>
+<td>8686</td>
+<td>Send a stolen wallet file</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Main-module">
+<a class="anchor" href="#Main-module" aria-hidden="true"><span class="octicon octicon-link"></span></a>Main module<a class="anchor-link" href="#Main-module"> </a>
+</h3>
+<p>The main module starts the key search and the worm. It also adds a firewall rule that blocks incoming connections to port 445:</p>
+
+<pre><code>netsh advfirewall firewall add rule dir=in action=block protocol=tcp localport=445 name="CloseSMB"</code></pre>
+<p>This keeps other SMB worms off the computer. While Task Manager is open, the module stops the two programs that it started, so the user does not see the processor load. It starts them again when Task Manager is closed.</p>
+<h3 id="Bitcoin-key-search">
+<a class="anchor" href="#Bitcoin-key-search" aria-hidden="true"><span class="octicon octicon-link"></span></a>Bitcoin key search<a class="anchor-link" href="#Bitcoin-key-search"> </a>
+</h3>
+<p>The program gets a start key, a number of keys and a target from the C2. It tries the private keys one after the other and compares the RIPEMD-160 hash of each address with the target.</p>
+<p>On 2026-12-31, the C2 sent this work:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start key</td>
+<td><code>60156E25755C01D619</code></td>
+</tr>
+<tr>
+<td>Number of keys</td>
+<td>10,000</td>
+</tr>
+<tr>
+<td>Target hash</td>
+<td><code>F6F5431D25BBF7B12E8ADD9AF5E3475C44A0A5B8</code></td>
+</tr>
+<tr>
+<td>Address of the target</td>
+<td><code>1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU</code></td>
+</tr>
+</tbody>
+</table>
+<p>This is the address of number 71 in a <a href="https://btcpuzzlesearch.com/puzzle/71">public Bitcoin puzzle</a>. The creator of the puzzle locked bitcoins with keys from small, known ranges. The key of number 71 is between 2^70 and 2^71, and the start key is in this range. The puzzle is unsolved, and its prize is about 7.1 BTC. If one of the infected computers finds the key, the prize goes to the operator of LaofuMiner.</p>
+<p>The main module also passes a mining pool to the program, <code>pool.autocoreb[.]com:5580</code>, with the worker name <code>BTC-Blast(2025.02.23)</code>. The program does not use it. The pool resolved to <code>45.137.222[.]39</code> and <code>141.255.164[.]29</code>. An older pool that Tencent reported was at <code>141.255.164[.]28</code>.</p>
+<h3 id="Worm">
+<a class="anchor" href="#Worm" aria-hidden="true"><span class="octicon octicon-link"></span></a>Worm<a class="anchor-link" href="#Worm"> </a>
+</h3>
+<p>The worm gets the public IP address of the computer from <code>ddns.oray[.]com/checkip</code> and scans for port 445 with up to 500 connections at once. Its start parameter selects the range:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The local network, from <code>x.y.0.0</code> to <code>x.y.255.255</code>
+</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Public addresses, from <code>x.y.0.0</code> of the computer's own address to <code>x.255.255.255</code>
+</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Both</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A range from the start parameters</td>
+</tr>
+</tbody>
+</table>
+<p>The worm attacks computers with EternalBlue. The shellcode makes the attacked computer download and start the LaofuMiner loader from <code>hxxp://appbols.vivoios[.]com:8587/smb2.exe</code>.</p>
+<p>Before the scan, the worm searches all drives for <code>wallet.dat</code>, the wallet file of Bitcoin Core, and for <code>bitcoin-qt.exe</code>, the Bitcoin Core program. It sends wallet files to the C2 if "bitcoin" or "btc" is in their path. If it finds either file on the computer, it also downloads and starts <code>hxxp://contr.netmows[.]com:8286/btc_xm.exe</code>. This is a Big Bad Wolf loader with the group name "BTC种马" (种马 is slang for infecting computers with a trojan), so the operator gets remote access to computers that have Bitcoin wallets.</p>
+<p>The two families install each other: Big Bad Wolf downloads LaofuMiner, and the LaofuMiner worm downloads Big Bad Wolf.</p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="IOCs">
+<a class="anchor" href="#IOCs" aria-hidden="true"><span class="octicon octicon-link"></span></a>IOCs<a class="anchor-link" href="#IOCs"> </a>
+</h2>
+<h3 id="Network">
+<a class="anchor" href="#Network" aria-hidden="true"><span class="octicon octicon-link"></span></a>Network<a class="anchor-link" href="#Network"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hxxp://www.baihes[.]com:8285/ws.exe</code></td>
+<td>Hidden download, 2017 build</td>
+</tr>
+<tr>
+<td><code>hxxp://www.vivoios[.]com:8283/wk.exe</code></td>
+<td>Hidden download, 2021 and 2023 builds</td>
+</tr>
+<tr>
+<td><code>hxxp://appbols.vivoios[.]com:8587/smb2.exe</code></td>
+<td>LaofuMiner loader, used by the worm</td>
+</tr>
+<tr>
+<td><code>hxxp://contr.netmows[.]com:8286/btc_xm.exe</code></td>
+<td>Big Bad Wolf loader, used by the worm</td>
+</tr>
+<tr>
+<td><code>contr.netmows[.]com:8686</code></td>
+<td>LaofuMiner C2</td>
+</tr>
+<tr>
+<td><code>contr.netmows[.]com:8786</code></td>
+<td>C2 of the Bitcoin key search</td>
+</tr>
+<tr>
+<td><code>atrs.vivoios[.]com:2835</code></td>
+<td>Big Bad Wolf C2 of the LaofuMiner operator</td>
+</tr>
+<tr>
+<td><code>185.148.144[.]59</code></td>
+<td>Address of <code>appbols.vivoios[.]com</code> and <code>contr.netmows[.]com</code>
+</td>
+</tr>
+<tr>
+<td><code>pool.autocoreb[.]com:5580</code></td>
+<td>Mining pool, not used</td>
+</tr>
+<tr>
+<td><code>45.137.222[.]39</code></td>
+<td>Address of the mining pool</td>
+</tr>
+<tr>
+<td><code>141.255.164[.]29</code></td>
+<td>Address of the mining pool</td>
+</tr>
+<tr>
+<td><code>telnets[.]top:10086</code></td>
+<td>Big Bad Wolf C2 of another operator</td>
+</tr>
+<tr>
+<td><code>rat.185035[.]xyz:9090</code></td>
+<td>Big Bad Wolf C2 of another operator</td>
+</tr>
+<tr>
+<td><code>218.93.206[.]43:9090</code></td>
+<td>Big Bad Wolf C2 of another operator</td>
+</tr>
+<tr>
+<td><code>156.225.17[.]60:9090</code></td>
+<td>Big Bad Wolf C2 of another operator</td>
+</tr>
+<tr>
+<td><code>hxxp://156.225.17[.]60:113/cn.exe</code></td>
+<td>Big Bad Wolf downloader</td>
+</tr>
+<tr>
+<td><code>hxxp://156.225.17[.]60:122/cn1.exe</code></td>
+<td>Big Bad Wolf downloader</td>
+</tr>
+<tr>
+<td><code>hxxp://156.225.17[.]60:113/NetSyst96.dll</code></td>
+<td>Big Bad Wolf RAT module</td>
+</tr>
+<tr>
+<td><code>hxxp://156.225.17[.]60:122/NetSyst96.dll</code></td>
+<td>Big Bad Wolf RAT module</td>
+</tr>
+<tr>
+<td><code>154.222.21[.]108:9090</code></td>
+<td>Big Bad Wolf C2 of another operator</td>
+</tr>
+<tr>
+<td><code>hxxp://154.222.21[.]108:122/NetSyst96.dll</code></td>
+<td>Big Bad Wolf RAT module</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Host">
+<a class="anchor" href="#Host" aria-hidden="true"><span class="octicon octicon-link"></span></a>Host<a class="anchor-link" href="#Host"> </a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%SystemRoot%\SystemNVDksPlaw\NVDksPlaw.exe</code></td>
+<td>Installed LaofuMiner loader</td>
+</tr>
+<tr>
+<td><code>NetWellcora NVDisplayPhelle</code></td>
+<td>Service of LaofuMiner</td>
+</tr>
+<tr>
+<td><code>huixingwa105</code></td>
+<td>Event of LaofuMiner</td>
+</tr>
+<tr>
+<td><code>CloseSMB</code></td>
+<td>Firewall rule of LaofuMiner</td>
+</tr>
+<tr>
+<td><code>%SystemRoot%\SystemShelle\Netsyskes.exe</code></td>
+<td>Big Bad Wolf, installed by <code>btc_xm.exe</code>
+</td>
+</tr>
+<tr>
+<td><code>Nethxp neoaovhlk</code></td>
+<td>Service of Big Bad Wolf, installed by <code>btc_xm.exe</code>
+</td>
+</tr>
+<tr>
+<td><code>Fhhzno Sckzu166</code></td>
+<td>Event of Big Bad Wolf, installed by <code>btc_xm.exe</code>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="References">
+<a class="anchor" href="#References" aria-hidden="true"><span class="octicon octicon-link"></span></a>References<a class="anchor-link" href="#References"> </a>
+</h2>
+<ul>
+<li>
+<a href="https://www.ijinshan.com/info/202110282022.shtml">Kingsoft: 《魔域》私服暗藏远控木马和挖矿木马</a>, Big Bad Wolf and LaofuMiner in 2021</li>
+<li>
+<a href="https://guanjia.qq.com/news/n3/2559.html">Tencent: "劲爆新闻、漂亮小姐姐"原是远控木马，中毒电脑沦为"老虎"矿工</a>, the report that named LaofuMiner</li>
+<li>
+<a href="https://www.secrss.com/articles/19618">Tencent: 《魔域》网游私服客户端捆绑传播远控木马和挖矿木马</a>, MoyuMiner and <code>ws.exe</code>
+</li>
+<li>
+<a href="https://www.anquanke.com/post/id/82865/">360: "大灰狼"远控木马分析及幕后真凶调查</a>, analysis of Big Bad Wolf and its seller, 2015</li>
+<li>
+<a href="https://www.anquanke.com/post/id/83006/">360: "大灰狼"远控木马幕后真凶深入挖掘</a>, follow-up on the seller</li>
+<li>
+<a href="https://guanjia.qq.com/news/n3/2466.html">Tencent: "大灰狼"远控木马伪装成"会所会员资料"传播</a>, variants of Big Bad Wolf, 2019</li>
+<li>
+<a href="https://www.secrss.com/articles/12463">Qi An Xin: 集诈骗、黑吃黑为一体的黑产团伙Lang32揭露</a>, leaked source code and sellers of Big Bad Wolf, 2019</li>
+<li><a href="https://learn.microsoft.com/en-us/answers/questions/2187550/task-manager-disappear-immediately-after-opining-w">Microsoft Q&amp;A: a victim with a blocked connection to <code>wk.exe</code></a></li>
+<li><a href="https://btcpuzzlesearch.com/puzzle/71">Bitcoin puzzle 71</a></li>
+</ul>
+
+</div>
+</div>
+</div>
+</div>
+
+
+
+  </div><a class="u-url" href="/bigbadwolf/laofuminer/rat/worm/2026/12/31/big-bad-wolf-hidden-download.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col">
+        <p class="feed-subscribe">
+          <a href="/feed.xml">
+            <svg class="svg-icon orange">
+              <use xlink:href="/assets/minima-social-icons.svg#rss"></use>
+            </svg><span>Subscribe</span>
+          </a>
+        </p>
+      </div>
+      <div class="footer-col">
+        <p></p>
+      </div>
+    </div>
+
+    <div class="social-links"><ul class="social-media-list"></ul>
+</div>
+
+  </div>
+
+</footer>
+</body>
+
+</html>
